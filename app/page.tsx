@@ -1,4 +1,17 @@
 import { Badge, type BadgeTone } from "@/components/Badge";
+import { SectionHeader } from "@/components/SectionHeader";
+import { FieldLabel } from "@/components/FieldLabel";
+import {
+  confidenceTone,
+  riskTone,
+  workforceTone,
+  evidenceTone,
+  operatingEvidenceTone,
+  transferabilityTone,
+  humanize,
+  type RiskLevel,
+  type EvidenceStrength,
+} from "@/components/tones";
 import { sources } from "@/data/critical-minerals/sources";
 import { claims } from "@/data/critical-minerals/claims";
 import { initiatives } from "@/data/critical-minerals/initiatives";
@@ -7,89 +20,6 @@ import { capabilities } from "@/data/critical-minerals/capabilities";
 import { roles } from "@/data/critical-minerals/roles";
 import { assessments } from "@/data/critical-minerals/assessments";
 import { updateLog } from "@/data/critical-minerals/update-log";
-
-type Confidence = "high" | "medium" | "low";
-type RiskLevel = "low" | "medium" | "high" | "very-high";
-type Workforce =
-  | "none-found"
-  | "implicit"
-  | "explicit"
-  | "funded"
-  | "operational";
-type EvidenceStatus =
-  | "primary-confirmed"
-  | "secondary-supported"
-  | "partially-supported"
-  | "unverified-lead"
-  | "contested";
-type OperatingEvidence =
-  | "none"
-  | "announced"
-  | "pilot"
-  | "commercial-scale"
-  | "independent-confirmation";
-type Transferability = "low" | "medium" | "high";
-type EvidenceStrength = "strong" | "partial" | "weak";
-
-function confidenceTone(c: Confidence): BadgeTone {
-  return c === "high" ? "positive" : c === "medium" ? "caution" : "neutral";
-}
-function riskTone(r: RiskLevel): BadgeTone {
-  return r === "low"
-    ? "positive"
-    : r === "medium"
-    ? "caution"
-    : r === "high"
-    ? "warning"
-    : "critical";
-}
-function workforceTone(w: Workforce): BadgeTone {
-  switch (w) {
-    case "none-found":
-      return "critical";
-    case "implicit":
-      return "caution";
-    case "explicit":
-      return "info";
-    case "funded":
-      return "positive";
-    case "operational":
-      return "positive";
-  }
-}
-function evidenceTone(e: EvidenceStatus): BadgeTone {
-  switch (e) {
-    case "primary-confirmed":
-      return "positive";
-    case "secondary-supported":
-      return "info";
-    case "partially-supported":
-      return "caution";
-    case "unverified-lead":
-      return "neutral";
-    case "contested":
-      return "critical";
-  }
-}
-function operatingEvidenceTone(o: OperatingEvidence): BadgeTone {
-  switch (o) {
-    case "none":
-      return "critical";
-    case "announced":
-      return "caution";
-    case "pilot":
-      return "info";
-    case "commercial-scale":
-      return "positive";
-    case "independent-confirmation":
-      return "positive";
-  }
-}
-function transferabilityTone(t: Transferability): BadgeTone {
-  return t === "low" ? "warning" : t === "medium" ? "caution" : "positive";
-}
-
-const humanize = (s: string) => s.replace(/-/g, " ");
 
 const stageById = (id: string) => supplyChainStages.find((s) => s.id === id);
 const sourceById = (id: string) => sources.find((s) => s.id === id);
@@ -231,14 +161,6 @@ function Caret({ className = "" }: { className?: string }) {
   );
 }
 
-function FieldLabel({ children }: { children: React.ReactNode }) {
-  return (
-    <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-500">
-      {children}
-    </div>
-  );
-}
-
 function LabeledBadge({
   label,
   tone,
@@ -254,32 +176,6 @@ function LabeledBadge({
         {label}
       </span>
       <Badge tone={tone}>{children}</Badge>
-    </div>
-  );
-}
-
-function SectionHeader({
-  eyebrow,
-  title,
-  lede,
-}: {
-  eyebrow: string;
-  title: string;
-  lede?: string;
-}) {
-  return (
-    <div className="max-w-3xl">
-      <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-zinc-500">
-        {eyebrow}
-      </p>
-      <h2 className="mt-4 text-3xl font-medium tracking-tight text-zinc-900 sm:text-4xl">
-        {title}
-      </h2>
-      {lede && (
-        <p className="mt-5 text-base leading-7 text-zinc-600 sm:text-lg">
-          {lede}
-        </p>
-      )}
     </div>
   );
 }
@@ -303,18 +199,7 @@ function StrengthDots({ s }: { s: EvidenceStrength }) {
 
 export default function Home() {
   return (
-    <main className="bg-white text-zinc-900">
-      <header className="border-b border-zinc-200 bg-white">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4 lg:px-10">
-          <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-zinc-500">
-            Mine-to-Magnet Capability Tracker
-          </div>
-          <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-zinc-500">
-            V0 &middot; 2026-05-11
-          </div>
-        </div>
-      </header>
-
+    <main className="text-zinc-900">
       <section className="border-b border-zinc-200 bg-white">
         <div className="mx-auto max-w-6xl px-6 py-20 lg:px-10 lg:py-28">
           <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-zinc-500">
@@ -969,24 +854,6 @@ export default function Home() {
         </div>
       </section>
 
-      <footer className="bg-zinc-100">
-        <div className="mx-auto max-w-6xl px-6 py-10 lg:px-10">
-          <div className="grid gap-6 text-xs leading-6 text-zinc-500 lg:grid-cols-[2fr_1fr] lg:gap-12">
-            <p>
-              Mine-to-Magnet Capability Tracker, V0. Editorial scope is limited
-              to rare earths and NdFeB permanent magnets. Public claims are
-              tied to source references with confidence and evidence-status
-              labels. Working-name initiatives are flagged with low confidence
-              pending primary citation. No confidential or private content is
-              published.
-            </p>
-            <div className="font-mono uppercase tracking-[0.22em]">
-              Static V0 &middot; {sources.length} sources &middot;{" "}
-              {claims.length} claims &middot; {initiatives.length} initiatives
-            </div>
-          </div>
-        </div>
-      </footer>
     </main>
   );
 }
