@@ -55,22 +55,22 @@ const metricCards: {
   label: string;
   claimId: string;
 }[] = [
-  {
-    value: "≈ 85–90%",
-    label: "China share of rare-earth refining",
-    claimId: "claim-china-refining-share",
-  },
-  {
-    value: "≈ 9 in 10",
-    label: "China share of sintered NdFeB magnets",
-    claimId: "claim-china-sintered-magnet-share",
-  },
-  {
-    value: "Sustained decline",
-    label: "U.S. mining-engineering pipeline",
-    claimId: "claim-us-mining-eng-decline",
-  },
-];
+    {
+      value: "≈ 85–90%",
+      label: "China share of rare-earth refining",
+      claimId: "claim-china-refining-share",
+    },
+    {
+      value: "≈ 9 in 10",
+      label: "China share of sintered NdFeB magnets",
+      claimId: "claim-china-sintered-magnet-share",
+    },
+    {
+      value: "Sustained decline",
+      label: "U.S. mining-engineering pipeline",
+      claimId: "claim-us-mining-eng-decline",
+    },
+  ];
 
 const keyFindings = [
   {
@@ -95,45 +95,45 @@ const talentDimensions: {
   body: string;
   roleIds: string[];
 }[] = [
-  {
-    title: "Formal education pipeline",
-    body: "Universities and community colleges feeding mining, metallurgy, materials, and chemical engineering programs.",
-    roleIds: ["role-mining-engineer-ree", "role-metallurgist-magnet"],
-  },
-  {
-    title: "Experienced plant operators",
-    body: "Operators who have run separation, sintering, and hydromet circuits at commercial scale and through ramp-up.",
-    roleIds: ["role-sintering-operator", "role-skilled-trades-instrumentation"],
-  },
-  {
-    title: "Process scale-up know-how",
-    body: "Judgment to move a process from pilot to commercial production without losing yield, recovery, or product quality.",
-    roleIds: ["role-separations-engineer", "role-plant-commissioning-lead"],
-  },
-  {
-    title: "Quality and customer qualification",
-    body: "Discipline to shepherd magnets through long automotive, defense, and industrial sampling and audit cycles.",
-    roleIds: ["role-magnet-qa-engineer"],
-  },
-  {
-    title: "EHS and permitting",
-    body: "Capacity to handle NORM, tailings, water, air, and waste permitting at U.S. and allied jurisdictions.",
-    roleIds: ["role-ehs-permitting-lead"],
-  },
-  {
-    title: "Maintenance and commissioning",
-    body: "Skilled trades and commissioning leads who keep plants on spec through ramp-up and steady state.",
-    roleIds: [
-      "role-plant-commissioning-lead",
-      "role-skilled-trades-instrumentation",
-    ],
-  },
-  {
-    title: "Interdisciplinary engineering",
-    body: "Chemical, materials, electrical, and process engineering capacity that can move across stages of a single plant.",
-    roleIds: ["role-hydromet-process-engineer", "role-metallurgist-magnet"],
-  },
-];
+    {
+      title: "Formal education pipeline",
+      body: "Universities and community colleges feeding mining, metallurgy, materials, and chemical engineering programs.",
+      roleIds: ["role-mining-engineer-ree", "role-metallurgist-magnet"],
+    },
+    {
+      title: "Experienced plant operators",
+      body: "Operators who have run separation, sintering, and hydromet circuits at commercial scale and through ramp-up.",
+      roleIds: ["role-sintering-operator", "role-skilled-trades-instrumentation"],
+    },
+    {
+      title: "Process scale-up know-how",
+      body: "Judgment to move a process from pilot to commercial production without losing yield, recovery, or product quality.",
+      roleIds: ["role-separations-engineer", "role-plant-commissioning-lead"],
+    },
+    {
+      title: "Quality and customer qualification",
+      body: "Discipline to shepherd magnets through long automotive, defense, and industrial sampling and audit cycles.",
+      roleIds: ["role-magnet-qa-engineer"],
+    },
+    {
+      title: "EHS and permitting",
+      body: "Capacity to handle NORM, tailings, water, air, and waste permitting at U.S. and allied jurisdictions.",
+      roleIds: ["role-ehs-permitting-lead"],
+    },
+    {
+      title: "Maintenance and commissioning",
+      body: "Skilled trades and commissioning leads who keep plants on spec through ramp-up and steady state.",
+      roleIds: [
+        "role-plant-commissioning-lead",
+        "role-skilled-trades-instrumentation",
+      ],
+    },
+    {
+      title: "Interdisciplinary engineering",
+      body: "Chemical, materials, electrical, and process engineering capacity that can move across stages of a single plant.",
+      roleIds: ["role-hydromet-process-engineer", "role-metallurgist-magnet"],
+    },
+  ];
 
 function stageRiskFromCapabilities(stageId: string): "low" | "medium" | "high" {
   const linked = capabilities.filter((c) => c.stageIds.includes(stageId));
