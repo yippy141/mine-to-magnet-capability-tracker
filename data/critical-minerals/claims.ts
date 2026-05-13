@@ -509,4 +509,128 @@ export const claims: Claim[] = [
     notes:
       "Development-stage company sources are clean, but operating evidence remains limited; keep confidence below high until commissioning or routine production is public.",
   },
+  {
+    id: "claim-application-rare-earth-laser-dopants",
+    text: "Rare-earth ions such as ytterbium, erbium, neodymium, thulium, and holmium are used as active dopants in laser gain media and optical fibers for lasers and amplifiers.",
+    claimType: "fact",
+    geography: ["global"],
+    minerals: ["rare-earths"],
+    confidence: "medium",
+    evidenceStatus: "secondary-supported",
+    sourceIds: [
+      "src-coherent-rare-earth-doped-fiber",
+      "src-mdpi-rare-earth-doped-glass-ceramics",
+    ],
+    asOfDate: "2026-05-13",
+    notes:
+      "Use as exposure evidence for photonics input families. It does not identify device-specific quantities or supplier shares.",
+  },
+  {
+    id: "claim-application-functional-rare-earth-oxides",
+    text: "Rare-earth-doped glasses, ceramics, and oxides are used in optical materials, phosphors, laser ceramics, protective coatings, and other functional photonic materials.",
+    claimType: "fact",
+    geography: ["global"],
+    minerals: ["rare-earths"],
+    confidence: "medium",
+    evidenceStatus: "secondary-supported",
+    sourceIds: [
+      "src-mdpi-rare-earth-doped-glass-ceramics",
+      "src-usgs-mcs-rare-earths",
+    ],
+    asOfDate: "2026-05-13",
+    notes:
+      "Application family is broad; individual ceramic, coating, or optical stack exposure needs product-level validation.",
+  },
+  {
+    id: "claim-application-ree-permanent-magnets-ai-hardware",
+    text: "NdFeB permanent magnets expose AI hardware and data-center infrastructure through motors, actuators, cooling systems, robotics, power equipment, and precision motion systems rather than only through chips.",
+    claimType: "interpretation",
+    geography: ["global"],
+    minerals: ["rare-earths", "ndfeb"],
+    stageIds: ["stage-metals-alloys", "stage-powder-production", "stage-sintered-magnets"],
+    confidence: "medium",
+    evidenceStatus: "partially-supported",
+    sourceIds: [
+      "src-iea-rare-earth-elements-2026",
+      "src-doe-critical-materials",
+    ],
+    asOfDate: "2026-05-13",
+    notes:
+      "Exposure mechanism is systems-level. A specific AI server or optical module BOM would require teardown or supplier documentation.",
+  },
+  {
+    id: "claim-application-gallium-compound-semiconductors",
+    text: "USGS identifies most U.S. gallium consumption as GaAs, GaN, and GaP wafers used in integrated circuits and optoelectronic devices, and China announced export controls on gallium-related items in 2023.",
+    claimType: "fact",
+    geography: ["us", "china", "global"],
+    minerals: ["gallium"],
+    confidence: "high",
+    evidenceStatus: "primary-confirmed",
+    sourceIds: [
+      "src-usgs-gallium-statistics",
+      "src-mofcom-gallium-germanium-export-controls-2023",
+    ],
+    asOfDate: "2026-05-13",
+    notes:
+      "Use for gallium-family exposure in RF, power, laser, LED, detector, and optoelectronic chains; do not infer share in any specific AI accelerator.",
+  },
+  {
+    id: "claim-application-indium-compounds-transparent-conductors",
+    text: "Indium exposure enters photonics and AI hardware through indium compounds including indium tin oxide transparent conductors, while China announced export controls on indium-related items in 2025.",
+    claimType: "fact",
+    geography: ["us", "china", "global"],
+    minerals: ["indium"],
+    confidence: "medium",
+    evidenceStatus: "primary-confirmed",
+    sourceIds: ["src-doe-ito-touchscreens", "src-scio-2025-w-te-bi-mo-in-export-controls"],
+    asOfDate: "2026-05-13",
+    notes:
+      "ITO and indium-compound exposure varies by display, sensor, photonic package, and optoelectronic architecture.",
+  },
+  {
+    id: "claim-application-germanium-materials",
+    text: "USGS describes germanium as used in fiber optics, infrared night-vision devices, and semiconductor substrates, and China announced export controls on germanium-related items in 2023.",
+    claimType: "fact",
+    geography: ["us", "china", "global"],
+    minerals: ["germanium"],
+    confidence: "high",
+    evidenceStatus: "primary-confirmed",
+    sourceIds: [
+      "src-usgs-germanium-profile",
+      "src-mofcom-gallium-germanium-export-controls-2023",
+    ],
+    asOfDate: "2026-05-13",
+    notes:
+      "Use as exposure framing for infrared optics, fiber optics, and semiconductor substrates. The USGS profile is older but still useful for end-use taxonomy.",
+  },
+  {
+    id: "claim-application-electro-optic-dielectric-oxides",
+    text: "Lithium niobate and related electro-optic or dielectric oxide materials are used in optical modulation, frequency conversion, and integrated photonics, making them relevant to photonics interconnect and sensing exposure screens.",
+    claimType: "fact",
+    geography: ["global"],
+    minerals: ["niobium", "lithium"],
+    confidence: "medium",
+    evidenceStatus: "secondary-supported",
+    sourceIds: ["src-mdpi-lithium-niobate-electro-optic-devices"],
+    asOfDate: "2026-05-13",
+    notes:
+      "This claim is about material function, not China supply concentration or export-control status.",
+  },
+  {
+    id: "claim-application-tellurium-ir-ao-radiation",
+    text: "Tellurium exposure includes tellurium dioxide crystals for acousto-optic devices and broader tellurium materials used in infrared, radiation-detection, and optoelectronic contexts; China announced export controls on tellurium-related items in 2025.",
+    claimType: "fact",
+    geography: ["china", "global"],
+    minerals: ["tellurium"],
+    confidence: "medium",
+    evidenceStatus: "primary-confirmed",
+    sourceIds: [
+      "src-usgs-selenium-tellurium-statistics",
+      "src-gh-teo2-crystals",
+      "src-scio-2025-w-te-bi-mo-in-export-controls",
+    ],
+    asOfDate: "2026-05-13",
+    notes:
+      "Tellurium-centered exposure is architecture-specific; this does not imply every photonics or AI hardware system uses tellurium materials.",
+  },
 ];
