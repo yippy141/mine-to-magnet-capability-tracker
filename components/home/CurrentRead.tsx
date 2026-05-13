@@ -1,5 +1,5 @@
 const currentRead = [
-  "April 2025 is the live rare-earth shock; the broader October package is tracked as suspended.",
+  "April 2025 is the live rare-earth licensing constraint; the broader October package is tracked as suspended.",
   "The harder conversion problem sits downstream: separation, metal/alloy, powder, magnets, and qualification.",
   "Allied financing and diplomacy are becoming more visible than the workforce and commissioning systems behind them.",
   "The next useful evidence is operating proof: throughput, customer qualification, staffing, and license-processing visibility.",

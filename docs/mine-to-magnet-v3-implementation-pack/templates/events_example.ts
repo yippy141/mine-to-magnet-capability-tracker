@@ -32,7 +32,7 @@ export const policyEvents: PolicyEvent[] = [
     affectedMaterials: ["samarium", "gadolinium", "terbium", "dysprosium", "lutetium", "scandium", "yttrium"],
     affectedStages: ["stage-separation-oxides", "stage-metals-alloys", "stage-sintered-magnets"],
     summary:
-      "The active rare-earth shock for this tracker: licensing controls on selected medium and heavy rare-earth items raise the urgency of non-China separation and magnet supply.",
+      "The active rare-earth licensing constraint for this tracker: controls on selected medium and heavy rare-earth items raise the urgency of non-China separation and magnet supply.",
     currentStatus: "active",
     statusAsOf: "2026-05-13",
     watchPoint: "License approval timing, shipment volumes, and whether downstream magnet users can qualify alternative feedstock.",

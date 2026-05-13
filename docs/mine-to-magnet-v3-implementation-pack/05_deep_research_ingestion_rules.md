@@ -40,7 +40,7 @@ Do not use them as:
 Add to `events.ts` and `/timeline`.
 
 Must preserve nuance:
-- April 2025 medium/heavy REE controls are the active rare-earth shock.
+- April 2025 medium/heavy REE controls are the active rare-earth licensing constraint.
 - October 2025 broader package may be broader legally, but if suspended, show it as suspended.
 - Do not conflate proposed/suspended controls with active constraints.
 
@@ -93,4 +93,3 @@ Avoid direct public use of:
 - hard Pax Silica membership counts without as-of date,
 - claims about exact company exposure without company filings/product documentation,
 - individual-level talent mapping.
-

@@ -27,7 +27,7 @@ const stageById = (id: string) =>
   supplyChainStages.find((stage) => stage.id === id);
 
 const currentRead = [
-  "April 2025 remains the live rare-earth control shock; the October 2025 broader package is tracked as suspended, not erased.",
+  "April 2025 remains the live rare-earth licensing constraint; the October 2025 broader package is tracked as suspended, not erased.",
   "The capability problem concentrates downstream of ore: separations, metals/alloys, powder, sintered magnets, commissioning, and qualification.",
   "Allied finance and diplomacy are becoming more visible than the workforce and operating-readiness systems behind them.",
   "The useful next evidence is not announcement volume. It is throughput, customer qualification, staffing, license processing, and repeatable output.",

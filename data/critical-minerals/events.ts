@@ -136,7 +136,7 @@ export const events: PolicyEvent[] = [
       "stage-sintered-magnets",
     ],
     summary:
-      "MOFCOM and GACC announced licensing for seven medium and heavy rare-earth families and related items. This is the active rare-earth shock in the tracker.",
+      "MOFCOM and GACC announced licensing for seven medium and heavy rare-earth families and related items. This is the active rare-earth licensing constraint in the tracker.",
     currentStatus: "active",
     statusAsOf: "2026-05-13",
     watchPoint:

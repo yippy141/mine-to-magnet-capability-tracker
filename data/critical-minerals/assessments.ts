@@ -269,7 +269,7 @@ export const assessments: InitiativeCapabilityAssessment[] = [
     claimedOutcome:
       "Tighter Chinese licensing of medium and heavy rare-earth exports, narrowing allied access to several magnet-critical elements.",
     diagnosis:
-      "A supply shock that exposes downstream dependence faster than allied capacity can respond.",
+      "An active licensing constraint that exposes downstream dependence faster than allied capacity can respond.",
     stageIds: [
       "stage-separation-oxides",
       "stage-metals-alloys",
@@ -285,7 +285,7 @@ export const assessments: InitiativeCapabilityAssessment[] = [
     operatingEvidence: "independent-confirmation",
     riskLevel: "very-high",
     riskNote:
-      "Tracked from the allied perspective: this is the shock that the rest of the matrix is responding to. It raises urgency for downstream capacity but does not, by itself, create it.",
+      "Tracked from the allied perspective: this is the active control event that the rest of the matrix is responding to. It raises urgency for downstream capacity but does not, by itself, create it.",
     watchPoints: [
       "License approvals, delays, and denials affecting magnet-critical elements.",
       "Inventory drawdown and substitution behavior among allied manufacturers.",

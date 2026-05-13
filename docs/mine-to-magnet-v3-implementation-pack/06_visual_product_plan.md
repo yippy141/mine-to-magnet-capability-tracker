@@ -34,7 +34,7 @@ Use 3–4 lines, not paragraphs:
 
 - China concentration intensifies downstream.
 - The non-China project pipeline is real but uneven.
-- The rare-earth shock is now an execution problem.
+- The rare-earth licensing constraint is now an execution problem.
 - Workforce and tacit know-how remain least visible in public policy documents.
 
 ## Matrix collapsed row
@@ -94,4 +94,3 @@ Visuals:
 - country evidence cards.
 - role-to-adjacent-industry transfer map.
 - “evidence gap” tags where data is weak.
-

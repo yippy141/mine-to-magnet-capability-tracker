@@ -146,9 +146,13 @@ export const sources: Source[] = [
     id: "src-doe-critical-materials",
     title: "DOE Critical Materials Strategy and Programs",
     publisher: "U.S. Department of Energy",
-    url: "https://www.energy.gov/eere/critical-materials",
+    url: "https://www.energy.gov/cmei/ammto/critical-minerals-and-materials",
+    canonicalUrl:
+      "https://www.energy.gov/eere/ammto/critical-minerals-and-materials",
     sourceType: "official",
     dateAccessed: "2026-05-11",
+    lastChecked: "2026-05-13",
+    locator: "AMMTO Critical Minerals and Materials portfolio page",
     geography: ["us"],
     minerals: ["rare-earths"],
     stages: [

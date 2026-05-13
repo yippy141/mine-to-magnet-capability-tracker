@@ -43,6 +43,8 @@ next-env.d.ts
 # Private and confidential research materials
 private/
 raw-confidential/
+repomix-output*.xml
+repomix-output*
 *.docx
 *.pptx
 *.xlsx
