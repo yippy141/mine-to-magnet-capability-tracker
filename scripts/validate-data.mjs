@@ -63,6 +63,20 @@ function addProjectEvidencePointRefErrors({ projects, validIds }) {
   }
 }
 
+function addApplicationCompanyExampleRefErrors({ applications, validIds }) {
+  for (const application of applications) {
+    for (const example of asArray(application.companyExamples)) {
+      for (const sourceId of asArray(example.sourceIds)) {
+        if (!validIds.has(sourceId)) {
+          errors.push(
+            `application "${idLabel(application, "unknown")}" company example "${example.company ?? "unknown"}" references missing sourceId "${sourceId}"`,
+          );
+        }
+      }
+    }
+  }
+}
+
 function addSourceUrlErrors(source, field, { required = false } = {}) {
   const rawUrl = source[field];
   const sourceId = idLabel(source, "unknown");
@@ -293,6 +307,10 @@ try {
   });
   addProjectEvidencePointRefErrors({
     projects,
+    validIds: sourceIds,
+  });
+  addApplicationCompanyExampleRefErrors({
+    applications,
     validIds: sourceIds,
   });
   addMissingRefErrors({

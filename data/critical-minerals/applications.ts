@@ -4,6 +4,33 @@ export type ApplicationEvidenceStatus =
   | "partially-supported"
   | "unverified-lead";
 
+export const applicationDomains = [
+  { id: "photonics", label: "Photonics" },
+  { id: "lasers", label: "Lasers" },
+  { id: "optical-components", label: "Optical components" },
+  { id: "semiconductor-tools", label: "Semiconductor tools" },
+  { id: "ai-data-centers", label: "AI data centers" },
+  { id: "defense-electronics", label: "Defense electronics" },
+  { id: "manufacturing-exposure", label: "Manufacturing exposure" },
+  { id: "recycling-end-of-life", label: "Recycling / end-of-life" },
+] as const;
+
+export type ApplicationDomain = (typeof applicationDomains)[number]["id"];
+
+export type DomainRelevance =
+  | "core"
+  | "significant"
+  | "selective"
+  | "indirect"
+  | "minimal";
+
+export type CompanyExample = {
+  company: string;
+  role: string;
+  evidenceNote: string;
+  sourceIds: string[];
+};
+
 export type ApplicationExposure = {
   id: string;
   inputFamily: string;
@@ -11,6 +38,8 @@ export type ApplicationExposure = {
   endUses: string[];
   exposureMechanism: string;
   chinaExportControlRelevance: string;
+  domainRelevance: Record<ApplicationDomain, DomainRelevance>;
+  companyExamples?: CompanyExample[];
   evidenceStatus: ApplicationEvidenceStatus;
   confidence: "high" | "medium" | "low";
   caveat: string;
@@ -40,6 +69,25 @@ export const applications: ApplicationExposure[] = [
       "Small dopant quantities can sit inside high-value optical gain media; exposure is less about mass and more about purity, host compatibility, specialty fiber fabrication, and qualified supplier depth.",
     chinaExportControlRelevance:
       "Rare-earth supply chains are exposed to Chinese mining, separation, and magnet-rare-earth concentration; export-control relevance is indirect unless a specific dopant, oxide, fiber, or technology transfer is controlled.",
+    domainRelevance: {
+      photonics: "core",
+      lasers: "core",
+      "optical-components": "significant",
+      "semiconductor-tools": "selective",
+      "ai-data-centers": "significant",
+      "defense-electronics": "significant",
+      "manufacturing-exposure": "core",
+      "recycling-end-of-life": "minimal",
+    },
+    companyExamples: [
+      {
+        company: "Coherent",
+        role: "Rare-earth-doped fiber and laser-material supplier",
+        evidenceNote:
+          "Company technical material describes rare-earth-doped fibers for near-infrared lasers and amplifiers.",
+        sourceIds: ["src-coherent-rare-earth-doped-fiber"],
+      },
+    ],
     evidenceStatus: "secondary-supported",
     confidence: "medium",
     caveat:
@@ -69,6 +117,32 @@ export const applications: ApplicationExposure[] = [
       "The exposure is functional-material substitution risk: performance can depend on purity, particle morphology, coating process, and ceramic qualification rather than bulk rare-earth tonnage.",
     chinaExportControlRelevance:
       "China relevance is mainly upstream rare-earth oxide concentration and processing know-how; the export-control signal is weaker than for explicitly controlled gallium, germanium, indium, or tellurium items.",
+    domainRelevance: {
+      photonics: "selective",
+      lasers: "significant",
+      "optical-components": "significant",
+      "semiconductor-tools": "core",
+      "ai-data-centers": "indirect",
+      "defense-electronics": "selective",
+      "manufacturing-exposure": "core",
+      "recycling-end-of-life": "selective",
+    },
+    companyExamples: [
+      {
+        company: "AGC",
+        role: "Yttria coating supplier for semiconductor-manufacturing equipment",
+        evidenceNote:
+          "Company product page describes Y2O3 and yttrium oxyfluoride coatings for etch and deposition chamber components.",
+        sourceIds: ["src-agc-yttria-coating"],
+      },
+      {
+        company: "Merck KGaA / EMD Electronics",
+        role: "Advanced oxide CMP slurry supplier",
+        evidenceNote:
+          "Company product page describes advanced oxide CMP slurries for semiconductor fabrication.",
+        sourceIds: ["src-merck-advanced-oxide-cmp"],
+      },
+    ],
     evidenceStatus: "secondary-supported",
     confidence: "medium",
     caveat:
@@ -96,6 +170,25 @@ export const applications: ApplicationExposure[] = [
       "Exposure runs through motion, thermal-management, power-conversion, and precision-control subsystems around AI hardware, not only through the compute package itself.",
     chinaExportControlRelevance:
       "High: China dominates refined magnet rare earths and sintered permanent magnet production, and rare-earth export controls can affect magnet-critical materials and downstream availability.",
+    domainRelevance: {
+      photonics: "indirect",
+      lasers: "minimal",
+      "optical-components": "selective",
+      "semiconductor-tools": "indirect",
+      "ai-data-centers": "indirect",
+      "defense-electronics": "significant",
+      "manufacturing-exposure": "significant",
+      "recycling-end-of-life": "significant",
+    },
+    companyExamples: [
+      {
+        company: "Noveon Magnetics",
+        role: "Recycled NdFeB magnet manufacturer",
+        evidenceNote:
+          "Company page describes its San Marcos site and magnet-to-magnet process; treat as company-disclosed context, not independent output confirmation.",
+        sourceIds: ["src-noveon-dfars"],
+      },
+    ],
     evidenceStatus: "partially-supported",
     confidence: "medium",
     caveat:
@@ -120,6 +213,25 @@ export const applications: ApplicationExposure[] = [
       "Gallium exposure appears where III-V compound semiconductors enable speed, RF performance, power density, or optoelectronic conversion that silicon alone may not provide.",
     chinaExportControlRelevance:
       "High: China announced export controls on gallium-related items in 2023, and USGS identifies gallium use in GaAs, GaN, and GaP wafers for ICs and optoelectronics.",
+    domainRelevance: {
+      photonics: "significant",
+      lasers: "significant",
+      "optical-components": "selective",
+      "semiconductor-tools": "selective",
+      "ai-data-centers": "significant",
+      "defense-electronics": "core",
+      "manufacturing-exposure": "core",
+      "recycling-end-of-life": "minimal",
+    },
+    companyExamples: [
+      {
+        company: "Qorvo",
+        role: "GaN RF and power-device supplier",
+        evidenceNote:
+          "Company technology page describes GaN solutions for RF and power applications.",
+        sourceIds: ["src-qorvo-gan-solutions"],
+      },
+    ],
     evidenceStatus: "primary-confirmed",
     confidence: "high",
     caveat:
@@ -143,6 +255,25 @@ export const applications: ApplicationExposure[] = [
       "Indium exposure sits at the interface of conductivity and optical transparency, plus compound-semiconductor detector and photonic-device families.",
     chinaExportControlRelevance:
       "High for control signal: Chinese government sources reported export controls on indium-related items in 2025. Device-level exposure depends on whether the architecture uses ITO or indium compound semiconductors.",
+    domainRelevance: {
+      photonics: "core",
+      lasers: "significant",
+      "optical-components": "significant",
+      "semiconductor-tools": "selective",
+      "ai-data-centers": "core",
+      "defense-electronics": "significant",
+      "manufacturing-exposure": "core",
+      "recycling-end-of-life": "selective",
+    },
+    companyExamples: [
+      {
+        company: "Lumentum",
+        role: "Optical and photonic product supplier for data-center networks",
+        evidenceNote:
+          "Company product page presents data-center optical products; it is used as product-family evidence, not as a material disclosure for every device.",
+        sourceIds: ["src-lumentum-data-center-products"],
+      },
+    ],
     evidenceStatus: "primary-confirmed",
     confidence: "medium",
     caveat:
@@ -163,6 +294,28 @@ export const applications: ApplicationExposure[] = [
       "Germanium exposure is strongest where infrared transmission, fiber-optic glass chemistry, or high-speed semiconductor materials matter to sensing, communications, or packaging.",
     chinaExportControlRelevance:
       "High: China announced export controls on germanium-related items in 2023, and USGS describes germanium uses in fiber optics, infrared devices, and semiconductor substrates.",
+    domainRelevance: {
+      photonics: "significant",
+      lasers: "selective",
+      "optical-components": "core",
+      "semiconductor-tools": "selective",
+      "ai-data-centers": "significant",
+      "defense-electronics": "core",
+      "manufacturing-exposure": "core",
+      "recycling-end-of-life": "significant",
+    },
+    companyExamples: [
+      {
+        company: "Umicore",
+        role: "Germanium material and infrared-optics supplier",
+        evidenceNote:
+          "Company pages describe germanium tetrachloride and infrared-optics products.",
+        sourceIds: [
+          "src-umicore-germanium-tetrachloride",
+          "src-umicore-infrared-optics",
+        ],
+      },
+    ],
     evidenceStatus: "primary-confirmed",
     confidence: "high",
     caveat:
@@ -191,6 +344,25 @@ export const applications: ApplicationExposure[] = [
       "Exposure comes from specialized crystal growth, wafer quality, domain engineering, and thin-film platform availability rather than commodity tonnage.",
     chinaExportControlRelevance:
       "Currently indirect in this screen: niobium, tantalum, lithium, and oxide-wafer supply chains matter, but the selected source does not establish a China export-control event for this whole family.",
+    domainRelevance: {
+      photonics: "core",
+      lasers: "selective",
+      "optical-components": "core",
+      "semiconductor-tools": "core",
+      "ai-data-centers": "significant",
+      "defense-electronics": "significant",
+      "manufacturing-exposure": "core",
+      "recycling-end-of-life": "selective",
+    },
+    companyExamples: [
+      {
+        company: "Coherent",
+        role: "Lithium-niobate wafer supplier",
+        evidenceNote:
+          "Company product page describes lithium-niobate wafers for waveguides, modulators, and sensors.",
+        sourceIds: ["src-coherent-lithium-niobate-wafers"],
+      },
+    ],
     evidenceStatus: "secondary-supported",
     confidence: "medium",
     caveat:
@@ -211,6 +383,25 @@ export const applications: ApplicationExposure[] = [
       "Tellurium exposure appears in specialty crystal and compound materials where optical, acoustic, or radiation-response properties are hard to substitute quickly.",
     chinaExportControlRelevance:
       "High for control signal: Chinese government sources reported export controls on tellurium-related items in 2025; USGS also treats tellurium as a byproduct commodity with concentrated supply context.",
+    domainRelevance: {
+      photonics: "selective",
+      lasers: "selective",
+      "optical-components": "core",
+      "semiconductor-tools": "selective",
+      "ai-data-centers": "minimal",
+      "defense-electronics": "core",
+      "manufacturing-exposure": "significant",
+      "recycling-end-of-life": "selective",
+    },
+    companyExamples: [
+      {
+        company: "G&H",
+        role: "Tellurium-dioxide crystal supplier",
+        evidenceNote:
+          "Company materials page describes TeO2 crystals used in acousto-optic devices.",
+        sourceIds: ["src-gh-teo2-crystals"],
+      },
+    ],
     evidenceStatus: "primary-confirmed",
     confidence: "medium",
     caveat:

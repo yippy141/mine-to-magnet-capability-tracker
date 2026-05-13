@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
-import { Badge } from "@/components/Badge";
+import { Badge, type BadgeTone } from "@/components/Badge";
 import { FieldLabel } from "@/components/FieldLabel";
 import { SectionHeader } from "@/components/SectionHeader";
 import { confidenceTone, evidenceTone, humanize } from "@/components/tones";
 import {
+  applicationDomains,
   applicationExposureCaveat,
   applications,
+  type DomainRelevance,
 } from "@/data/critical-minerals/applications";
 import { claims } from "@/data/critical-minerals/claims";
 import { sources } from "@/data/critical-minerals/sources";
@@ -20,6 +22,44 @@ const claimById = (id: string) => claims.find((claim) => claim.id === id);
 const sourceById = (id: string) =>
   sources.find((source) => source.id === id);
 
+const relevanceLabels: Record<DomainRelevance, string> = {
+  core: "Core",
+  significant: "Significant",
+  selective: "Selective",
+  indirect: "Indirect",
+  minimal: "Minimal",
+};
+
+function relevanceTone(relevance: DomainRelevance): BadgeTone {
+  switch (relevance) {
+    case "core":
+      return "critical";
+    case "significant":
+      return "warning";
+    case "selective":
+      return "caution";
+    case "indirect":
+      return "info";
+    case "minimal":
+      return "subtle";
+  }
+}
+
+function relevanceCellClasses(relevance: DomainRelevance) {
+  switch (relevance) {
+    case "core":
+      return "bg-red-50 text-red-800 ring-red-100";
+    case "significant":
+      return "bg-orange-50 text-orange-900 ring-orange-100";
+    case "selective":
+      return "bg-amber-50 text-amber-900 ring-amber-100";
+    case "indirect":
+      return "bg-sky-50 text-sky-800 ring-sky-100";
+    case "minimal":
+      return "bg-white text-zinc-500 ring-zinc-200";
+  }
+}
+
 function Caret() {
   return (
     <svg
@@ -32,6 +72,64 @@ function Caret() {
     >
       <path d="M7 5l5 5-5 5" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
+  );
+}
+
+function DomainIntensityMatrix() {
+  return (
+    <div className="mt-12 overflow-x-auto border border-zinc-200">
+      <table className="min-w-[980px] w-full border-collapse bg-white text-left">
+        <caption className="sr-only">
+          Domain-intensity matrix for application exposure families
+        </caption>
+        <thead>
+          <tr className="border-b border-zinc-200 bg-zinc-50">
+            <th
+              scope="col"
+              className="sticky left-0 z-10 w-64 bg-zinc-50 px-4 py-3 text-xs font-medium uppercase tracking-[0.18em] text-zinc-500"
+            >
+              Input family
+            </th>
+            {applicationDomains.map((domain) => (
+              <th
+                key={domain.id}
+                scope="col"
+                className="min-w-28 px-3 py-3 text-xs font-medium uppercase tracking-[0.14em] text-zinc-500"
+              >
+                {domain.label}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {applications.map((application) => (
+            <tr key={application.id} className="border-b border-zinc-100">
+              <th
+                scope="row"
+                className="sticky left-0 z-10 max-w-64 bg-white px-4 py-4 text-sm font-medium leading-5 text-zinc-900"
+              >
+                {application.inputFamily}
+              </th>
+              {applicationDomains.map((domain) => {
+                const relevance = application.domainRelevance[domain.id];
+                return (
+                  <td key={domain.id} className="px-3 py-4 align-top">
+                    <span
+                      className={
+                        "inline-flex rounded-sm px-2 py-1 font-mono text-[10px] uppercase tracking-[0.14em] ring-1 ring-inset " +
+                        relevanceCellClasses(relevance)
+                      }
+                    >
+                      {relevanceLabels[relevance]}
+                    </span>
+                  </td>
+                );
+              })}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
 }
 
@@ -88,6 +186,17 @@ export default function ApplicationsPage() {
             title="Photonics and AI Hardware Exposure"
             lede="Rows flag material families where supply concentration, export-control signaling, specialty processing, or qualification depth could matter. They do not assert universal use across all AI hardware."
           />
+
+          <DomainIntensityMatrix />
+          <div className="mt-5 flex flex-wrap gap-1.5">
+            {(["core", "significant", "selective", "indirect", "minimal"] as const).map(
+              (level) => (
+                <Badge key={level} tone={relevanceTone(level)} size="xs">
+                  {relevanceLabels[level]}
+                </Badge>
+              ),
+            )}
+          </div>
 
           <div className="mt-12 border-t border-zinc-200">
             {applications.map((application) => (
@@ -156,6 +265,47 @@ export default function ApplicationsPage() {
                       <FieldLabel>End uses</FieldLabel>
                       <TextList items={application.endUses} />
                     </div>
+                    {application.companyExamples &&
+                      application.companyExamples.length > 0 && (
+                        <div>
+                          <FieldLabel>Company examples</FieldLabel>
+                          <ul className="mt-3 space-y-4">
+                            {application.companyExamples.map((example) => (
+                              <li
+                                key={example.company}
+                                className="border-l-2 border-zinc-200 pl-3"
+                              >
+                                <div className="text-sm font-medium text-zinc-900">
+                                  {example.company}
+                                </div>
+                                <p className="mt-1 text-sm leading-6 text-zinc-700">
+                                  {example.role}
+                                </p>
+                                <p className="mt-1 text-xs leading-5 text-zinc-500">
+                                  {example.evidenceNote}
+                                </p>
+                                <div className="mt-2 flex flex-wrap gap-2">
+                                  {example.sourceIds.map((sourceId) => {
+                                    const source = sourceById(sourceId);
+                                    if (!source) return null;
+                                    return (
+                                      <a
+                                        key={sourceId}
+                                        href={source.url}
+                                        className="text-xs text-zinc-700 underline decoration-zinc-300 underline-offset-2 hover:decoration-zinc-700"
+                                        target="_blank"
+                                        rel="noreferrer"
+                                      >
+                                        {source.publisher}
+                                      </a>
+                                    );
+                                  })}
+                                </div>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
                     <div>
                       <FieldLabel>China / export-control relevance</FieldLabel>
                       <p className="mt-2 text-sm leading-6 text-zinc-700">
