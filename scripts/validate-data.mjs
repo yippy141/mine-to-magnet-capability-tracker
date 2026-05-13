@@ -213,6 +213,7 @@ try {
     projectsModule,
     applicationsModule,
     eventsModule,
+    workforceModule,
   ] = await Promise.all([
     loadDataModule("sources.ts"),
     loadDataModule("claims.ts"),
@@ -225,6 +226,7 @@ try {
     loadDataModule("projects.ts"),
     loadDataModule("applications.ts"),
     loadDataModule("events.ts"),
+    loadDataModule("workforce-metrics.ts"),
   ]);
 
   const sources = sourcesModule.sources;
@@ -238,9 +240,17 @@ try {
   const projects = projectsModule.projects;
   const applications = applicationsModule.applications;
   const events = eventsModule.events;
+  const workforceMetrics = workforceModule.workforceMetrics;
+  const workforceWhoLayers = workforceModule.workforceWhoLayers;
+  const internationalWorkforceEvidence =
+    workforceModule.internationalWorkforceEvidence;
+  const roleTrainingLadder = workforceModule.roleTrainingLadder;
+  const adjacentIndustryTransfers = workforceModule.adjacentIndustryTransfers;
+  const workforceEvidenceGaps = workforceModule.workforceEvidenceGaps;
 
   const sourceIds = new Set(sources.map((source) => source.id));
   const claimIds = new Set(claims.map((claim) => claim.id));
+  const roleIds = new Set(roles.map((role) => role.id));
   const initiativeIds = new Set(
     initiatives.map((initiative) => initiative.id),
   );
@@ -320,6 +330,41 @@ try {
     itemType: "event",
     refType: "sourceId",
   });
+  addMissingRefErrors({
+    items: workforceMetrics,
+    field: "sourceIds",
+    validIds: sourceIds,
+    itemType: "workforce metric",
+    refType: "sourceId",
+  });
+  addMissingRefErrors({
+    items: internationalWorkforceEvidence,
+    field: "sourceIds",
+    validIds: sourceIds,
+    itemType: "workforce geography",
+    refType: "sourceId",
+  });
+  addMissingRefErrors({
+    items: roleTrainingLadder,
+    field: "sourceIds",
+    validIds: sourceIds,
+    itemType: "role training ladder step",
+    refType: "sourceId",
+  });
+  addMissingRefErrors({
+    items: adjacentIndustryTransfers,
+    field: "sourceIds",
+    validIds: sourceIds,
+    itemType: "adjacent industry transfer",
+    refType: "sourceId",
+  });
+  addMissingRefErrors({
+    items: workforceEvidenceGaps,
+    field: "sourceIds",
+    validIds: sourceIds,
+    itemType: "workforce evidence gap",
+    refType: "sourceId",
+  });
 
   addMissingRefErrors({
     items: assessments,
@@ -368,6 +413,13 @@ try {
     field: "claimIds",
     validIds: claimIds,
     itemType: "event",
+    refType: "claimId",
+  });
+  addMissingRefErrors({
+    items: workforceMetrics,
+    field: "claimIds",
+    validIds: claimIds,
+    itemType: "workforce metric",
     refType: "claimId",
   });
 
@@ -427,6 +479,35 @@ try {
     validIds: stageIds,
     itemType: "event",
     refType: "stageId",
+  });
+  addMissingRefErrors({
+    items: adjacentIndustryTransfers,
+    field: "stageIds",
+    validIds: stageIds,
+    itemType: "adjacent industry transfer",
+    refType: "stageId",
+  });
+
+  addMissingRefErrors({
+    items: workforceWhoLayers,
+    field: "roleIds",
+    validIds: roleIds,
+    itemType: "workforce who layer",
+    refType: "roleId",
+  });
+  addMissingRefErrors({
+    items: roleTrainingLadder,
+    field: "roleIds",
+    validIds: roleIds,
+    itemType: "role training ladder step",
+    refType: "roleId",
+  });
+  addMissingRefErrors({
+    items: adjacentIndustryTransfers,
+    field: "targetRoles",
+    validIds: roleIds,
+    itemType: "adjacent industry transfer",
+    refType: "roleId",
   });
 
   addMissingRefErrors({
