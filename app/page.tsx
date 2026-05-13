@@ -20,6 +20,7 @@ import { capabilities } from "@/data/critical-minerals/capabilities";
 import { roles } from "@/data/critical-minerals/roles";
 import { assessments } from "@/data/critical-minerals/assessments";
 import { updateLog } from "@/data/critical-minerals/update-log";
+import { heroMetrics } from "@/data/critical-minerals/hero-metrics";
 
 const stageById = (id: string) => supplyChainStages.find((s) => s.id === id);
 const sourceById = (id: string) => sources.find((s) => s.id === id);
@@ -50,28 +51,6 @@ const severityGroups: { label: string; severity: RiskLevel; tone: BadgeTone }[] 
     { label: "High severity", severity: "high", tone: "warning" },
     { label: "Medium severity", severity: "medium", tone: "caution" },
     { label: "Lower severity", severity: "low", tone: "positive" },
-  ];
-
-const metricCards: {
-  value: string;
-  label: string;
-  claimId: string;
-}[] = [
-    {
-      value: "≈ 85–90%",
-      label: "China share of rare-earth refining",
-      claimId: "claim-china-refining-share",
-    },
-    {
-      value: "≈ 9 in 10",
-      label: "China share of sintered NdFeB magnets",
-      claimId: "claim-china-sintered-magnet-share",
-    },
-    {
-      value: "Sustained decline",
-      label: "U.S. mining-engineering pipeline",
-      claimId: "claim-us-mining-eng-decline",
-    },
   ];
 
 const keyFindings = [
@@ -218,19 +197,20 @@ export default function Home() {
             environmental and permitting capacity.
           </p>
 
-          <div className="mt-14 grid gap-px overflow-hidden rounded-sm border border-zinc-200 bg-zinc-200 sm:grid-cols-3">
-            {metricCards.map((m) => {
-              const c = claimById(m.claimId);
-              const src = c?.sourceIds[0]
-                ? sourceById(c.sourceIds[0])
-                : undefined;
+          <div className="mt-14 grid gap-px overflow-hidden rounded-sm border border-zinc-200 bg-zinc-200 sm:grid-cols-2 lg:grid-cols-4">
+            {heroMetrics.map((m) => {
+              const c = m.claimIds[0] ? claimById(m.claimIds[0]) : undefined;
+              const src = m.sourceIds[0] ? sourceById(m.sourceIds[0]) : undefined;
               return (
-                <div key={m.claimId} className="bg-white p-6 sm:p-7">
+                <div key={m.id} className="bg-white p-6 sm:p-7">
                   <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-500">
-                    {m.label}
+                    {m.eyebrow}
                   </div>
                   <div className="mt-4 text-3xl font-medium tracking-tight text-zinc-900 sm:text-4xl">
                     {m.value}
+                  </div>
+                  <div className="mt-3 text-sm leading-5 text-zinc-600">
+                    {m.label}
                   </div>
                   <div className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-zinc-500">
                     {src && <span>{src.publisher}</span>}

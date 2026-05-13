@@ -201,9 +201,11 @@ export const sourceCandidates: SourceCandidate[] = [
     jurisdiction: ["global"],
     discoveredInPackIds: ["pack-concentration-metrics"],
     candidateForEntities: ["rare-earths", "ndfeb", "hero-metrics"],
-    verificationStatus: "unreviewed",
+    verificationStatus: "verified",
+    existingSourceId: "src-iea-rare-earth-elements-2026",
+    lastChecked: "2026-05-13",
     verificationNotes:
-      "Candidate source for 2024 mine-to-magnet concentration metrics. Verify exact values before promotion.",
+      "Promoted for the 2024 hero concentration metrics.",
   },
   {
     id: "cand-usgs-rare-earths-2026",
@@ -231,8 +233,10 @@ export const sourceCandidates: SourceCandidate[] = [
     jurisdiction: ["us"],
     discoveredInPackIds: ["pack-workforce"],
     candidateForEntities: ["workforce", "mining-engineering-pipeline"],
-    verificationStatus: "unreviewed",
+    verificationStatus: "verified",
+    existingSourceId: "src-nasem-mineral-resources-workforce",
+    lastChecked: "2026-05-13",
     verificationNotes:
-      "Candidate source for mineral-resources workforce figures. Verify exact enrollment and completion figures before promotion.",
+      "Promoted for the spring 2023 U.S. mining-engineering undergraduate enrollment metric.",
   },
 ];

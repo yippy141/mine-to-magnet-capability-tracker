@@ -25,4 +25,13 @@ export const updateLog: UpdateLogEntry[] = [
       "Added the Pax Silica Fund and NETL workforce-development portfolio as separate initiatives, with concise claims and source links.",
     ],
   },
+  {
+    date: "2026-05-13",
+    title: "Pass 3: hero metrics replaced",
+    notes: [
+      "Replaced rounded homepage metrics with four exact IEA and National Academies figures.",
+      "Added a dedicated hero-metrics data file so the homepage renders metric cards from static TypeScript data.",
+      "Promoted IEA Rare Earth Elements 2026 and the National Academies mineral-resources workforce workshop as public source records for the new hero claims.",
+    ],
+  },
 ];

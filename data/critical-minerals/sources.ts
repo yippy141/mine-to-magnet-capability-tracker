@@ -39,6 +39,41 @@ export const sources: Source[] = [
       "Authoritative annual reference for global REE production and U.S. import reliance. Cite the most recent MCS edition for the year being quoted.",
   },
   {
+    id: "src-iea-rare-earth-elements-2026",
+    title: "Rare Earth Elements",
+    publisher: "International Energy Agency",
+    url: "https://www.iea.org/reports/rare-earth-elements",
+    sourceType: "institutional-data",
+    datePublished: "2026",
+    dateAccessed: "2026-05-13",
+    geography: ["global", "china"],
+    minerals: ["rare-earths", "ndfeb"],
+    stages: [
+      "stage-mining",
+      "stage-separation-oxides",
+      "stage-sintered-magnets",
+    ],
+    confidence: "high",
+    notes:
+      "IEA 2026 report on rare-earth-element supply chains. Use for 2024 magnet-rare-earth mining, refining, and sintered permanent magnet concentration metrics.",
+  },
+  {
+    id: "src-nasem-mineral-resources-workforce",
+    title:
+      "Building Capacity for the U.S. Mineral Resources Workforce: Proceedings of a Workshop",
+    publisher: "National Academies of Sciences, Engineering, and Medicine",
+    url: "https://www.nationalacademies.org/publications/27733",
+    sourceType: "institutional-data",
+    datePublished: "2024",
+    dateAccessed: "2026-05-13",
+    geography: ["us"],
+    minerals: ["rare-earths"],
+    stages: ["stage-mining", "stage-beneficiation"],
+    confidence: "high",
+    notes:
+      "National Academies workshop proceedings on U.S. mineral resources workforce capacity. Use for mining-engineering enrollment trend context.",
+  },
+  {
     id: "src-dla-strategic-materials",
     title: "DLA Strategic Materials Program",
     publisher: "U.S. Defense Logistics Agency",
