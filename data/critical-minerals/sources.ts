@@ -13,9 +13,16 @@ export type Source = {
   title: string;
   publisher: string;
   url: string;
+  canonicalUrl?: string;
+  archivedUrl?: string;
   sourceType: SourceType;
+  language?: string;
+  translatedTitle?: string;
   datePublished?: string;
   dateAccessed: string;
+  lastChecked?: string;
+  locator?: string;
+  evidenceExcerpt?: string;
   geography?: string[];
   minerals?: string[];
   stages?: string[];
@@ -30,7 +37,10 @@ export const sources: Source[] = [
     publisher: "U.S. Geological Survey",
     url: "https://www.usgs.gov/centers/national-minerals-information-center/rare-earths-statistics-and-information",
     sourceType: "official",
+    language: "en",
     dateAccessed: "2026-05-11",
+    lastChecked: "2026-05-13",
+    locator: "Rare Earths commodity statistics page",
     geography: ["global", "us"],
     minerals: ["rare-earths"],
     stages: ["stage-mining", "stage-separation-oxides"],
@@ -44,8 +54,13 @@ export const sources: Source[] = [
     publisher: "International Energy Agency",
     url: "https://www.iea.org/reports/rare-earth-elements",
     sourceType: "institutional-data",
+    language: "en",
     datePublished: "2026",
     dateAccessed: "2026-05-13",
+    lastChecked: "2026-05-13",
+    locator: "2026 report landing page and summary metrics",
+    evidenceExcerpt:
+      "Supports 2024 mine, refined-output, and sintered permanent magnet concentration metrics for magnet rare earths.",
     geography: ["global", "china"],
     minerals: ["rare-earths", "ndfeb"],
     stages: [
@@ -64,8 +79,11 @@ export const sources: Source[] = [
     publisher: "National Academies of Sciences, Engineering, and Medicine",
     url: "https://www.nationalacademies.org/publications/27733",
     sourceType: "institutional-data",
+    language: "en",
     datePublished: "2024",
     dateAccessed: "2026-05-13",
+    lastChecked: "2026-05-13",
+    locator: "Workshop proceedings publication page",
     geography: ["us"],
     minerals: ["rare-earths"],
     stages: ["stage-mining", "stage-beneficiation"],
@@ -93,7 +111,12 @@ export const sources: Source[] = [
     publisher: "Export-Import Bank of the United States",
     url: "https://www.exim.gov/news/fact-sheet/project-vault",
     sourceType: "official",
+    language: "en",
     dateAccessed: "2026-05-13",
+    lastChecked: "2026-05-13",
+    locator: "EXIM fact sheet",
+    evidenceExcerpt:
+      "Supports Project Vault as an announced strategic critical minerals reserve financing structure.",
     geography: ["us"],
     minerals: ["rare-earths"],
     stages: ["stage-separation-oxides", "stage-metals-alloys", "stage-sintered-magnets"],
@@ -127,8 +150,11 @@ export const sources: Source[] = [
     publisher: "U.S. Department of Energy",
     url: "https://www.energy.gov/cmm/articles/just-launched-critical-materials-career-map",
     sourceType: "official",
+    language: "en",
     datePublished: "2025-12-17",
     dateAccessed: "2026-05-13",
+    lastChecked: "2026-05-13",
+    locator: "DOE CMM announcement",
     geography: ["us"],
     minerals: ["rare-earths"],
     stages: [
@@ -147,7 +173,10 @@ export const sources: Source[] = [
     publisher: "U.S. Department of Energy / AMMTO",
     url: "https://criticalmaterials.careerpathplatform.com/map/",
     sourceType: "official",
+    language: "en",
     dateAccessed: "2026-05-13",
+    lastChecked: "2026-05-13",
+    locator: "Live career-map tool",
     geography: ["us"],
     minerals: ["rare-earths"],
     stages: [
@@ -166,7 +195,10 @@ export const sources: Source[] = [
     publisher: "National Energy Technology Laboratory",
     url: "https://www.netl.doe.gov/resource-sustainability/critical-minerals-and-materials/workforce-development",
     sourceType: "official",
+    language: "en",
     dateAccessed: "2026-05-13",
+    lastChecked: "2026-05-13",
+    locator: "NETL workforce-development overview",
     geography: ["us"],
     minerals: ["rare-earths"],
     stages: ["stage-mining", "stage-beneficiation", "stage-separation-oxides"],
@@ -193,8 +225,11 @@ export const sources: Source[] = [
     publisher: "U.S. Department of State",
     url: "https://www.state.gov/releases/office-of-the-spokesperson/2025/12/pax-silica-initiative/",
     sourceType: "official",
+    language: "en",
     datePublished: "2025-12-11",
     dateAccessed: "2026-05-13",
+    lastChecked: "2026-05-13",
+    locator: "State Department release",
     geography: ["us", "allies"],
     minerals: ["rare-earths"],
     stages: [
@@ -212,8 +247,11 @@ export const sources: Source[] = [
     publisher: "U.S. Department of State",
     url: "https://www.state.gov/releases/office-of-the-spokesperson/2026/03/department-of-state-launches-pax-silica-fund/",
     sourceType: "official",
+    language: "en",
     datePublished: "2026-03-26",
     dateAccessed: "2026-05-13",
+    lastChecked: "2026-05-13",
+    locator: "State Department release",
     geography: ["us", "allies"],
     minerals: ["rare-earths"],
     stages: [
@@ -232,8 +270,11 @@ export const sources: Source[] = [
     publisher: "U.S. Department of State",
     url: "https://www.state.gov/releases/office-of-the-spokesperson/2026/02/2026-critical-minerals-ministerial/",
     sourceType: "official",
+    language: "en",
     datePublished: "2026-02-04",
     dateAccessed: "2026-05-13",
+    lastChecked: "2026-05-13",
+    locator: "State Department fact sheet",
     geography: ["us", "allies", "global"],
     minerals: ["rare-earths"],
     stages: [
@@ -249,12 +290,21 @@ export const sources: Source[] = [
   {
     id: "src-mofcom-china-export-2025-04",
     title:
-      "Announcement on Export Controls of Certain Medium and Heavy Rare-Earth Items",
+      "商务部 海关总署公告2025年第18号 公布对部分中重稀土相关物项实施出口管制的决定",
     publisher: "Ministry of Commerce of the People's Republic of China",
-    url: "https://english.mofcom.gov.cn/",
+    url: "https://www.mofcom.gov.cn/zcfb/blgg/art/2025/art_a6c9fc3558e443d69950a6d814af8c21.html",
+    canonicalUrl:
+      "https://english.mofcom.gov.cn/Policies/AnnouncementsOrders/art/2025/art_0dd87cbee7b045bf93fabe6ab2faceee.html",
     sourceType: "official",
+    language: "zh-CN",
+    translatedTitle:
+      "Announcement No.18 of 2025 announcing export controls on some medium and heavy rare-earth related items",
     datePublished: "2025-04-04",
     dateAccessed: "2026-05-11",
+    lastChecked: "2026-05-13",
+    locator: "MOFCOM/GACC Announcement No. 18 of 2025",
+    evidenceExcerpt:
+      "Announces export controls, effective on issuance, for samarium, gadolinium, terbium, dysprosium, lutetium, scandium, yttrium, and related items.",
     geography: ["china", "global"],
     minerals: ["rare-earths"],
     stages: [
@@ -262,9 +312,9 @@ export const sources: Source[] = [
       "stage-metals-alloys",
       "stage-sintered-magnets",
     ],
-    confidence: "medium",
+    confidence: "high",
     notes:
-      "Primary Chinese-government announcement of expanded export-licensing requirements on medium and heavy rare earths in April 2025. Confirm bulletin URL against the official Chinese-language gazette and cross-check element coverage with English-language wire reporting before quoting specifics.",
+      "Exact official Chinese-language MOFCOM/GACC announcement, with an official English MOFCOM translation linked as the canonical companion URL. Use for the existence, timing, and listed material categories of the April 2025 controls.",
   },
   {
     id: "src-csis-critical-minerals",
@@ -317,10 +367,15 @@ export const sources: Source[] = [
     title:
       "MP Materials Selects Northlake, Texas, as the Site of 10X, a New U.S. Rare Earth Magnet Manufacturing Campus",
     publisher: "MP Materials",
-    url: "https://mpmaterials.com/news//mp-materials-selects-northlake-texas-as-the-site-of-10X-a-new-us-rare-earth-magnet-manufacturing-campus/",
+    url: "https://mpmaterials.com/news/mp-materials-selects-northlake-texas-as-the-site-of-10X-a-new-us-rare-earth-magnet-manufacturing-campus/",
     sourceType: "company",
+    language: "en",
     datePublished: "2026-02-26",
     dateAccessed: "2026-05-13",
+    lastChecked: "2026-05-13",
+    locator: "MP Materials news release",
+    evidenceExcerpt:
+      "Supports Northlake as the selected 10X campus site and the company-stated planned contribution to U.S. NdFeB magnet capacity.",
     geography: ["us"],
     minerals: ["rare-earths", "ndfeb"],
     stages: [

@@ -1,0 +1,2 @@
+id,title,publisher,url,language,source_type,date_published,geography,minerals,stage_or_topic,claim_it_might_support,verification_status,caveat,next_action
+candidate-example,Example source title,Example publisher,https://example.com,en,official,2026-01-01,US,rare-earths,separation,This source may support a claim about separation capacity,lead-only,Needs exact page/figure verified,Open and verify before adding to sources.ts

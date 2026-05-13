@@ -124,6 +124,11 @@ export default function SourcesPage() {
                       >
                         {s.title}
                       </a>
+                      {s.translatedTitle && (
+                        <div className="mt-1 text-sm leading-6 text-zinc-600">
+                          {s.translatedTitle}
+                        </div>
+                      )}
                       <div className="mt-1 text-sm text-zinc-600">
                         {s.publisher}
                       </div>
@@ -135,6 +140,11 @@ export default function SourcesPage() {
                       <Badge tone="subtle" size="xs">
                         {humanize(s.sourceType)}
                       </Badge>
+                      {s.language && (
+                        <Badge tone="subtle" size="xs">
+                          {s.language}
+                        </Badge>
+                      )}
                     </div>
                   </div>
 
@@ -143,7 +153,59 @@ export default function SourcesPage() {
                       <span>Published {s.datePublished}</span>
                     )}
                     <span>Accessed {s.dateAccessed}</span>
+                    {s.lastChecked && <span>Checked {s.lastChecked}</span>}
                   </div>
+
+                  {(s.locator ||
+                    s.evidenceExcerpt ||
+                    s.canonicalUrl ||
+                    s.archivedUrl) && (
+                    <div className="space-y-3 border-t border-zinc-100 pt-4">
+                      {s.locator && (
+                        <div>
+                          <FieldLabel>Locator</FieldLabel>
+                          <p className="mt-1.5 text-sm leading-6 text-zinc-600">
+                            {s.locator}
+                          </p>
+                        </div>
+                      )}
+                      {s.evidenceExcerpt && (
+                        <div>
+                          <FieldLabel>Evidence excerpt</FieldLabel>
+                          <p className="mt-1.5 text-sm leading-6 text-zinc-600">
+                            {s.evidenceExcerpt}
+                          </p>
+                        </div>
+                      )}
+                      {(s.canonicalUrl || s.archivedUrl) && (
+                        <div>
+                          <FieldLabel>Source links</FieldLabel>
+                          <div className="mt-1.5 flex flex-wrap gap-x-4 gap-y-1 text-sm text-zinc-600">
+                            {s.canonicalUrl && (
+                              <a
+                                href={s.canonicalUrl}
+                                className="underline decoration-zinc-300 underline-offset-2 hover:decoration-zinc-700"
+                                target="_blank"
+                                rel="noreferrer"
+                              >
+                                Canonical
+                              </a>
+                            )}
+                            {s.archivedUrl && (
+                              <a
+                                href={s.archivedUrl}
+                                className="underline decoration-zinc-300 underline-offset-2 hover:decoration-zinc-700"
+                                target="_blank"
+                                rel="noreferrer"
+                              >
+                                Archived
+                              </a>
+                            )}
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  )}
 
                   {(s.geography?.length ||
                     s.minerals?.length ||

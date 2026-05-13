@@ -49,6 +49,55 @@ function addMissingRefErrors({ items, field, validIds, itemType, refType }) {
   }
 }
 
+function addSourceUrlErrors(source, field, { required = false } = {}) {
+  const rawUrl = source[field];
+  const sourceId = idLabel(source, "unknown");
+
+  if (rawUrl === undefined || rawUrl === null) {
+    if (required) {
+      errors.push(`source "${sourceId}" has an empty URL in ${field}`);
+    }
+    return;
+  }
+
+  const url = String(rawUrl).trim();
+
+  if (!url) {
+    errors.push(`source "${sourceId}" has an empty URL in ${field}`);
+    return;
+  }
+
+  if (url === "#pending-citation") {
+    errors.push(`source "${sourceId}" has pending URL marker in ${field}`);
+    return;
+  }
+
+  let parsedUrl;
+
+  try {
+    parsedUrl = new URL(url);
+  } catch {
+    errors.push(`source "${sourceId}" has malformed URL "${url}" in ${field}`);
+    return;
+  }
+
+  if (!["http:", "https:"].includes(parsedUrl.protocol)) {
+    errors.push(
+      `source "${sourceId}" has non-http URL "${url}" in ${field}`,
+    );
+  }
+
+  if (/\s/.test(url)) {
+    errors.push(`source "${sourceId}" has whitespace in URL "${url}"`);
+  }
+
+  if (parsedUrl.pathname.includes("//")) {
+    errors.push(
+      `source "${sourceId}" has obvious double slash in URL path "${url}"`,
+    );
+  }
+}
+
 async function listTextFiles(rootDir) {
   const files = [];
   const textExtensions = new Set([
@@ -343,10 +392,9 @@ try {
   });
 
   for (const source of sources) {
-    const url = source.url?.trim();
-    if (!url || url === "#pending-citation") {
-      errors.push(`source "${source.id}" has an empty or pending URL`);
-    }
+    addSourceUrlErrors(source, "url", { required: true });
+    addSourceUrlErrors(source, "canonicalUrl");
+    addSourceUrlErrors(source, "archivedUrl");
   }
 
   const sourceById = new Map(sources.map((source) => [source.id, source]));
