@@ -133,6 +133,7 @@ try {
     rolesModule,
     stagesModule,
     heroMetricsModule,
+    projectsModule,
   ] = await Promise.all([
     loadDataModule("sources.ts"),
     loadDataModule("claims.ts"),
@@ -142,6 +143,7 @@ try {
     loadDataModule("roles.ts"),
     loadDataModule("supply-chain-stages.ts"),
     loadDataModule("hero-metrics.ts"),
+    loadDataModule("projects.ts"),
   ]);
 
   const sources = sourcesModule.sources;
@@ -152,6 +154,7 @@ try {
   const roles = rolesModule.roles;
   const stages = stagesModule.supplyChainStages;
   const heroMetrics = heroMetricsModule.heroMetrics;
+  const projects = projectsModule.projects;
 
   const sourceIds = new Set(sources.map((source) => source.id));
   const claimIds = new Set(claims.map((claim) => claim.id));
@@ -205,6 +208,13 @@ try {
     itemType: "hero metric",
     refType: "sourceId",
   });
+  addMissingRefErrors({
+    items: projects,
+    field: "sourceIds",
+    validIds: sourceIds,
+    itemType: "project",
+    refType: "sourceId",
+  });
 
   addMissingRefErrors({
     items: assessments,
@@ -232,6 +242,13 @@ try {
     field: "claimIds",
     validIds: claimIds,
     itemType: "hero metric",
+    refType: "claimId",
+  });
+  addMissingRefErrors({
+    items: projects,
+    field: "claimIds",
+    validIds: claimIds,
+    itemType: "project",
     refType: "claimId",
   });
 
@@ -276,6 +293,13 @@ try {
     field: "stages",
     validIds: stageIds,
     itemType: "source",
+    refType: "stageId",
+  });
+  addMissingRefErrors({
+    items: projects,
+    field: "stageIds",
+    validIds: stageIds,
+    itemType: "project",
     refType: "stageId",
   });
 
