@@ -60,7 +60,7 @@ Tasks:
 5. Update DOE Critical Materials Career Map to explicit / operational workforce tool using DOE page and live career map source.
 6. Add DOE/NETL workforce development portfolio as a separate workforce initiative if data model supports it.
 7. Keep tone cautious: official launch does not equal operating capacity.
-8. Remove all "pending citation" and "primary page URL to be confirmed" text.
+8. Remove old placeholder-citation and primary-page-marker text.
 9. No new pages and no major visual redesign.
 
 After editing, explain files changed and how to test.
@@ -95,8 +95,8 @@ It should check:
 - every initiativeId referenced by assessments exists
 - every stageId exists
 - every capabilityId exists
-- no source URL is empty or #pending-citation
-- no public app/data/doc file contains "Primary page URL to be confirmed"
+- no source URL is empty or uses an old placeholder citation marker
+- no public app/data/doc file contains old primary-page-marker text
 - no public app/data/doc file contains "private memo", "confidential", or "Paul"
 - every high-confidence public claim has at least one source that is not signal-only
 
@@ -222,4 +222,3 @@ Each entry should include:
 
 Add a clear caveat: this is an exposure screen, not a complete BOM audit.
 ```
-

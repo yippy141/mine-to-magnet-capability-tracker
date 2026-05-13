@@ -74,9 +74,9 @@ export default function SourcesPage() {
             What every claim in this tracker leans on.
           </h1>
           <p className="mt-8 max-w-2xl text-lg leading-8 text-zinc-600">
-            Sources are grouped by type and labeled with confidence. Where a
-            primary citation is pending, the source is flagged in its notes
-            and the linked initiative carries a low-confidence rating.
+            Sources are grouped by type and labeled with confidence. Official
+            existence, announced funding, and operating capacity are treated as
+            separate evidence states.
           </p>
           <div className="mt-10 flex flex-wrap gap-2 font-mono text-[11px] uppercase tracking-[0.22em] text-zinc-500">
             <span>{sources.length} sources</span>

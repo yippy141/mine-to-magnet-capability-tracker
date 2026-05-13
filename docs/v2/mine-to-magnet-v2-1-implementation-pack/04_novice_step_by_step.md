@@ -44,8 +44,8 @@ Then run:
 ```bash
 npm run build
 npm run lint
-grep -R "pending-citation" data app docs || true
-grep -R "Primary page URL to be confirmed" data app docs || true
+grep -R "pending[- ]citation" data app docs || true
+grep -R "primary-page marker" data app docs || true
 ```
 
 Commit:
@@ -137,9 +137,8 @@ Before showing anyone:
 npm run validate-data
 npm run build
 npm run lint
-grep -R "pending-citation" data app docs || true
+grep -R "pending[- ]citation" data app docs || true
 grep -R "private memo\|confidential\|Paul" data app docs || true
 ```
 
 Open the app locally and click every page.
-

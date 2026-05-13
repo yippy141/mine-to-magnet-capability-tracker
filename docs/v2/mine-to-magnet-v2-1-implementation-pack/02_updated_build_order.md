@@ -29,7 +29,7 @@ Update existing public pages:
 - Replace low-confidence working-name treatment of Pax Silica, Project Vault, FORGE, and DOE Career Map.
 - Keep operating-evidence cautious: official existence is not the same as operating capacity.
 - Replace hero metrics.
-- Remove pending citations.
+- Remove placeholder citation markers.
 
 ## Phase C: Validation script
 
@@ -78,4 +78,3 @@ Add country/workforce comparisons later:
 - EU/Germany
 - China
 - Korea / Spain as evidence-gap examples
-

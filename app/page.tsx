@@ -34,7 +34,9 @@ const matrixOrder = [
   "asmt-china-ree-export-controls-2025",
   "asmt-critical-minerals-ministerial",
   "asmt-project-vault",
+  "asmt-pax-silica-fund",
   "asmt-doe-critical-materials-career-map",
+  "asmt-netl-cmm-workforce-development",
   "asmt-forge",
   "asmt-pax-silica",
 ];

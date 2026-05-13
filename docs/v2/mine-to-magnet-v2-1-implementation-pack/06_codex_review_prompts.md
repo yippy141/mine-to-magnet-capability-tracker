@@ -11,7 +11,7 @@ Check for:
 1. Any private memo, recording, or confidential content leaked into app/data/docs.
 2. Any AI-generated deep-research report cited as if it were a public source.
 3. Any source URL that is generic when a specific source exists.
-4. Any #pending-citation or placeholder text.
+4. Any placeholder citation marker or placeholder text.
 5. Any high-confidence claim without a primary/institutional/company/academic source.
 6. Any overclaim, especially about FORGE price floors, Project Vault operating inventory, Pax Silica membership, or China export-control suspension/current status.
 7. Any unnecessary dependencies.
@@ -43,4 +43,3 @@ Prefer:
 - "operating evidence"
 - "public transparency remains limited"
 ```
-
