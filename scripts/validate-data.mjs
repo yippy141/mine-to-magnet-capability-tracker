@@ -49,6 +49,20 @@ function addMissingRefErrors({ items, field, validIds, itemType, refType }) {
   }
 }
 
+function addProjectEvidencePointRefErrors({ projects, validIds }) {
+  for (const project of projects) {
+    for (const point of asArray(project.evidencePoints)) {
+      for (const sourceId of asArray(point.sourceIds)) {
+        if (!validIds.has(sourceId)) {
+          errors.push(
+            `project "${idLabel(project, "unknown")}" evidence point "${point.label ?? "unknown"}" references missing sourceId "${sourceId}"`,
+          );
+        }
+      }
+    }
+  }
+}
+
 function addSourceUrlErrors(source, field, { required = false } = {}) {
   const rawUrl = source[field];
   const sourceId = idLabel(source, "unknown");
@@ -276,6 +290,10 @@ try {
     validIds: sourceIds,
     itemType: "application",
     refType: "sourceId",
+  });
+  addProjectEvidencePointRefErrors({
+    projects,
+    validIds: sourceIds,
   });
   addMissingRefErrors({
     items: events,

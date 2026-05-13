@@ -12,7 +12,23 @@ export type RareEarthProject = {
   company: string;
   geography: string;
   stageIds: string[];
+  platformType?:
+    | "integrated"
+    | "upstream"
+    | "midstream"
+    | "downstream"
+    | "recycling"
+    | "multi-site";
   announcedCapacity?: string;
+  nextMilestone?: string;
+  lastChecked?: string;
+  evidencePoints?: {
+    label: string;
+    evidenceType: "company" | "government" | "filing" | "independent";
+    sourceIds: string[];
+  }[];
+  dependencies?: string[];
+  candidateOnly?: boolean;
   currentStatus: string;
   operatingEvidence: ProjectOperatingEvidence;
   keyRisks: string[];
@@ -29,6 +45,7 @@ export const projects: RareEarthProject[] = [
     name: "Mountain Pass / Independence / Northlake 10X",
     company: "MP Materials",
     geography: "California and North Texas, United States",
+    platformType: "integrated",
     stageIds: [
       "stage-mining",
       "stage-beneficiation",
@@ -43,6 +60,9 @@ export const projects: RareEarthProject[] = [
     currentStatus:
       "Mountain Pass and Independence are operating assets; Northlake 10X is a planned expansion with commissioning expected later.",
     operatingEvidence: "mixed",
+    nextMilestone:
+      "Watch for Northlake 10X financing, construction, commissioning, and customer qualification evidence.",
+    lastChecked: "2026-05-13",
     keyRisks: [
       "Scaling from operating assets to 10X nameplate magnet capacity.",
       "Heavy rare-earth availability and qualification for high-coercivity magnets.",
@@ -67,6 +87,7 @@ export const projects: RareEarthProject[] = [
     name: "Mt Weld / Kalgoorlie / Malaysia / Seadrift",
     company: "Lynas Rare Earths",
     geography: "Western Australia, Malaysia, and Texas, United States",
+    platformType: "multi-site",
     stageIds: [
       "stage-mining",
       "stage-beneficiation",
@@ -76,6 +97,9 @@ export const projects: RareEarthProject[] = [
     currentStatus:
       "Integrated operating chain across Mt Weld, Kalgoorlie, and Malaysia, with Seadrift in development.",
     operatingEvidence: "mixed",
+    nextMilestone:
+      "Watch whether Seadrift moves from development support into public construction and commissioning evidence.",
+    lastChecked: "2026-05-13",
     keyRisks: [
       "Integration of Kalgoorlie cracking and leaching with downstream separation.",
       "U.S. Seadrift project timing, permitting, and funding conversion.",
@@ -100,12 +124,16 @@ export const projects: RareEarthProject[] = [
     name: "Eneabba Rare Earths Refinery",
     company: "Iluka Resources",
     geography: "Eneabba, Western Australia",
+    platformType: "midstream",
     stageIds: ["stage-beneficiation", "stage-separation-oxides"],
     announcedCapacity:
       "17.5 thousand tonnes per annum TREO modeled capacity; Iluka also cites 23 thousand tonnes per annum plant capacity with all circuits fully utilised.",
     currentStatus:
       "Refinery under construction, with current company materials pointing to expected commissioning in 2027.",
     operatingEvidence: "construction",
+    nextMilestone:
+      "Commissioning evidence and first product from the integrated refinery.",
+    lastChecked: "2026-05-13",
     keyRisks: [
       "Schedule and capital-cost discipline through construction and commissioning.",
       "Solvent-extraction scale-up and product finishing at commercial specification.",
@@ -129,10 +157,14 @@ export const projects: RareEarthProject[] = [
     name: "Pela Ema",
     company: "Serra Verde Group",
     geography: "Minaçu, Goiás, Brazil",
+    platformType: "upstream",
     stageIds: ["stage-mining", "stage-beneficiation"],
     currentStatus:
       "Commercial production of mixed rare-earth concentrate from Phase I began in early 2024.",
     operatingEvidence: "commercial-production",
+    nextMilestone:
+      "Public evidence of sustained MREC output, shipments, and downstream conversion pathway.",
+    lastChecked: "2026-05-13",
     keyRisks: [
       "Sustained ramp-up and optimization of ionic-clay processing.",
       "Conversion of mixed concentrate into separated oxides outside Asia.",
@@ -152,10 +184,14 @@ export const projects: RareEarthProject[] = [
     name: "Silmet / Narva",
     company: "Neo Performance Materials",
     geography: "Sillamäe and Narva, Estonia",
+    platformType: "multi-site",
     stageIds: ["stage-separation-oxides", "stage-sintered-magnets"],
     currentStatus:
       "Narva magnet facility opened in 2025; Silmet heavy rare-earth separation line was announced as commissioned in 2026.",
     operatingEvidence: "commissioning",
+    nextMilestone:
+      "Commercial ramp evidence at Narva and routine-output evidence for Silmet heavy rare-earth separation.",
+    lastChecked: "2026-05-13",
     keyRisks: [
       "Moving from opening and commissioning milestones to stable routine output.",
       "Customer qualification for European automotive and wind customers.",
@@ -172,10 +208,14 @@ export const projects: RareEarthProject[] = [
     name: "San Marcos Magnet Facility",
     company: "Noveon Magnetics",
     geography: "San Marcos, Texas, United States",
+    platformType: "downstream",
     stageIds: ["stage-sintered-magnets", "stage-recycling"],
     currentStatus:
       "Company-reported active sintered NdFeB magnet production using magnet-to-magnet recycling.",
     operatingEvidence: "operating",
+    nextMilestone:
+      "Public evidence of sustained current output, product mix, and customer qualification.",
+    lastChecked: "2026-05-13",
     keyRisks: [
       "Public evidence of sustained throughput and product mix is limited.",
       "Scrap and end-of-life magnet feedstock availability.",
@@ -195,10 +235,14 @@ export const projects: RareEarthProject[] = [
     name: "Project Eagle / Sumter Magnet Facility",
     company: "e-VAC Magnetics / VAC Group",
     geography: "Sumter, South Carolina, United States",
+    platformType: "downstream",
     stageIds: ["stage-sintered-magnets"],
     currentStatus:
       "Company page says the facility opened in fall 2025 and is scaling toward full capacity in early 2026.",
     operatingEvidence: "commissioning",
+    nextMilestone:
+      "Evidence that start-up has converted into routine qualified deliveries.",
+    lastChecked: "2026-05-13",
     keyRisks: [
       "Separating company-reported start-up status from independently verified output.",
       "Raw-material and oxide supply for NdFeB production.",
@@ -215,6 +259,7 @@ export const projects: RareEarthProject[] = [
     name: "Stillwater / Round Top",
     company: "USA Rare Earth",
     geography: "Oklahoma and Texas, United States",
+    platformType: "multi-site",
     stageIds: [
       "stage-mining",
       "stage-beneficiation",
@@ -226,6 +271,9 @@ export const projects: RareEarthProject[] = [
     currentStatus:
       "Stillwater Phase 1a magnet production has been commissioned; Round Top remains development-stage feedstock.",
     operatingEvidence: "commissioning",
+    nextMilestone:
+      "Stillwater customer delivery evidence and Round Top permitting, financing, and construction progress.",
+    lastChecked: "2026-05-13",
     keyRisks: [
       "Stillwater ramp-up from commissioning to customer deliveries.",
       "Feedstock availability before Round Top is developed.",
@@ -245,12 +293,16 @@ export const projects: RareEarthProject[] = [
     name: "Caremag Lacq",
     company: "Carester / Caremag",
     geography: "Lacq, Nouvelle-Aquitaine, France",
+    platformType: "recycling",
     stageIds: ["stage-separation-oxides", "stage-recycling"],
     announcedCapacity:
       "Designed to recycle 2,000 tonnes of magnets and refine 5,000 tonnes of mining concentrates annually, producing 600 tonnes of Dy/Tb oxides and 800 tonnes of Nd/Pr oxides.",
     currentStatus:
       "Financed and under development, with operations expected by late 2026.",
     operatingEvidence: "construction",
+    nextMilestone:
+      "Start-up evidence and first routine oxide production from recycled magnets and concentrate feed.",
+    lastChecked: "2026-05-13",
     keyRisks: [
       "Commissioning a first-of-kind European heavy rare-earth recycling and refining flow.",
       "Availability and collection of end-of-life magnet feedstock.",
@@ -267,12 +319,16 @@ export const projects: RareEarthProject[] = [
     name: "Louisiana Strategic Metals Complex",
     company: "Ucore Rare Metals",
     geography: "Alexandria, Louisiana, United States",
+    platformType: "midstream",
     stageIds: ["stage-separation-oxides"],
     announcedCapacity:
       "Earlier company materials cite a planned 7,500-tonne rare-earth separation plant.",
     currentStatus:
       "Development-stage separation and oxide-production facility at England Airpark.",
     operatingEvidence: "announced",
+    nextMilestone:
+      "Financing, construction, and commissioning evidence for commercial RapidSX deployment.",
+    lastChecked: "2026-05-13",
     keyRisks: [
       "RapidSX technology scale-up from demonstration to commercial operations.",
       "Securing feedstock, customers, and financing for staged expansion.",
@@ -283,5 +339,205 @@ export const projects: RareEarthProject[] = [
     confidence: "medium",
     caveat:
       "Clean company sources exist for the planned facility, but operating capacity is not yet public.",
+  },
+  {
+    id: "candidate-solvay-la-rochelle",
+    name: "La Rochelle Rare Earths Hub",
+    company: "Solvay",
+    geography: "La Rochelle, France",
+    platformType: "midstream",
+    stageIds: ["stage-separation-oxides", "stage-recycling"],
+    announcedCapacity:
+      "Company materials describe expanded rare-earth production for permanent magnets and recycled mixed rare-earth oxide feed, but this watchlist entry does not treat that as current magnet-output capacity.",
+    nextMilestone:
+      "Public evidence of sustained magnet-rare-earth oxide output, recycled feed processing, and customer qualification.",
+    lastChecked: "2026-05-13",
+    evidencePoints: [
+      {
+        label: "La Rochelle expansion announced",
+        evidenceType: "company",
+        sourceIds: ["src-solvay-la-rochelle-expansion"],
+      },
+      {
+        label: "Cyclic recycled MREO supply agreement",
+        evidenceType: "company",
+        sourceIds: ["src-solvay-cyclic-rmreo-supply"],
+      },
+    ],
+    dependencies: [
+      "Recycled MREO feedstock supply",
+      "Qualified magnet-oxide customers",
+      "Separation and purification ramp evidence",
+    ],
+    currentStatus:
+      "Expanded rare-earth production and recycled-feed integration are company-announced; public operating-output detail remains limited.",
+    operatingEvidence: "announced",
+    keyRisks: [
+      "Separating La Rochelle's existing rare-earth chemistry base from new magnet-value-chain output.",
+      "Visibility into recycled feed volumes and qualified customer demand.",
+    ],
+    claimIds: [],
+    sourceIds: ["src-solvay-la-rochelle-expansion", "src-solvay-cyclic-rmreo-supply"],
+    confidence: "medium",
+    caveat:
+      "Candidate watchlist entry. Company sources are useful for scope and direction, but they are not independent confirmation of sustained magnet-oxide output.",
+    candidateOnly: true,
+  },
+  {
+    id: "candidate-reetec-heroya",
+    name: "Herøya Separation Plant",
+    company: "REEtec",
+    geography: "Porsgrunn, Norway",
+    platformType: "midstream",
+    stageIds: ["stage-separation-oxides"],
+    announcedCapacity:
+      "Herøya Industrial Park describes annual production of 720 tonnes of magnetic metals from the first plant.",
+    nextMilestone:
+      "Public evidence that the industrial plant has moved from construction or pre-commissioning into routine production.",
+    lastChecked: "2026-05-13",
+    evidencePoints: [
+      {
+        label: "Industrial plant under construction",
+        evidenceType: "company",
+        sourceIds: ["src-reetec-heroya-industrial-park"],
+      },
+    ],
+    dependencies: [
+      "Feedstock contracts",
+      "Industrial plant commissioning",
+      "Offtake conversion into routine deliveries",
+    ],
+    currentStatus:
+      "Industrial separation plant under construction or pre-commissioning, with demo operations already disclosed.",
+    operatingEvidence: "construction",
+    keyRisks: [
+      "Construction and commissioning schedule has moved over time.",
+      "Commercial output needs to be distinguished from demonstration-plant experience.",
+    ],
+    claimIds: [],
+    sourceIds: ["src-reetec-heroya-industrial-park", "src-reetec-about"],
+    confidence: "medium",
+    caveat:
+      "Candidate watchlist entry. The source-backed capacity is planned industrial capacity, not confirmed routine output.",
+    candidateOnly: true,
+  },
+  {
+    id: "candidate-hypromag-tyseley",
+    name: "Tyseley Rare Earth Magnet Recycling Facility",
+    company: "HyProMag / Mkango",
+    geography: "Birmingham, United Kingdom",
+    platformType: "recycling",
+    stageIds: ["stage-sintered-magnets", "stage-recycling"],
+    announcedCapacity:
+      "Mkango materials cite 100 tonnes per year on a single shift and over 300 tonnes on multiple shifts.",
+    nextMilestone:
+      "Evidence of repeat customer shipments and sustained production beyond opening and first commercial-scale runs.",
+    lastChecked: "2026-05-13",
+    evidencePoints: [
+      {
+        label: "Official opening",
+        evidenceType: "company",
+        sourceIds: ["src-mkango-hypromag-tyseley-opening"],
+      },
+    ],
+    dependencies: [
+      "Scrap magnet feedstock",
+      "Customer qualification",
+      "Scale-up from batch and early production evidence",
+    ],
+    currentStatus:
+      "Facility officially opened in January 2026 after earlier commercial-scale HPMS production runs.",
+    operatingEvidence: "commissioning",
+    keyRisks: [
+      "Small scale relative to automotive and industrial magnet demand.",
+      "Named customer and repeat-shipment evidence remains limited in public sources.",
+    ],
+    claimIds: [],
+    sourceIds: ["src-mkango-hypromag-tyseley-opening"],
+    confidence: "medium",
+    caveat:
+      "Candidate watchlist entry. Opening and first production are meaningful, but not the same as independently confirmed sustained output.",
+    candidateOnly: true,
+  },
+  {
+    id: "candidate-energy-fuels-white-mesa",
+    name: "White Mesa Mill Rare Earth Separation",
+    company: "Energy Fuels",
+    geography: "Utah, United States",
+    platformType: "midstream",
+    stageIds: ["stage-separation-oxides"],
+    announcedCapacity:
+      "Company materials cite commercial mixed rare-earth carbonate production and Phase 1 separated NdPr capacity, with heavy rare-earth oxides still moving through pilot and qualification evidence.",
+    nextMilestone:
+      "Commercial-scale heavy rare-earth separation evidence and repeat qualification by magnet manufacturers.",
+    lastChecked: "2026-05-13",
+    evidencePoints: [
+      {
+        label: "REE production overview",
+        evidenceType: "company",
+        sourceIds: ["src-energy-fuels-ree-production"],
+      },
+      {
+        label: "Heavy rare-earth pilot output",
+        evidenceType: "company",
+        sourceIds: ["src-energy-fuels-heavy-ree-2026"],
+      },
+    ],
+    dependencies: [
+      "Monazite feedstock",
+      "Heavy rare-earth circuit scale-up",
+      "Magnet manufacturer qualification",
+    ],
+    currentStatus:
+      "Commercial mixed rare-earth carbonate and light rare-earth separation are company-disclosed; heavy rare-earth oxide output is still pilot and qualification evidence.",
+    operatingEvidence: "mixed",
+    keyRisks: [
+      "Pilot-scale heavy rare-earth success may not translate directly into routine commercial output.",
+      "Feedstock and customer qualification remain central to the platform claim.",
+    ],
+    claimIds: [],
+    sourceIds: ["src-energy-fuels-ree-production", "src-energy-fuels-heavy-ree-2026"],
+    confidence: "medium",
+    caveat:
+      "Candidate watchlist entry. Company claims are useful for status, but independent confirmation of sustained heavy rare-earth output is still the watch point.",
+    candidateOnly: true,
+  },
+  {
+    id: "candidate-pensana-longonjo-saltend",
+    name: "Longonjo / Saltend",
+    company: "Pensana",
+    geography: "Huambo Province, Angola and Humber, United Kingdom",
+    platformType: "multi-site",
+    stageIds: ["stage-mining", "stage-beneficiation", "stage-separation-oxides"],
+    announcedCapacity:
+      "Pensana materials describe Longonjo MREC production and Saltend separated rare-earth oxide capacity, but the mine and separation hub remain financially and operationally distinct.",
+    nextMilestone:
+      "Longonjo construction progress, first MREC, and clear financing or construction evidence for Saltend.",
+    lastChecked: "2026-05-13",
+    evidencePoints: [
+      {
+        label: "Longonjo construction update",
+        evidenceType: "company",
+        sourceIds: ["src-pensana-longonjo-construction-2026"],
+      },
+    ],
+    dependencies: [
+      "Longonjo construction execution",
+      "Saltend financing",
+      "Offtake and feedstock integration between Angola and the U.K.",
+    ],
+    currentStatus:
+      "Longonjo construction is company-described as well underway; Saltend remains dependent on follow-on financing and execution.",
+    operatingEvidence: "construction",
+    keyRisks: [
+      "Longonjo without Saltend is an upstream/intermediate-material story.",
+      "Saltend without secured feed and financing remains a planned separation hub.",
+    ],
+    claimIds: [],
+    sourceIds: ["src-pensana-longonjo-construction-2026"],
+    confidence: "medium",
+    caveat:
+      "Candidate watchlist entry. Treat stated capacity as planned capacity until construction, commissioning, and routine output are public.",
+    candidateOnly: true,
   },
 ];
