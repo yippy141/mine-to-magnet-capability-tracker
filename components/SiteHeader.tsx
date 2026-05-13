@@ -3,6 +3,7 @@ import { release } from "@/data/critical-minerals/release";
 
 const navItems = [
   { href: "/projects", label: "Projects" },
+  { href: "/timeline", label: "Timeline" },
   { href: "/applications", label: "Applications" },
   { href: "/methodology", label: "Methodology" },
   { href: "/sources", label: "Sources" },

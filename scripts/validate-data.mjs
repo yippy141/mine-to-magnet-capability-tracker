@@ -184,6 +184,7 @@ try {
     heroMetricsModule,
     projectsModule,
     applicationsModule,
+    eventsModule,
   ] = await Promise.all([
     loadDataModule("sources.ts"),
     loadDataModule("claims.ts"),
@@ -195,6 +196,7 @@ try {
     loadDataModule("hero-metrics.ts"),
     loadDataModule("projects.ts"),
     loadDataModule("applications.ts"),
+    loadDataModule("events.ts"),
   ]);
 
   const sources = sourcesModule.sources;
@@ -207,6 +209,7 @@ try {
   const heroMetrics = heroMetricsModule.heroMetrics;
   const projects = projectsModule.projects;
   const applications = applicationsModule.applications;
+  const events = eventsModule.events;
 
   const sourceIds = new Set(sources.map((source) => source.id));
   const claimIds = new Set(claims.map((claim) => claim.id));
@@ -274,6 +277,13 @@ try {
     itemType: "application",
     refType: "sourceId",
   });
+  addMissingRefErrors({
+    items: events,
+    field: "sourceIds",
+    validIds: sourceIds,
+    itemType: "event",
+    refType: "sourceId",
+  });
 
   addMissingRefErrors({
     items: assessments,
@@ -315,6 +325,13 @@ try {
     field: "claimIds",
     validIds: claimIds,
     itemType: "application",
+    refType: "claimId",
+  });
+  addMissingRefErrors({
+    items: events,
+    field: "claimIds",
+    validIds: claimIds,
+    itemType: "event",
     refType: "claimId",
   });
 
@@ -366,6 +383,13 @@ try {
     field: "stageIds",
     validIds: stageIds,
     itemType: "project",
+    refType: "stageId",
+  });
+  addMissingRefErrors({
+    items: events,
+    field: "affectedStages",
+    validIds: stageIds,
+    itemType: "event",
     refType: "stageId",
   });
 
