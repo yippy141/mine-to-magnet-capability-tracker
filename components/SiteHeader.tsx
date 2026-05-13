@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { release } from "@/data/critical-minerals/release";
 
 const navItems = [
   { href: "/projects", label: "Projects" },
@@ -26,7 +27,7 @@ export function SiteHeader() {
             ))}
           </nav>
           <span className="hidden font-mono text-[11px] uppercase tracking-[0.22em] text-zinc-500 sm:inline">
-            V0 &middot; 2026-05-11
+            {release.label} &middot; {release.date}
           </span>
         </div>
       </div>

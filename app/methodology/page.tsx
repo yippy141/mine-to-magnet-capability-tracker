@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import { Badge } from "@/components/Badge";
 import { SectionHeader } from "@/components/SectionHeader";
 import { FieldLabel } from "@/components/FieldLabel";
+import { release } from "@/data/critical-minerals/release";
 
 export const metadata: Metadata = {
   title: "Methodology · Mine-to-Magnet Capability Tracker",
   description:
-    "How the tracker separates sources from claims, what its confidence and evidence-status labels mean, and the limitations of V0.",
+    "How the tracker separates sources from claims, what its confidence and evidence-status labels mean, and the limits of the static beta snapshot.",
 };
 
 const sourceHierarchy: {
@@ -142,9 +143,9 @@ const operatingEvidenceCategories: {
 ];
 
 const limitations = [
-  "V0 scope is deliberately narrow: rare earths and NdFeB permanent magnets. Other critical minerals are out of scope until the model proves itself in this column.",
-  "The data is static and editorial. There is no scraping, no live pipeline, and no API. Each pass is a hand-curated snapshot.",
-  "The seed source register is small. Several entries now have official public sources, but confidence labels still distinguish official existence from operating-capacity evidence.",
+  `${release.label} scope is deliberately narrow: ${release.scope.toLowerCase()}. Other critical minerals are out of scope until the model proves itself in this column.`,
+  "The data is a static editorial beta snapshot. There is no scraping, no live pipeline, and no API. Each pass is hand-curated.",
+  "Public-source coverage has expanded, but confidence labels still distinguish official existence from operating-capacity evidence.",
   "Pax Silica, Project Vault, FORGE, and the DOE Career Map now have official public-source anchors. Their capacity-conversion impact remains a separate assessment.",
   "Severity, transferability, risk, and operating evidence are qualitative judgments. Numerical scores would imply precision the underlying evidence does not support.",
   "The tracker covers institution-, role-, company-, and public-official level data only. No private individuals are tracked.",
