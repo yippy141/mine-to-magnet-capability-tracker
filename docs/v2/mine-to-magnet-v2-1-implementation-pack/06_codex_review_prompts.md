@@ -32,8 +32,12 @@ Avoid:
 - "catastrophic"
 - "wartime"
 - "weaponized" unless part of a sourced quote or carefully framed
+- "sharpens"
+- "matters"
+- "underscores"
 - partisan blame
 - claims that talent is the only bottleneck
+- telltale "ai speak" phrasing and sentence structures
 
 Prefer:
 - "watch point"
@@ -42,4 +46,6 @@ Prefer:
 - "capacity conversion"
 - "operating evidence"
 - "public transparency remains limited"
+- "topline"
+- "signposts"
 ```
