@@ -25,3 +25,30 @@ details > summary {
 details > summary::-webkit-details-marker {
   display: none;
 }
+
+@media print {
+  @page {
+    size: letter;
+    margin: 0.55in;
+  }
+
+  html {
+    background: #ffffff;
+  }
+
+  body {
+    background: #ffffff;
+    color: #18181b;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  body > header,
+  body > footer {
+    display: none !important;
+  }
+
+  .briefing-page a[href]::after {
+    content: "";
+  }
+}
