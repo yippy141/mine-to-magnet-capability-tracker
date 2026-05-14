@@ -175,7 +175,7 @@ export const claims: Claim[] = [
   },
   {
     id: "claim-china-export-controls-2025-apr",
-    text: "On 4 April 2025, China imposed expanded export-license requirements covering several medium and heavy rare-earth elements, citing dual-use considerations.",
+    text: "On 4 April 2025, China imposed export-license requirements under MOFCOM/GACC Announcement No. 18 on samarium, gadolinium, terbium, dysprosium, lutetium, scandium, yttrium, and related items.",
     claimType: "fact",
     geography: ["china", "global"],
     minerals: ["rare-earths"],
@@ -187,14 +187,62 @@ export const claims: Claim[] = [
     relatedInitiativeIds: ["init-china-ree-export-controls-2025"],
     confidence: "high",
     evidenceStatus: "primary-confirmed",
-    sourceIds: ["src-mofcom-china-export-2025-04"],
-    asOfDate: "2026-05-11",
+    sourceIds: [
+      "src-mofcom-china-export-2025-04",
+      "src-mofcom-china-export-2025-04-en",
+    ],
+    asOfDate: "2026-05-13",
     notes:
-      "Confirm against the official Chinese-language MOFCOM bulletin and English-language wire coverage when quoting specific element coverage.",
+      "Use the Chinese MOFCOM/GACC announcement as authoritative legal text; the English MOFCOM page is an official reference translation.",
+  },
+  {
+    id: "claim-china-april-2025-magnet-materials-listed",
+    text: "The April 2025 China rare-earth control list explicitly includes selected permanent magnet materials, including samarium-cobalt magnets and terbium- or dysprosium-containing NdFeB permanent magnet materials.",
+    claimType: "fact",
+    geography: ["china", "global"],
+    minerals: ["rare-earths", "ndfeb"],
+    stageIds: ["stage-sintered-magnets"],
+    relatedInitiativeIds: ["init-china-ree-export-controls-2025"],
+    confidence: "high",
+    evidenceStatus: "primary-confirmed",
+    sourceIds: [
+      "src-mofcom-china-export-2025-04",
+      "src-mofcom-china-export-2025-04-en",
+    ],
+    asOfDate: "2026-05-13",
+    notes:
+      "This supports UI language that the active April 2025 controls reach selected magnet materials, not only separated oxides or metals.",
+  },
+  {
+    id: "claim-china-october-2025-package-suspended",
+    text: "China's October 2025 rare-earth equipment, additional rare-earth, extraterritorial, and technology export-control notices were suspended by Announcement No. 70 from 10 November 2025 through 10 November 2026.",
+    claimType: "fact",
+    geography: ["china", "global"],
+    minerals: ["rare-earths", "ndfeb"],
+    stageIds: [
+      "stage-mining",
+      "stage-separation-oxides",
+      "stage-metals-alloys",
+      "stage-sintered-magnets",
+      "stage-recycling",
+    ],
+    relatedInitiativeIds: ["init-china-ree-export-controls-2025"],
+    confidence: "high",
+    evidenceStatus: "primary-confirmed",
+    sourceIds: [
+      "src-mofcom-rare-earth-equipment-materials-2025-10",
+      "src-mofcom-additional-hree-controls-2025-10",
+      "src-mofcom-rare-earth-extraterritorial-controls-2025-10",
+      "src-mofcom-rare-earth-technology-controls-2025-10",
+      "src-mofcom-october-controls-suspension-2025-11",
+    ],
+    asOfDate: "2026-05-13",
+    notes:
+      "Suspended means not currently implemented; it does not mean the October 2025 legal template was repealed.",
   },
   {
     id: "claim-workforce-policy-gap",
-    text: "U.S. and allied policy architecture for rare earths — financing, diplomacy, stockpiles, demand guarantees — is moving faster than the workforce and tacit-process architecture needed to convert it into operating capacity.",
+    text: "Public evidence of finance and diplomacy for rare earths is more visible than public evidence of the workforce and tacit-process systems needed to convert policy instruments into operating capacity.",
     claimType: "risk",
     geography: ["us", "allies"],
     minerals: ["rare-earths", "ndfeb"],
@@ -510,6 +558,94 @@ export const claims: Claim[] = [
       "Development-stage company sources are clean, but operating evidence remains limited; keep confidence below high until commissioning or routine production is public.",
   },
   {
+    id: "claim-project-solvay-la-rochelle",
+    text: "Solvay describes La Rochelle as an operating rare-earth chemistry platform being expanded toward permanent-magnet rare-earth production, with company-disclosed recycled-feed and magnet-customer supply links.",
+    claimType: "fact",
+    geography: ["france", "europe"],
+    minerals: ["rare-earths", "ndfeb"],
+    stageIds: ["stage-separation-oxides", "stage-recycling"],
+    confidence: "medium",
+    evidenceStatus: "primary-confirmed",
+    sourceIds: [
+      "src-solvay-la-rochelle-expansion",
+      "src-solvay-cyclic-rmreo-supply",
+      "src-solvay-noveon-supply-partnership",
+    ],
+    asOfDate: "2026-05-13",
+    notes:
+      "Company sources support scope and customer/feedstock signals; public source-backed nameplate tonnage and routine output remain limited.",
+  },
+  {
+    id: "claim-project-reetec-heroya",
+    text: "REEtec's Herøya plant is a funded industrial rare-earth separation project with disclosed demonstration history and planned first-plant capacity, but public evidence of routine industrial output remains the watch point.",
+    claimType: "fact",
+    geography: ["norway", "europe"],
+    minerals: ["rare-earths", "ndfeb"],
+    stageIds: ["stage-separation-oxides"],
+    confidence: "medium",
+    evidenceStatus: "primary-confirmed",
+    sourceIds: [
+      "src-reetec-heroya-industrial-park",
+      "src-reetec-about",
+      "src-reetec-industrial-plant-financing",
+    ],
+    asOfDate: "2026-05-13",
+    notes:
+      "Keep as candidate watchlist until current commissioning or routine production evidence is cleaner.",
+  },
+  {
+    id: "claim-project-hypromag-tyseley",
+    text: "HyProMag's Tyseley facility has company-disclosed opening and early production/shipment evidence for recycled rare-earth magnet material, but still needs repeat-output evidence before treating capacity as normalized.",
+    claimType: "fact",
+    geography: ["united-kingdom", "europe"],
+    minerals: ["rare-earths", "ndfeb"],
+    stageIds: ["stage-sintered-magnets", "stage-recycling"],
+    confidence: "medium",
+    evidenceStatus: "primary-confirmed",
+    sourceIds: [
+      "src-mkango-hypromag-tyseley-opening",
+      "src-mkango-hypromag-uk-update-2026",
+    ],
+    asOfDate: "2026-05-13",
+    notes:
+      "Opening plus shipped product justifies core tracker inclusion, while the ramp caveat keeps output claims conservative.",
+  },
+  {
+    id: "claim-project-energy-fuels-white-mesa",
+    text: "Energy Fuels' White Mesa Mill has company-disclosed commercial separated NdPr production and separate pilot-scale heavy rare-earth oxide evidence.",
+    claimType: "fact",
+    geography: ["us"],
+    minerals: ["rare-earths", "ndfeb"],
+    stageIds: ["stage-separation-oxides"],
+    confidence: "medium",
+    evidenceStatus: "primary-confirmed",
+    sourceIds: [
+      "src-energy-fuels-commercial-ndpr-2024",
+      "src-energy-fuels-ree-production",
+      "src-energy-fuels-heavy-ree-2026",
+    ],
+    asOfDate: "2026-05-13",
+    notes:
+      "Light rare-earth separation and heavy rare-earth pilot evidence should stay separated in UI language.",
+  },
+  {
+    id: "claim-project-pensana-longonjo-saltend",
+    text: "Pensana's Longonjo project has public construction evidence and a 2027 first-production target, while Saltend remains a separate financing and execution question.",
+    claimType: "fact",
+    geography: ["angola", "united-kingdom"],
+    minerals: ["rare-earths", "ndfeb"],
+    stageIds: ["stage-mining", "stage-beneficiation", "stage-separation-oxides"],
+    confidence: "medium",
+    evidenceStatus: "primary-confirmed",
+    sourceIds: [
+      "src-pensana-longonjo-construction-2026",
+      "src-pensana-construction-on-track-2027",
+    ],
+    asOfDate: "2026-05-13",
+    notes:
+      "Keep as candidate watchlist because Longonjo and Saltend are linked strategically but distinct operationally.",
+  },
+  {
     id: "claim-application-rare-earth-laser-dopants",
     text: "Rare-earth ions such as ytterbium, erbium, neodymium, thulium, and holmium are used as active dopants in laser gain media and optical fibers for lasers and amplifiers.",
     claimType: "fact",
@@ -519,6 +655,7 @@ export const claims: Claim[] = [
     evidenceStatus: "secondary-supported",
     sourceIds: [
       "src-coherent-rare-earth-doped-fiber",
+      "src-ipg-single-frequency-fiber-lasers",
       "src-mdpi-rare-earth-doped-glass-ceramics",
     ],
     asOfDate: "2026-05-13",
@@ -534,6 +671,8 @@ export const claims: Claim[] = [
     confidence: "medium",
     evidenceStatus: "secondary-supported",
     sourceIds: [
+      "src-agc-yttria-coating",
+      "src-merck-advanced-oxide-cmp",
       "src-mdpi-rare-earth-doped-glass-ceramics",
       "src-usgs-mcs-rare-earths",
     ],
@@ -553,6 +692,7 @@ export const claims: Claim[] = [
     sourceIds: [
       "src-iea-rare-earth-elements-2026",
       "src-doe-critical-materials",
+      "src-mofcom-china-export-2025-04",
     ],
     asOfDate: "2026-05-13",
     notes:
@@ -569,6 +709,8 @@ export const claims: Claim[] = [
     sourceIds: [
       "src-usgs-gallium-statistics",
       "src-mofcom-gallium-germanium-export-controls-2023",
+      "src-qorvo-gan-solutions",
+      "src-infineon-ai-psu-gan",
     ],
     asOfDate: "2026-05-13",
     notes:
@@ -576,13 +718,18 @@ export const claims: Claim[] = [
   },
   {
     id: "claim-application-indium-compounds-transparent-conductors",
-    text: "Indium exposure enters photonics and AI hardware through indium compounds including indium tin oxide transparent conductors, while China announced export controls on indium-related items in 2025.",
+    text: "Indium exposure can enter photonics and some AI-hardware-adjacent systems through indium compounds including indium tin oxide transparent conductors and indium phosphide optoelectronics, while China announced export controls on indium-related items in 2025.",
     claimType: "fact",
     geography: ["us", "china", "global"],
     minerals: ["indium"],
     confidence: "medium",
     evidenceStatus: "primary-confirmed",
-    sourceIds: ["src-doe-ito-touchscreens", "src-scio-2025-w-te-bi-mo-in-export-controls"],
+    sourceIds: [
+      "src-doe-ito-touchscreens",
+      "src-scio-2025-w-te-bi-mo-in-export-controls",
+      "src-lumentum-data-center-products",
+      "src-coherent-inp-optoelectronics",
+    ],
     asOfDate: "2026-05-13",
     notes:
       "ITO and indium-compound exposure varies by display, sensor, photonic package, and optoelectronic architecture.",
@@ -598,6 +745,9 @@ export const claims: Claim[] = [
     sourceIds: [
       "src-usgs-germanium-profile",
       "src-mofcom-gallium-germanium-export-controls-2023",
+      "src-umicore-germanium-tetrachloride",
+      "src-umicore-infrared-optics",
+      "src-indium-corp-germanium-compounds",
     ],
     asOfDate: "2026-05-13",
     notes:
@@ -611,7 +761,11 @@ export const claims: Claim[] = [
     minerals: ["niobium", "lithium"],
     confidence: "medium",
     evidenceStatus: "secondary-supported",
-    sourceIds: ["src-mdpi-lithium-niobate-electro-optic-devices"],
+    sourceIds: [
+      "src-mdpi-lithium-niobate-electro-optic-devices",
+      "src-coherent-lithium-niobate-wafers",
+      "src-smm-lithium-tantalate-niobate",
+    ],
     asOfDate: "2026-05-13",
     notes:
       "This claim is about material function, not China supply concentration or export-control status.",
@@ -627,6 +781,8 @@ export const claims: Claim[] = [
     sourceIds: [
       "src-usgs-selenium-tellurium-statistics",
       "src-gh-teo2-crystals",
+      "src-teledyne-hawaii-hgcdte-fpa",
+      "src-kromek-czt",
       "src-scio-2025-w-te-bi-mo-in-export-controls",
     ],
     asOfDate: "2026-05-13",

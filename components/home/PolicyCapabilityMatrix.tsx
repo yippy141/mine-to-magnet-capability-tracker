@@ -108,6 +108,14 @@ export function PolicyCapabilityMatrix() {
                             ) : null;
                           })}
                         </div>
+                        {a.watchPoints[0] && (
+                          <p className="mt-4 text-xs leading-5 text-zinc-500">
+                            <span className="font-mono uppercase tracking-[0.16em] text-zinc-400">
+                              Watch:
+                            </span>{" "}
+                            {a.watchPoints[0]}
+                          </p>
+                        )}
                       </div>
                       <Caret className="lg:hidden" />
                     </div>

@@ -182,6 +182,150 @@ export const workforceMetrics: WorkforceMetric[] = [
     claimIds: ["claim-netl-cmm-workforce-portfolio"],
     sourceIds: ["src-netl-cmm-workforce-development"],
   },
+  {
+    id: "metric-us-onet-job-zone",
+    geography: "United States",
+    metric: "Mining and geological engineer preparation level",
+    value: "O*NET Job Zone Four",
+    period: "Profile checked 2026-05-13",
+    roleFamilies: ["mining", "operations", "ehs-permitting"],
+    interpretation:
+      "The occupation usually requires substantial preparation, which makes rapid workforce expansion harder than simple headcount substitution.",
+    caveat:
+      "O*NET describes occupational requirements; it does not measure rare-earth-specific vacancies or separations staffing.",
+    evidenceStrength: "direct",
+    confidence: "high",
+    claimIds: [],
+    sourceIds: ["src-onet-mining-geological-engineers"],
+  },
+  {
+    id: "metric-australia-metallurgist-profile",
+    geography: "Australia",
+    metric: "Metallurgist occupation profile",
+    value: "1,100 workers; 49.4% in Western Australia; 50 full-time hours/week",
+    period: "JSA profile checked 2026-05-13",
+    roleFamilies: ["metallurgy", "hydrometallurgy", "operations"],
+    interpretation:
+      "The public occupation base is small and geographically concentrated where mining and processing projects compete for technical labor.",
+    caveat:
+      "This is metallurgist-wide occupational evidence, not a rare-earth-only workforce count.",
+    evidenceStrength: "direct",
+    confidence: "high",
+    claimIds: [],
+    sourceIds: ["src-jsa-metallurgists-profile"],
+  },
+  {
+    id: "metric-australia-mining-graduate-shortfall",
+    geography: "Australia",
+    metric: "Mining-engineering graduate supply versus stated industry need",
+    value: "104 graduates in 2020 versus estimated need of 160-200 per year",
+    period: "2021 AusIMM workforce study",
+    roleFamilies: ["mining", "metallurgy", "geotechnical"],
+    interpretation:
+      "Sector studies indicate that mining and metallurgical engineering supply can fall short before rare-earth projects add incremental demand.",
+    caveat:
+      "Professional-association study evidence should be treated as sector signal rather than official vacancy microdata.",
+    evidenceStrength: "proxy",
+    confidence: "medium",
+    claimIds: [],
+    sourceIds: ["src-ausimm-critical-moment-2021"],
+  },
+  {
+    id: "metric-canada-mining-hiring-requirements",
+    geography: "Canada",
+    metric: "Cumulative mining-sector hiring requirements",
+    value: "191,385 hiring requirements",
+    period: "2024-2034",
+    roleFamilies: ["mining", "operations", "trades", "processing"],
+    interpretation:
+      "Rare-earth and adjacent critical-minerals projects would draw from a broader mining labor pool already carrying large replacement and expansion requirements.",
+    caveat:
+      "MiHR covers the Canadian mining sector broadly; it does not isolate rare-earth projects.",
+    evidenceStrength: "direct",
+    confidence: "high",
+    claimIds: [],
+    sourceIds: ["src-mihr-canadian-mining-outlook-2024"],
+  },
+  {
+    id: "metric-canada-mining-hiring-gap",
+    geography: "Canada",
+    metric: "Projected mining-sector hiring gap",
+    value: "39,269-worker gap in the baseline-balanced scenario",
+    period: "2024-2034",
+    roleFamilies: ["mining", "operations", "trades", "processing"],
+    interpretation:
+      "A modeled hiring gap strengthens the watch case for staffing pressure around new critical-minerals projects.",
+    caveat:
+      "Scenario outputs are sector-wide projections, not confirmed rare-earth project vacancies.",
+    evidenceStrength: "direct",
+    confidence: "high",
+    claimIds: [],
+    sourceIds: ["src-mihr-canadian-mining-outlook-2024"],
+  },
+  {
+    id: "metric-canada-mining-age-profile",
+    geography: "Canada",
+    metric: "Mining workforce age profile",
+    value: "Under-25 share fell from 12% to 5%; 55+ share rose from 13% to 18%",
+    period: "MiHR workplace profile, 2006-2021 trend",
+    roleFamilies: ["mining", "operations", "trades"],
+    interpretation:
+      "A thinner youth share and larger older-worker share point to replacement pressure in the mining-sector labor base.",
+    caveat:
+      "Demographic trend evidence does not show rare-earth-specific retention, training, or retirement timing.",
+    evidenceStrength: "direct",
+    confidence: "high",
+    claimIds: [],
+    sourceIds: ["src-mihr-canadian-mining-workplace-profile-2024"],
+  },
+  {
+    id: "metric-china-rare-earth-vocational-standard",
+    geography: "China",
+    metric: "Rare-earth materials vocational pathway",
+    value: "Three-year dedicated rare-earth materials technology standard",
+    period: "2025 standard",
+    roleFamilies: ["metallurgy", "hydrometallurgy", "operations"],
+    interpretation:
+      "China has public rare-earth-specific training architecture; operational know-how and graduate throughput remain separate questions.",
+    caveat:
+      "The standard proves training architecture, not graduate counts, placement, or vacancy closure.",
+    evidenceStrength: "programmatic",
+    confidence: "high",
+    claimIds: [],
+    sourceIds: ["src-moe-china-rare-earth-materials-vocational-standard-2025"],
+  },
+  {
+    id: "metric-china-local-rare-earth-talent-gap",
+    geography: "China",
+    metric: "Local rare-earth talent-gap signal",
+    value: "Local official source flags a high-level talent gap",
+    period: "2025 local government reply",
+    roleFamilies: ["metallurgy", "hydrometallurgy", "operations"],
+    interpretation:
+      "Even inside China, local rare-earth clusters can frame specialized talent as a binding development issue.",
+    caveat:
+      "This is one local government source; do not generalize it into a national shortage statistic.",
+    evidenceStrength: "gap",
+    confidence: "medium",
+    claimIds: [],
+    sourceIds: ["src-jining-rare-earth-talent-gap-2025"],
+  },
+  {
+    id: "metric-japan-resource-engineering-capacity",
+    geography: "Japan",
+    metric: "Resource-engineering education capacity",
+    value: "Only a few universities; about 225 undergraduates per year",
+    period: "JOGMEC-hosted presentation checked 2026-05-13",
+    roleFamilies: ["mining", "beneficiation", "resource-engineering"],
+    interpretation:
+      "Resource-engineering capacity appears institutionally narrow, making consortium and overseas-training links important watch points.",
+    caveat:
+      "Presentation evidence is programmatic and should not be treated as formal national labor statistics.",
+    evidenceStrength: "programmatic",
+    confidence: "medium",
+    claimIds: [],
+    sourceIds: ["src-jogmec-resource-education-consortium"],
+  },
 ];
 
 export const internationalWorkforceEvidence: WorkforceGeographyEvidence[] = [
@@ -207,12 +351,12 @@ export const internationalWorkforceEvidence: WorkforceGeographyEvidence[] = [
     evidenceType: "direct",
     headline: "Thin metallurgist pool with Western Australia concentration",
     signal:
-      "Jobs and Skills Australia reports a small national metallurgist occupation profile with heavy concentration in Western Australia.",
+      "Jobs and Skills Australia reports a small national metallurgist occupation profile with heavy concentration in Western Australia; AusIMM separately flags mining-engineering graduate supply below estimated annual industry need.",
     watchConstraint:
       "Whether allied rare-earth and battery-material projects compete for the same metallurgists, process engineers, and remote-site operators.",
     caveat:
       "The occupation profile is metallurgist-wide; it does not isolate rare-earth or hydrometallurgy specialists.",
-    sourceIds: ["src-jsa-metallurgists-profile"],
+    sourceIds: ["src-jsa-metallurgists-profile", "src-ausimm-critical-moment-2021"],
   },
   {
     id: "geo-canada",
@@ -220,12 +364,15 @@ export const internationalWorkforceEvidence: WorkforceGeographyEvidence[] = [
     evidenceType: "direct",
     headline: "Long-run mining hiring requirements are modeled explicitly",
     signal:
-      "MiHR projects large cumulative mining hiring requirements through 2034, including extraction-and-milling demand.",
+      "MiHR projects large cumulative mining hiring requirements and a baseline-balanced hiring gap through 2034, with demographic evidence of fewer young workers and more older workers in the mining labor pool.",
     watchConstraint:
       "Whether critical-minerals projects can draw from mining-sector hiring pools already facing replacement pressure.",
     caveat:
       "MiHR covers the broader Canadian mining sector, not rare earths alone.",
-    sourceIds: ["src-mihr-canadian-mining-outlook-2024"],
+    sourceIds: [
+      "src-mihr-canadian-mining-outlook-2024",
+      "src-mihr-canadian-mining-workplace-profile-2024",
+    ],
   },
   {
     id: "geo-china",
@@ -233,12 +380,15 @@ export const internationalWorkforceEvidence: WorkforceGeographyEvidence[] = [
     evidenceType: "programmatic",
     headline: "Rare-earth training is specified as a dedicated vocational pathway",
     signal:
-      "The Ministry of Education standard shows rare-earth materials technology as a specialized vocational program with practical metallurgy and materials requirements.",
+      "The Ministry of Education standard shows rare-earth materials technology as a specialized vocational program with practical metallurgy and materials requirements; one local official source also flags high-level talent as a rare-earth industry constraint.",
     watchConstraint:
       "Whether specialized training standards reinforce China's accumulated process know-how in rare-earth materials.",
     caveat:
       "The standard proves training specificity; it does not provide national vacancy or shortage counts.",
-    sourceIds: ["src-moe-china-rare-earth-materials-vocational-standard-2025"],
+    sourceIds: [
+      "src-moe-china-rare-earth-materials-vocational-standard-2025",
+      "src-jining-rare-earth-talent-gap-2025",
+    ],
   },
   {
     id: "geo-japan",

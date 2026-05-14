@@ -136,14 +136,20 @@ export const events: PolicyEvent[] = [
       "stage-sintered-magnets",
     ],
     summary:
-      "MOFCOM and GACC announced licensing for seven medium and heavy rare-earth families and related items. This is the active rare-earth licensing constraint in the tracker.",
+      "MOFCOM and GACC Announcement No. 18 introduced licensing for samarium, gadolinium, terbium, dysprosium, lutetium, scandium, yttrium, and related items, including selected SmCo and Dy/Tb-containing NdFeB permanent magnet materials.",
     currentStatus: "active",
     statusAsOf: "2026-05-13",
     watchPoint:
       "Track license processing, customs implementation, and whether downstream magnet users can obtain reliable non-Chinese separated oxides, metals, alloys, powders, and finished magnets.",
     confidence: "high",
-    claimIds: ["claim-china-export-controls-2025-apr"],
-    sourceIds: ["src-mofcom-china-export-2025-04"],
+    claimIds: [
+      "claim-china-export-controls-2025-apr",
+      "claim-china-april-2025-magnet-materials-listed",
+    ],
+    sourceIds: [
+      "src-mofcom-china-export-2025-04",
+      "src-mofcom-china-export-2025-04-en",
+    ],
   },
   {
     id: "event-china-october-2025-ree-goods-package",
@@ -168,13 +174,13 @@ export const events: PolicyEvent[] = [
       "stage-recycling",
     ],
     summary:
-      "October notices added rare-earth equipment, input materials, and additional medium/heavy rare-earth items. Announcement No. 70 later suspended implementation of this package through November 10, 2026.",
+      "Announcements No. 56 and No. 57 added rare-earth equipment, input materials, and additional medium/heavy rare-earth items. Announcement No. 70 later suspended implementation from November 10, 2025 through November 10, 2026.",
     currentStatus: "suspended",
     statusAsOf: "2026-05-13",
     watchPoint:
       "The policy signal matters even while suspended: monitor whether the suspension expires, is extended, or is replaced with narrower active controls.",
     confidence: "high",
-    claimIds: [],
+    claimIds: ["claim-china-october-2025-package-suspended"],
     sourceIds: [
       "src-mofcom-rare-earth-equipment-materials-2025-10",
       "src-mofcom-additional-hree-controls-2025-10",
@@ -196,13 +202,13 @@ export const events: PolicyEvent[] = [
       "stage-recycling",
     ],
     summary:
-      "China announced controls reaching certain overseas rare-earth items and rare-earth technology transfers. Announcement No. 70 later suspended implementation through November 10, 2026.",
+      "Announcements No. 61 and No. 62 created extraterritorial rare-earth and rare-earth technology control templates. Announcement No. 70 later suspended implementation from November 10, 2025 through November 10, 2026.",
     currentStatus: "suspended",
     statusAsOf: "2026-05-13",
     watchPoint:
       "Watch whether this suspended legal template returns, because it would matter for non-Chinese projects using Chinese-origin content, technology, or know-how.",
     confidence: "high",
-    claimIds: [],
+    claimIds: ["claim-china-october-2025-package-suspended"],
     sourceIds: [
       "src-mofcom-rare-earth-extraterritorial-controls-2025-10",
       "src-mofcom-rare-earth-technology-controls-2025-10",

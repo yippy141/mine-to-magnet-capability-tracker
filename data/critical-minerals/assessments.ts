@@ -200,7 +200,7 @@ export const assessments: InitiativeCapabilityAssessment[] = [
     watchPoints: [
       "Charter, governance model, member commitments, and budget.",
       "Public project list with rare-earth or magnet-stage relevance.",
-      "Market instruments such as price floors, offtake aggregation, or financing terms.",
+      "Any official market-support instruments, offtake aggregation, or financing terms, if later disclosed.",
     ],
     whatWouldChangeAssessment: [
       "Publication of a work plan with named projects and accountable milestones.",

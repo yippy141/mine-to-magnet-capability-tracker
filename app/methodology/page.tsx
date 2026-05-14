@@ -177,7 +177,7 @@ export default function MethodologyPage() {
           <SectionHeader
             eyebrow="01 Thesis"
             title="Capacity is the right question."
-            lede="Financing, diplomacy, stockpiles, price floors, and demand guarantees are necessary instruments. They are not the same thing as operating mines, separation trains, alloy lines, powder plants, and sintered-magnet furnaces. This tracker asks, for each instrument, whether the capabilities it would need to deliver are present and how the workforce behind those capabilities is being built."
+            lede="Financing, diplomacy, stockpiles, demand guarantees, and other source-backed market-support instruments are necessary inputs. They are not the same thing as operating mines, separation trains, alloy lines, powder plants, and sintered-magnet furnaces. This tracker asks, for each instrument, whether the capabilities it would need to deliver are present and how the workforce behind those capabilities is being built."
           />
           <div className="mt-10 grid gap-4 text-sm leading-7 text-zinc-700 lg:grid-cols-3">
             <p>

@@ -29,7 +29,7 @@ export default function WorkforcePage() {
             prescription engine.
           </p>
           <div className="mt-10 flex flex-wrap gap-2 font-mono text-[11px] uppercase tracking-[0.22em] text-zinc-500">
-            <span>{workforceMetrics.length} U.S. indicators</span>
+            <span>{workforceMetrics.length} quantified indicators</span>
             <span aria-hidden="true">&middot;</span>
             <span>
               {internationalWorkforceEvidence.length} country / region signals

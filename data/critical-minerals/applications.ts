@@ -87,6 +87,13 @@ export const applications: ApplicationExposure[] = [
           "Company technical material describes rare-earth-doped fibers for near-infrared lasers and amplifiers.",
         sourceIds: ["src-coherent-rare-earth-doped-fiber"],
       },
+      {
+        company: "IPG Photonics",
+        role: "Fiber-laser product supplier",
+        evidenceNote:
+          "Company product page is used as clean product-family evidence for specialty fiber-laser exposure, not as a full material disclosure.",
+        sourceIds: ["src-ipg-single-frequency-fiber-lasers"],
+      },
     ],
     evidenceStatus: "secondary-supported",
     confidence: "medium",
@@ -94,6 +101,7 @@ export const applications: ApplicationExposure[] = [
       "This flags active-media dependence only. It does not estimate dopant mass, fiber preform sourcing, or laser-module supplier shares.",
     sourceIds: [
       "src-coherent-rare-earth-doped-fiber",
+      "src-ipg-single-frequency-fiber-lasers",
       "src-mdpi-rare-earth-doped-glass-ceramics",
       "src-iea-rare-earth-elements-2026",
     ],
@@ -148,6 +156,8 @@ export const applications: ApplicationExposure[] = [
     caveat:
       "This is a broad materials family. Product-level exposure depends on the exact oxide, coating stack, and qualified ceramic supplier.",
     sourceIds: [
+      "src-agc-yttria-coating",
+      "src-merck-advanced-oxide-cmp",
       "src-mdpi-rare-earth-doped-glass-ceramics",
       "src-usgs-mcs-rare-earths",
     ],
@@ -169,7 +179,7 @@ export const applications: ApplicationExposure[] = [
     exposureMechanism:
       "Exposure runs through motion, thermal-management, power-conversion, and precision-control subsystems around AI hardware, not only through the compute package itself.",
     chinaExportControlRelevance:
-      "High: China dominates refined magnet rare earths and sintered permanent magnet production, and rare-earth export controls can affect magnet-critical materials and downstream availability.",
+      "High: China dominates refined magnet rare earths and sintered permanent magnet production. April 2025 controls cover selected magnet-critical materials; downstream availability effects should be monitored rather than assumed.",
     domainRelevance: {
       photonics: "indirect",
       lasers: "minimal",
@@ -231,6 +241,20 @@ export const applications: ApplicationExposure[] = [
           "Company technology page describes GaN solutions for RF and power applications.",
         sourceIds: ["src-qorvo-gan-solutions"],
       },
+      {
+        company: "Infineon",
+        role: "GaN power-technology supplier for AI data-center power",
+        evidenceNote:
+          "Company page links GaN power technology to AI data-center power supplies; it is product-family evidence, not a device-level material audit.",
+        sourceIds: ["src-infineon-ai-psu-gan"],
+      },
+      {
+        company: "Broadcom",
+        role: "AI optical-component supplier",
+        evidenceNote:
+          "Company release describes AI optical-component products; use as optoelectronic exposure context, not as a material declaration for every component.",
+        sourceIds: ["src-broadcom-ai-optical-components-2024"],
+      },
     ],
     evidenceStatus: "primary-confirmed",
     confidence: "high",
@@ -239,6 +263,9 @@ export const applications: ApplicationExposure[] = [
     sourceIds: [
       "src-usgs-gallium-statistics",
       "src-mofcom-gallium-germanium-export-controls-2023",
+      "src-qorvo-gan-solutions",
+      "src-infineon-ai-psu-gan",
+      "src-broadcom-ai-optical-components-2024",
     ],
     claimIds: ["claim-application-gallium-compound-semiconductors"],
   },
@@ -260,7 +287,7 @@ export const applications: ApplicationExposure[] = [
       lasers: "significant",
       "optical-components": "significant",
       "semiconductor-tools": "selective",
-      "ai-data-centers": "core",
+      "ai-data-centers": "significant",
       "defense-electronics": "significant",
       "manufacturing-exposure": "core",
       "recycling-end-of-life": "selective",
@@ -273,12 +300,24 @@ export const applications: ApplicationExposure[] = [
           "Company product page presents data-center optical products; it is used as product-family evidence, not as a material disclosure for every device.",
         sourceIds: ["src-lumentum-data-center-products"],
       },
+      {
+        company: "Coherent",
+        role: "InP optoelectronics supplier",
+        evidenceNote:
+          "Company product category page identifies indium phosphide optoelectronics; use as product-family evidence for InP photonics exposure.",
+        sourceIds: ["src-coherent-inp-optoelectronics"],
+      },
     ],
     evidenceStatus: "primary-confirmed",
     confidence: "medium",
     caveat:
       "ITO is common in displays and transparent electrodes, but this does not mean all AI hardware has material exposure at strategic scale.",
-    sourceIds: ["src-doe-ito-touchscreens", "src-scio-2025-w-te-bi-mo-in-export-controls"],
+    sourceIds: [
+      "src-doe-ito-touchscreens",
+      "src-scio-2025-w-te-bi-mo-in-export-controls",
+      "src-lumentum-data-center-products",
+      "src-coherent-inp-optoelectronics",
+    ],
     claimIds: ["claim-application-indium-compounds-transparent-conductors"],
   },
   {
@@ -315,6 +354,13 @@ export const applications: ApplicationExposure[] = [
           "src-umicore-infrared-optics",
         ],
       },
+      {
+        company: "Indium Corporation",
+        role: "Germanium compound supplier",
+        evidenceNote:
+          "Company product page describes germanium compounds; use as specialty-material exposure evidence, not market-share evidence.",
+        sourceIds: ["src-indium-corp-germanium-compounds"],
+      },
     ],
     evidenceStatus: "primary-confirmed",
     confidence: "high",
@@ -323,6 +369,9 @@ export const applications: ApplicationExposure[] = [
     sourceIds: [
       "src-usgs-germanium-profile",
       "src-mofcom-gallium-germanium-export-controls-2023",
+      "src-umicore-germanium-tetrachloride",
+      "src-umicore-infrared-optics",
+      "src-indium-corp-germanium-compounds",
     ],
     claimIds: ["claim-application-germanium-materials"],
   },
@@ -362,12 +411,23 @@ export const applications: ApplicationExposure[] = [
           "Company product page describes lithium-niobate wafers for waveguides, modulators, and sensors.",
         sourceIds: ["src-coherent-lithium-niobate-wafers"],
       },
+      {
+        company: "Sumitomo Metal Mining",
+        role: "Lithium tantalate and lithium niobate material supplier",
+        evidenceNote:
+          "Company product page describes lithium tantalate and lithium niobate materials for electro-optic applications.",
+        sourceIds: ["src-smm-lithium-tantalate-niobate"],
+      },
     ],
     evidenceStatus: "secondary-supported",
     confidence: "medium",
     caveat:
       "This family is included because of photonic function, not because a complete supply-chain control case has been established.",
-    sourceIds: ["src-mdpi-lithium-niobate-electro-optic-devices"],
+    sourceIds: [
+      "src-mdpi-lithium-niobate-electro-optic-devices",
+      "src-coherent-lithium-niobate-wafers",
+      "src-smm-lithium-tantalate-niobate",
+    ],
     claimIds: ["claim-application-electro-optic-dielectric-oxides"],
   },
   {
@@ -401,6 +461,20 @@ export const applications: ApplicationExposure[] = [
           "Company materials page describes TeO2 crystals used in acousto-optic devices.",
         sourceIds: ["src-gh-teo2-crystals"],
       },
+      {
+        company: "Teledyne Space Imaging",
+        role: "HgCdTe infrared focal-plane-array supplier",
+        evidenceNote:
+          "Company product page identifies HgCdTe infrared detector arrays; use as telluride detector-family evidence.",
+        sourceIds: ["src-teledyne-hawaii-hgcdte-fpa"],
+      },
+      {
+        company: "Kromek",
+        role: "CZT radiation-detection material supplier",
+        evidenceNote:
+          "Company technology page describes cadmium zinc telluride radiation-detection materials.",
+        sourceIds: ["src-kromek-czt"],
+      },
     ],
     evidenceStatus: "primary-confirmed",
     confidence: "medium",
@@ -409,6 +483,8 @@ export const applications: ApplicationExposure[] = [
     sourceIds: [
       "src-usgs-selenium-tellurium-statistics",
       "src-gh-teo2-crystals",
+      "src-teledyne-hawaii-hgcdte-fpa",
+      "src-kromek-czt",
       "src-scio-2025-w-te-bi-mo-in-export-controls",
     ],
     claimIds: ["claim-application-tellurium-ir-ao-radiation"],

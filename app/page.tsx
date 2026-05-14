@@ -17,11 +17,11 @@ export default function Home() {
       <Hero />
       <CurrentRead />
       <KeyFindings />
+      <PolicyCapabilityMatrix />
       <StageHeatStrip />
       <ProjectSnapshot />
       <ApplicationsPreview />
       <WorkforcePreview />
-      <PolicyCapabilityMatrix />
       <MineToMagnetChain />
       <TalentLayer />
       <MethodologyPreview />

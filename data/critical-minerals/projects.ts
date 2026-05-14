@@ -341,16 +341,16 @@ export const projects: RareEarthProject[] = [
       "Clean company sources exist for the planned facility, but operating capacity is not yet public.",
   },
   {
-    id: "candidate-solvay-la-rochelle",
+    id: "project-solvay-la-rochelle",
     name: "La Rochelle Rare Earths Hub",
     company: "Solvay",
     geography: "La Rochelle, France",
     platformType: "midstream",
     stageIds: ["stage-separation-oxides", "stage-recycling"],
     announcedCapacity:
-      "Company materials describe expanded rare-earth production for permanent magnets and recycled mixed rare-earth oxide feed, but this watchlist entry does not treat that as current magnet-output capacity.",
+      "Company materials describe expanded rare-earth production for permanent magnets and an ambition to serve up to 30% of European permanent-magnet rare-earth demand by 2030; no clean public nameplate tonnage is used here.",
     nextMilestone:
-      "Public evidence of sustained magnet-rare-earth oxide output, recycled feed processing, and customer qualification.",
+      "Public evidence of sustained magnet-rare-earth oxide output, recycled feed processing volumes, and repeat customer qualification.",
     lastChecked: "2026-05-13",
     evidencePoints: [
       {
@@ -363,6 +363,11 @@ export const projects: RareEarthProject[] = [
         evidenceType: "company",
         sourceIds: ["src-solvay-cyclic-rmreo-supply"],
       },
+      {
+        label: "Noveon light and heavy rare-earth materials partnership",
+        evidenceType: "company",
+        sourceIds: ["src-solvay-noveon-supply-partnership"],
+      },
     ],
     dependencies: [
       "Recycled MREO feedstock supply",
@@ -370,18 +375,21 @@ export const projects: RareEarthProject[] = [
       "Separation and purification ramp evidence",
     ],
     currentStatus:
-      "Expanded rare-earth production and recycled-feed integration are company-announced; public operating-output detail remains limited.",
-    operatingEvidence: "announced",
+      "Operating rare-earth chemistry platform with company-disclosed expansion toward permanent-magnet rare-earth production, recycled-feed integration, and magnet-customer supply links.",
+    operatingEvidence: "mixed",
     keyRisks: [
       "Separating La Rochelle's existing rare-earth chemistry base from new magnet-value-chain output.",
       "Visibility into recycled feed volumes and qualified customer demand.",
     ],
-    claimIds: [],
-    sourceIds: ["src-solvay-la-rochelle-expansion", "src-solvay-cyclic-rmreo-supply"],
+    claimIds: ["claim-project-solvay-la-rochelle"],
+    sourceIds: [
+      "src-solvay-la-rochelle-expansion",
+      "src-solvay-cyclic-rmreo-supply",
+      "src-solvay-noveon-supply-partnership",
+    ],
     confidence: "medium",
     caveat:
-      "Candidate watchlist entry. Company sources are useful for scope and direction, but they are not independent confirmation of sustained magnet-oxide output.",
-    candidateOnly: true,
+      "Core tracker entry because there is an operating rare-earth platform and clean customer/feedstock evidence; do not treat the 2030 demand-share ambition as present capacity.",
   },
   {
     id: "candidate-reetec-heroya",
@@ -391,7 +399,7 @@ export const projects: RareEarthProject[] = [
     platformType: "midstream",
     stageIds: ["stage-separation-oxides"],
     announcedCapacity:
-      "Herøya Industrial Park describes annual production of 720 tonnes of magnetic metals from the first plant.",
+      "Herøya Industrial Park describes annual production of 720 tonnes from the first plant; company financing materials describe the first industrial plant and offtake context.",
     nextMilestone:
       "Public evidence that the industrial plant has moved from construction or pre-commissioning into routine production.",
     lastChecked: "2026-05-13",
@@ -400,6 +408,11 @@ export const projects: RareEarthProject[] = [
         label: "Industrial plant under construction",
         evidenceType: "company",
         sourceIds: ["src-reetec-heroya-industrial-park"],
+      },
+      {
+        label: "Industrial plant financing and offtake context",
+        evidenceType: "company",
+        sourceIds: ["src-reetec-industrial-plant-financing"],
       },
     ],
     dependencies: [
@@ -414,15 +427,19 @@ export const projects: RareEarthProject[] = [
       "Construction and commissioning schedule has moved over time.",
       "Commercial output needs to be distinguished from demonstration-plant experience.",
     ],
-    claimIds: [],
-    sourceIds: ["src-reetec-heroya-industrial-park", "src-reetec-about"],
+    claimIds: ["claim-project-reetec-heroya"],
+    sourceIds: [
+      "src-reetec-heroya-industrial-park",
+      "src-reetec-about",
+      "src-reetec-industrial-plant-financing",
+    ],
     confidence: "medium",
     caveat:
       "Candidate watchlist entry. The source-backed capacity is planned industrial capacity, not confirmed routine output.",
     candidateOnly: true,
   },
   {
-    id: "candidate-hypromag-tyseley",
+    id: "project-hypromag-tyseley",
     name: "Tyseley Rare Earth Magnet Recycling Facility",
     company: "HyProMag / Mkango",
     geography: "Birmingham, United Kingdom",
@@ -439,6 +456,11 @@ export const projects: RareEarthProject[] = [
         evidenceType: "company",
         sourceIds: ["src-mkango-hypromag-tyseley-opening"],
       },
+      {
+        label: "Early production and shipment update",
+        evidenceType: "company",
+        sourceIds: ["src-mkango-hypromag-uk-update-2026"],
+      },
     ],
     dependencies: [
       "Scrap magnet feedstock",
@@ -446,21 +468,23 @@ export const projects: RareEarthProject[] = [
       "Scale-up from batch and early production evidence",
     ],
     currentStatus:
-      "Facility officially opened in January 2026 after earlier commercial-scale HPMS production runs.",
-    operatingEvidence: "commissioning",
+      "Facility officially opened in January 2026 and has company-disclosed early production and shipment evidence while ramping recycled magnet production.",
+    operatingEvidence: "mixed",
     keyRisks: [
       "Small scale relative to automotive and industrial magnet demand.",
       "Named customer and repeat-shipment evidence remains limited in public sources.",
     ],
-    claimIds: [],
-    sourceIds: ["src-mkango-hypromag-tyseley-opening"],
+    claimIds: ["claim-project-hypromag-tyseley"],
+    sourceIds: [
+      "src-mkango-hypromag-tyseley-opening",
+      "src-mkango-hypromag-uk-update-2026",
+    ],
     confidence: "medium",
     caveat:
-      "Candidate watchlist entry. Opening and first production are meaningful, but not the same as independently confirmed sustained output.",
-    candidateOnly: true,
+      "Core tracker entry because opening plus shipped-product evidence clears the candidate threshold, but current public evidence is still ramp evidence rather than normalized output.",
   },
   {
-    id: "candidate-energy-fuels-white-mesa",
+    id: "project-energy-fuels-white-mesa",
     name: "White Mesa Mill Rare Earth Separation",
     company: "Energy Fuels",
     geography: "Utah, United States",
@@ -472,6 +496,11 @@ export const projects: RareEarthProject[] = [
       "Commercial-scale heavy rare-earth separation evidence and repeat qualification by magnet manufacturers.",
     lastChecked: "2026-05-13",
     evidencePoints: [
+      {
+        label: "Commercial separated NdPr production",
+        evidenceType: "company",
+        sourceIds: ["src-energy-fuels-commercial-ndpr-2024"],
+      },
       {
         label: "REE production overview",
         evidenceType: "company",
@@ -495,12 +524,15 @@ export const projects: RareEarthProject[] = [
       "Pilot-scale heavy rare-earth success may not translate directly into routine commercial output.",
       "Feedstock and customer qualification remain central to the platform claim.",
     ],
-    claimIds: [],
-    sourceIds: ["src-energy-fuels-ree-production", "src-energy-fuels-heavy-ree-2026"],
+    claimIds: ["claim-project-energy-fuels-white-mesa"],
+    sourceIds: [
+      "src-energy-fuels-commercial-ndpr-2024",
+      "src-energy-fuels-ree-production",
+      "src-energy-fuels-heavy-ree-2026",
+    ],
     confidence: "medium",
     caveat:
-      "Candidate watchlist entry. Company claims are useful for status, but independent confirmation of sustained heavy rare-earth output is still the watch point.",
-    candidateOnly: true,
+      "Core tracker entry because commercial light rare-earth separation is public; keep heavy rare-earth language separate because that evidence is still pilot and qualification oriented.",
   },
   {
     id: "candidate-pensana-longonjo-saltend",
@@ -520,6 +552,11 @@ export const projects: RareEarthProject[] = [
         evidenceType: "company",
         sourceIds: ["src-pensana-longonjo-construction-2026"],
       },
+      {
+        label: "2027 first-production target",
+        evidenceType: "company",
+        sourceIds: ["src-pensana-construction-on-track-2027"],
+      },
     ],
     dependencies: [
       "Longonjo construction execution",
@@ -527,14 +564,17 @@ export const projects: RareEarthProject[] = [
       "Offtake and feedstock integration between Angola and the U.K.",
     ],
     currentStatus:
-      "Longonjo construction is company-described as well underway; Saltend remains dependent on follow-on financing and execution.",
+      "Longonjo construction is company-described as well underway with first production targeted in 2027; Saltend remains dependent on follow-on financing and execution.",
     operatingEvidence: "construction",
     keyRisks: [
       "Longonjo without Saltend is an upstream/intermediate-material story.",
       "Saltend without secured feed and financing remains a planned separation hub.",
     ],
-    claimIds: [],
-    sourceIds: ["src-pensana-longonjo-construction-2026"],
+    claimIds: ["claim-project-pensana-longonjo-saltend"],
+    sourceIds: [
+      "src-pensana-longonjo-construction-2026",
+      "src-pensana-construction-on-track-2027",
+    ],
     confidence: "medium",
     caveat:
       "Candidate watchlist entry. Treat stated capacity as planned capacity until construction, commissioning, and routine output are public.",

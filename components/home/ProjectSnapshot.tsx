@@ -41,6 +41,9 @@ const groups: {
 ];
 
 export function ProjectSnapshot() {
+  const coreProjects = projects.filter((project) => !project.candidateOnly);
+  const candidateProjects = projects.filter((project) => project.candidateOnly);
+
   return (
     <section id="project-snapshot" className="border-b border-zinc-200 bg-zinc-50">
       <div className="mx-auto max-w-6xl px-6 py-16 lg:px-10 lg:py-24">
@@ -48,7 +51,7 @@ export function ProjectSnapshot() {
           <SectionHeader
             eyebrow="Project snapshot"
             title="Facility status is uneven by design."
-            lede="The project tracker separates operating evidence from announced capacity. This preview keeps the question on conversion, not headline count."
+            lede="The project tracker separates core entries from candidate watchlist records, then groups core facilities by operating evidence rather than headline count."
           />
           <Link
             href="/projects"
@@ -60,7 +63,7 @@ export function ProjectSnapshot() {
 
         <div className="mt-12 grid gap-px overflow-hidden rounded-sm border border-zinc-200 bg-zinc-200 lg:grid-cols-4">
           {groups.map((group) => {
-            const items = projects.filter((project) =>
+            const items = coreProjects.filter((project) =>
               group.statuses.includes(project.operatingEvidence),
             );
 
@@ -90,6 +93,11 @@ export function ProjectSnapshot() {
             );
           })}
         </div>
+        <p className="mt-5 max-w-3xl text-sm leading-6 text-zinc-600">
+          {candidateProjects.length} candidate watchlist entries remain outside
+          these counts until their operating evidence, source depth, or strategic
+          fit is cleaner.
+        </p>
       </div>
     </section>
   );

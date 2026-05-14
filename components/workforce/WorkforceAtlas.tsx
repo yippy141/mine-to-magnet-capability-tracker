@@ -137,9 +137,9 @@ export function WorkforceAtlas() {
       <section className="border-b border-zinc-200 bg-zinc-50">
         <div className="mx-auto max-w-6xl px-6 py-16 lg:px-10 lg:py-24">
           <SectionHeader
-            eyebrow="02 U.S. pipeline indicators"
-            title="The public U.S. signal is strongest upstream."
-            lede="The cleanest public metrics quantify mining-engineering pipeline pressure and broad critical-materials workforce instruments. They do not yet quantify rare-earth plant staffing throughput."
+            eyebrow="02 Quantified indicators"
+            title="The clearest public numbers still sit upstream."
+            lede="The metrics combine direct labor data, occupational preparation signals, and programmatic evidence. They still do not quantify rare-earth plant staffing throughput."
           />
           <div className="mt-12 grid gap-4 md:grid-cols-2">
             {workforceMetrics.map((metric) => (

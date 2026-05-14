@@ -14,7 +14,7 @@ export function WorkforcePreview() {
           <SectionHeader
             eyebrow="Workforce preview"
             title="The talent layer is the conversion layer."
-            lede="The dedicated workforce page expands this into a public-evidence atlas: role layers, U.S. pipeline indicators, country signals, training ladders, transfer paths, and evidence gaps."
+            lede="The dedicated workforce page expands this into a public-evidence atlas: role layers, quantified workforce indicators, country signals, training ladders, transfer paths, and evidence gaps."
           />
           <div className="border border-zinc-200 bg-white p-6">
             <div className="flex flex-wrap gap-2">
