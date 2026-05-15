@@ -1,13 +1,38 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #18181b;
+  --paper: #f3ecdc;
+  --paper-soft: #faf5ea;
+  --ink: #191713;
+  --muted: #6f6a5f;
+  --line: #ded6c8;
+  --line-soft: #ebe3d2;
+  --oxide: #b65f3a;
+  --magnet: #345e5a;
+  --rare: #7b6aa8;
+  --risk: #9f3a32;
+  --signal: #c5912f;
+  --ok: #3f6f57;
+
+  --background: var(--paper-soft);
+  --foreground: var(--ink);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-paper: var(--paper);
+  --color-paper-soft: var(--paper-soft);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-line-soft: var(--line-soft);
+  --color-oxide: var(--oxide);
+  --color-magnet: var(--magnet);
+  --color-rare: var(--rare);
+  --color-risk: var(--risk);
+  --color-signal: var(--signal);
+  --color-ok: var(--ok);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
@@ -16,6 +41,7 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  font-feature-settings: "ss01", "cv11";
 }
 
 details > summary {

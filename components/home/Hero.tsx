@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Badge } from "@/components/Badge";
-import { confidenceTone, evidenceTone, humanize } from "@/components/tones";
+import { confidenceTone } from "@/components/tones";
 import { heroMetrics } from "@/data/critical-minerals/hero-metrics";
 import { claimById, sourceById } from "./helpers";
 
@@ -12,15 +12,19 @@ const heroCtas = [
 
 export function Hero() {
   return (
-    <section className="border-b border-zinc-200 bg-white">
+    <section className="border-b border-line bg-paper-soft">
       <div className="mx-auto max-w-6xl px-6 py-20 lg:px-10 lg:py-28">
-        <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-zinc-500">
+        <p className="flex items-center gap-3 text-[12px] font-medium tracking-[0.04em] text-muted">
+          <span
+            aria-hidden="true"
+            className="h-px w-8 bg-oxide"
+          />
           Editorial intelligence &middot; Rare earths and NdFeB magnets
         </p>
-        <h1 className="mt-6 max-w-4xl text-4xl font-medium leading-[1.05] tracking-tight text-zinc-900 sm:text-5xl lg:text-6xl">
+        <h1 className="mt-7 max-w-4xl text-4xl font-medium leading-[1.05] tracking-tight text-ink sm:text-5xl lg:text-6xl">
           Where rare-earth de-risking becomes real &mdash; and where it still breaks.
         </h1>
-        <p className="mt-8 max-w-2xl text-lg leading-8 text-zinc-600 sm:text-xl">
+        <p className="mt-8 max-w-2xl text-lg leading-8 text-ink/80 sm:text-xl">
           A source-backed tracker of the policies, facilities, supply-chain
           stages, and workforce constraints behind non-China rare-earth and
           permanent-magnet capacity.
@@ -28,44 +32,41 @@ export function Hero() {
 
         <nav
           aria-label="Primary entry points"
-          className="mt-10 flex flex-wrap gap-x-6 gap-y-3 font-mono text-[11px] uppercase tracking-[0.22em] text-zinc-500"
+          className="mt-10 flex flex-wrap gap-x-6 gap-y-3 text-[13px] font-medium tracking-[0.02em] text-ink"
         >
           {heroCtas.map((cta) => (
             <Link
               key={cta.href}
               href={cta.href}
-              className="underline decoration-zinc-300 underline-offset-4 hover:text-zinc-900 hover:decoration-zinc-700"
+              className="underline decoration-line decoration-2 underline-offset-[6px] hover:decoration-oxide"
             >
-              {cta.label} &rarr;
+              {cta.label} <span aria-hidden="true">&rarr;</span>
             </Link>
           ))}
         </nav>
 
-        <div className="mt-14 grid gap-px overflow-hidden rounded-sm border border-zinc-200 bg-zinc-200 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-14 grid gap-px overflow-hidden border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
           {heroMetrics.map((m) => {
             const c = m.claimIds[0] ? claimById(m.claimIds[0]) : undefined;
             const src = m.sourceIds[0] ? sourceById(m.sourceIds[0]) : undefined;
             return (
-              <div key={m.id} className="bg-white p-6 sm:p-7">
-                <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-500">
+              <div key={m.id} className="bg-paper-soft p-6 sm:p-7">
+                <div className="text-[11px] font-medium uppercase tracking-[0.12em] text-muted">
                   {m.eyebrow}
                 </div>
-                <div className="mt-4 text-3xl font-medium tracking-tight text-zinc-900 sm:text-4xl">
+                <div className="mt-4 text-3xl font-medium tracking-tight text-ink sm:text-4xl">
                   {m.value}
                 </div>
-                <div className="mt-3 text-sm leading-5 text-zinc-600">
+                <div className="mt-3 text-sm leading-5 text-ink/75">
                   {m.label}
                 </div>
-                <div className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-zinc-500">
+                <div className="mt-5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted">
                   {src && <span>{src.publisher}</span>}
                   {c && (
                     <>
                       <span aria-hidden="true">&middot;</span>
                       <Badge tone={confidenceTone(c.confidence)} size="xs">
                         {c.confidence}
-                      </Badge>
-                      <Badge tone={evidenceTone(c.evidenceStatus)} size="xs">
-                        {humanize(c.evidenceStatus)}
                       </Badge>
                     </>
                   )}
