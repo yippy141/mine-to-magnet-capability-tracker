@@ -243,12 +243,15 @@ export default function ApplicationsPage() {
             Applications exposure screen
           </p>
           <h1 className="mt-6 max-w-4xl text-4xl font-medium leading-[1.1] tracking-tight text-zinc-900 sm:text-5xl">
-            Photonics and AI hardware exposure is broader than chips.
+            Where rare-earth and adjacent critical-material inputs create downstream exposure.
           </h1>
           <p className="mt-8 max-w-2xl text-lg leading-8 text-zinc-600">
-            This first module screens material families that can matter around
-            optical links, sensing, motion control, thermal systems, RF
-            electronics, and specialized photonic devices.
+            Rare earths and NdFeB magnets do not sit alone. They share supply
+            concentration and qualification dynamics with adjacent
+            critical-material families &mdash; gallium, germanium, indium,
+            tellurium, specialty oxides, and electro-optic crystals &mdash; that
+            move through the same export-control regimes and the same long
+            customer-qualification cycles.
           </p>
           <div className="mt-10 flex flex-wrap gap-2 font-mono text-[11px] uppercase tracking-[0.22em] text-zinc-500">
             <span>{applications.length} input families</span>
@@ -271,8 +274,8 @@ export default function ApplicationsPage() {
         <div className="mx-auto max-w-6xl px-6 py-16 lg:px-10 lg:py-24">
           <SectionHeader
             eyebrow="Initial module"
-            title="Photonics and AI Hardware Exposure"
-            lede="Rows flag material families where supply concentration, export-control signaling, specialty processing, or qualification depth could matter. Relevance varies by device class."
+            title="Rare-earth and adjacent input families"
+            lede="Rows flag rare-earth inputs and adjacent critical-material families where supply concentration, export-control signaling, specialty processing, or qualification depth could matter. Relevance varies by device class."
           />
 
           <div className="mt-12">
@@ -500,6 +503,13 @@ export default function ApplicationsPage() {
                 Selective, Indirect, Minimal &mdash; reflecting how often an
                 input family shows up in a domain&rsquo;s working systems, not
                 the share of any single device&rsquo;s bill of materials.
+              </p>
+              <p>
+                Editorial scope for this release is rare earths and NdFeB
+                permanent magnets. Adjacent critical-material families are
+                included here because their supply-concentration patterns inform
+                rare-earth and magnet exposure, not because the tracker has
+                widened to all critical minerals.
               </p>
               <p className="text-zinc-600">{applicationExposureCaveat}</p>
             </div>

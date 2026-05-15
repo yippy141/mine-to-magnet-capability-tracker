@@ -12,9 +12,9 @@ export default function Home() {
     <main className="text-zinc-900">
       <Hero />
       <CurrentRead />
-      <Insights />
       <LensCards />
       <StageHeatStrip />
+      <Insights />
       <WatchPoints />
       <ProjectSnapshot />
       <UpdateLog />

@@ -48,7 +48,7 @@ export type ApplicationExposure = {
 };
 
 export const applicationExposureCaveat =
-  "This module is an exposure screen, not a complete bill-of-materials audit. It flags material families that can create strategic exposure in photonics and AI hardware systems; it does not assert that every device, vendor, or deployment contains each input.";
+  "This module is an exposure screen. It flags rare-earth inputs and adjacent critical-material families that sit inside the same export-control and qualification dynamics as the mine-to-magnet chain; it does not assert that every device, vendor, or deployment contains each input.";
 
 export const applications: ApplicationExposure[] = [
   {
