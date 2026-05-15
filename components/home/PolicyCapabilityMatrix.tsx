@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
-import { Badge, type BadgeTone } from "@/components/Badge";
-import { FieldLabel } from "@/components/FieldLabel";
+import { Badge } from "@/components/Badge";
 import { SectionHeader } from "@/components/SectionHeader";
 import {
   confidenceTone,
@@ -38,25 +37,6 @@ function Caret({ className = "" }: { className?: string }) {
   );
 }
 
-function LabeledBadge({
-  label,
-  tone,
-  children,
-}: {
-  label: string;
-  tone: BadgeTone;
-  children: ReactNode;
-}) {
-  return (
-    <div className="flex flex-col gap-1">
-      <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-400">
-        {label}
-      </span>
-      <Badge tone={tone}>{children}</Badge>
-    </div>
-  );
-}
-
 function TextList({ items }: { items: string[] }) {
   return (
     <ul className="mt-3 space-y-2 text-sm leading-6 text-zinc-700">
@@ -69,105 +49,97 @@ function TextList({ items }: { items: string[] }) {
   );
 }
 
+function DrawerSection({
+  label,
+  children,
+}: {
+  label: string;
+  children: ReactNode;
+}) {
+  return (
+    <section className="space-y-5">
+      <h3 className="border-b border-zinc-200 pb-2 text-[11px] font-medium uppercase tracking-[0.18em] text-zinc-500">
+        {label}
+      </h3>
+      {children}
+    </section>
+  );
+}
+
+function DrawerField({
+  label,
+  children,
+}: {
+  label: string;
+  children: ReactNode;
+}) {
+  return (
+    <div>
+      <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-zinc-400">
+        {label}
+      </p>
+      <div className="mt-2 text-sm leading-6 text-zinc-700">{children}</div>
+    </div>
+  );
+}
+
 export function PolicyCapabilityMatrix() {
   return (
     <section id="matrix" className="border-b border-zinc-200 bg-white">
       <div className="mx-auto max-w-6xl px-6 py-16 lg:px-10 lg:py-24">
         <SectionHeader
-          eyebrow="02 Policy-to-capability matrix"
+          eyebrow="Policy-to-capability matrix"
           title="What each initiative claims, and the capabilities it would need to deliver."
-          lede="Each row pairs an announced instrument with the capability diagnosis, evidence to monitor, workforce mechanism, and public evidence now available. Tap a row to expand."
+          lede="Each row pairs an announced instrument with the capability diagnosis and the public evidence now available. Tap a row to expand."
         />
         <div className="mt-12 border-t border-zinc-200">
           {orderedAssessments.map((a) => {
             const init = initiativeById(a.initiativeId);
             if (!init) return null;
-            const displayedStages = a.stageIds.slice(0, 3);
             return (
               <details key={a.id} className="group border-b border-zinc-200">
-                <summary className="relative cursor-pointer px-1 py-7 hover:bg-zinc-50/60">
-                  <div className="grid gap-6 lg:grid-cols-[minmax(0,1.35fr)_minmax(420px,1fr)] lg:items-start">
-                    <div className="flex items-start justify-between gap-4">
-                      <div className="min-w-0 max-w-2xl">
-                        <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-500">
-                          {humanize(init.category)}
-                        </div>
-                        <div className="mt-1.5 text-lg font-medium tracking-tight text-zinc-900">
-                          {init.name}
-                        </div>
-                        <p className="mt-3 text-sm leading-6 text-zinc-700">
-                          {a.diagnosis}
-                        </p>
-                        <div className="mt-4 flex flex-wrap gap-1.5">
-                          {displayedStages.map((sid) => {
-                            const s = stageById(sid);
-                            return s ? (
-                              <Badge key={sid} tone="neutral" size="xs">
-                                {s.name}
-                              </Badge>
-                            ) : null;
-                          })}
-                        </div>
-                        {a.watchPoints[0] && (
-                          <p className="mt-4 text-xs leading-5 text-zinc-500">
-                            <span className="font-mono uppercase tracking-[0.16em] text-zinc-400">
-                              Watch:
-                            </span>{" "}
-                            {a.watchPoints[0]}
-                          </p>
-                        )}
-                      </div>
-                      <Caret className="lg:hidden" />
+                <summary className="cursor-pointer px-1 py-6 hover:bg-zinc-50/60">
+                  <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-start">
+                    <div className="min-w-0">
+                      <h3 className="text-lg font-medium tracking-tight text-zinc-900">
+                        {init.name}
+                      </h3>
+                      <p className="mt-2 max-w-2xl text-sm leading-6 text-zinc-700">
+                        {a.diagnosis}
+                      </p>
                     </div>
-                    <div className="grid grid-cols-2 gap-x-5 gap-y-4 sm:grid-cols-3 lg:justify-items-start">
-                      <LabeledBadge label="Instrument" tone="neutral">
-                        {humanize(a.announcedInstrument)}
-                      </LabeledBadge>
-                      <LabeledBadge label="Risk" tone={riskTone(a.riskLevel)}>
-                        {humanize(a.riskLevel)}
-                      </LabeledBadge>
-                      <LabeledBadge
-                        label="Workforce"
-                        tone={workforceTone(a.workforceMechanism)}
-                      >
-                        {humanize(a.workforceMechanism)}
-                      </LabeledBadge>
-                      <LabeledBadge
-                        label="Implementation"
-                        tone={operatingEvidenceTone(a.operatingEvidence)}
-                      >
-                        {humanize(a.operatingEvidence)}
-                      </LabeledBadge>
-                      <LabeledBadge
-                        label="Confidence"
-                        tone={confidenceTone(a.confidence)}
-                      >
-                        {a.confidence}
-                      </LabeledBadge>
-                      <LabeledBadge label="Sources" tone="subtle">
-                        {a.sourceIds.length}
-                      </LabeledBadge>
+                    <div className="flex items-center gap-3">
+                      <Badge tone={riskTone(a.riskLevel)}>
+                        {humanize(a.riskLevel)} risk
+                      </Badge>
+                      <Badge tone={workforceTone(a.workforceMechanism)}>
+                        {humanize(a.workforceMechanism)} workforce
+                      </Badge>
+                      <Caret />
                     </div>
-                    <Caret className="hidden lg:absolute lg:right-1 lg:top-9 lg:block" />
                   </div>
                 </summary>
-                <div className="grid gap-10 px-1 pb-10 pt-2 lg:grid-cols-2 lg:gap-12">
-                  <div className="space-y-6">
-                    <div>
-                      <FieldLabel>Summary</FieldLabel>
-                      <p className="mt-2 text-sm leading-6 text-zinc-700">
-                        {init.summary}
-                      </p>
-                      <p className="mt-3 text-sm leading-6 text-zinc-700">
-                        <span className="font-medium text-zinc-900">
-                          Claimed outcome:
-                        </span>{" "}
-                        {a.claimedOutcome}
-                      </p>
-                    </div>
-                    <div>
-                      <FieldLabel>Required capabilities</FieldLabel>
-                      <div className="mt-2 flex flex-wrap gap-1.5">
+
+                <div className="grid gap-10 px-1 pb-10 pt-2 lg:grid-cols-2 lg:gap-x-12 lg:gap-y-12">
+                  <DrawerSection label="Readout">
+                    <DrawerField label="Category">
+                      <span className="inline-flex">
+                        <Badge tone="subtle" size="xs">
+                          {humanize(init.category)}
+                        </Badge>
+                      </span>
+                    </DrawerField>
+                    <DrawerField label="Summary">{init.summary}</DrawerField>
+                    <DrawerField label="Instrument">
+                      <Badge tone="neutral" size="xs">
+                        {humanize(a.announcedInstrument)}
+                      </Badge>
+                    </DrawerField>
+                    <DrawerField label="Claimed outcome">
+                      {a.claimedOutcome}
+                    </DrawerField>
+                    <DrawerField label="Required capabilities">
+                      <div className="flex flex-wrap gap-1.5">
                         {a.requiredCapabilityIds.map((cid) => {
                           const c = capabilityById(cid);
                           return c ? (
@@ -177,55 +149,63 @@ export function PolicyCapabilityMatrix() {
                           ) : null;
                         })}
                       </div>
-                    </div>
-                    <div>
-                      <FieldLabel>Operating evidence</FieldLabel>
-                      <div className="mt-2 flex flex-wrap gap-1.5">
-                        <Badge tone={operatingEvidenceTone(a.operatingEvidence)}>
-                          {humanize(a.operatingEvidence)}
-                        </Badge>
-                        <Badge tone={transparencyTone(a.publicTransparency)}>
-                          {humanize(a.publicTransparency)} transparency
-                        </Badge>
-                        <Badge tone={workforceTone(a.workforceMechanism)}>
-                          {humanize(a.workforceMechanism)} workforce
-                        </Badge>
+                    </DrawerField>
+                    <DrawerField label="Supply-chain stages">
+                      <div className="flex flex-wrap gap-1.5">
+                        {a.stageIds.map((sid) => {
+                          const s = stageById(sid);
+                          return s ? (
+                            <Badge key={sid} tone="subtle" size="xs">
+                              {s.name}
+                            </Badge>
+                          ) : null;
+                        })}
                       </div>
-                    </div>
-                    <div>
-                      <FieldLabel>Risk note</FieldLabel>
-                      <p className="mt-2 text-sm leading-6 text-zinc-700">
-                        {a.riskNote}
-                      </p>
-                    </div>
-                    <div>
-                      <FieldLabel>Watch points</FieldLabel>
-                      <TextList items={a.watchPoints} />
-                    </div>
-                    <div>
-                      <FieldLabel>What would change this assessment</FieldLabel>
-                      <TextList items={a.whatWouldChangeAssessment} />
-                    </div>
-                  </div>
-                  <div className="space-y-6">
+                    </DrawerField>
                     {a.counterargument && (
-                      <div>
-                        <FieldLabel>Counterargument</FieldLabel>
-                        <p className="mt-2 text-sm leading-6 text-zinc-700">
-                          {a.counterargument}
-                        </p>
-                      </div>
+                      <DrawerField label="Counterargument">
+                        {a.counterargument}
+                      </DrawerField>
                     )}
-                    {a.whatRemainsUnclear && (
-                      <div>
-                        <FieldLabel>What remains unclear</FieldLabel>
+                  </DrawerSection>
+
+                  <DrawerSection label="Evidence">
+                    <DrawerField label="Implementation evidence">
+                      <Badge tone={operatingEvidenceTone(a.operatingEvidence)} size="xs">
+                        {humanize(a.operatingEvidence)}
+                      </Badge>
+                    </DrawerField>
+                    <DrawerField label="Public transparency">
+                      <Badge tone={transparencyTone(a.publicTransparency)} size="xs">
+                        {humanize(a.publicTransparency)}
+                      </Badge>
+                    </DrawerField>
+                    <DrawerField label="Confidence">
+                      <Badge tone={confidenceTone(a.confidence)} size="xs">
+                        {a.confidence}
+                      </Badge>
+                    </DrawerField>
+                    <DrawerField label="Risk note">{a.riskNote}</DrawerField>
+                    {a.whatRemainsUnclear && a.whatRemainsUnclear.length > 0 && (
+                      <DrawerField label="What remains unclear">
                         <TextList items={a.whatRemainsUnclear} />
-                      </div>
+                      </DrawerField>
                     )}
+                  </DrawerSection>
+
+                  <DrawerSection label="Watch next">
+                    <DrawerField label="Watch points">
+                      <TextList items={a.watchPoints} />
+                    </DrawerField>
+                    <DrawerField label="What would change this assessment">
+                      <TextList items={a.whatWouldChangeAssessment} />
+                    </DrawerField>
+                  </DrawerSection>
+
+                  <DrawerSection label={`Sources (${a.sourceIds.length})`}>
                     {a.claimIds.length > 0 && (
-                      <div>
-                        <FieldLabel>Key claims</FieldLabel>
-                        <ul className="mt-3 space-y-3">
+                      <DrawerField label="Key claims">
+                        <ul className="space-y-3">
                           {a.claimIds.map((cid) => {
                             const c = claimById(cid);
                             if (!c) return null;
@@ -241,9 +221,6 @@ export function PolicyCapabilityMatrix() {
                                   >
                                     {humanize(c.evidenceStatus)}
                                   </Badge>
-                                  <Badge tone="subtle" size="xs">
-                                    {c.claimType}
-                                  </Badge>
                                   <Badge
                                     tone={confidenceTone(c.confidence)}
                                     size="xs"
@@ -251,24 +228,21 @@ export function PolicyCapabilityMatrix() {
                                     {c.confidence}
                                   </Badge>
                                 </div>
-                                <p className="mt-2 text-sm leading-6 text-zinc-700">
-                                  {c.text}
-                                </p>
+                                <p className="mt-2 leading-6">{c.text}</p>
                               </li>
                             );
                           })}
                         </ul>
-                      </div>
+                      </DrawerField>
                     )}
                     {a.sourceIds.length > 0 && (
-                      <div>
-                        <FieldLabel>Sources ({a.sourceIds.length})</FieldLabel>
-                        <ul className="mt-3 space-y-3">
+                      <DrawerField label="Source list">
+                        <ul className="space-y-3">
                           {a.sourceIds.map((sid) => {
                             const s = sourceById(sid);
                             if (!s) return null;
                             return (
-                              <li key={sid} className="text-sm leading-5">
+                              <li key={sid} className="leading-5">
                                 <a
                                   href={s.url}
                                   className="text-zinc-800 underline decoration-zinc-300 underline-offset-2 hover:decoration-zinc-700"
@@ -282,20 +256,14 @@ export function PolicyCapabilityMatrix() {
                                   <Badge tone="subtle" size="xs">
                                     {humanize(s.sourceType)}
                                   </Badge>
-                                  <Badge
-                                    tone={confidenceTone(s.confidence)}
-                                    size="xs"
-                                  >
-                                    {s.confidence}
-                                  </Badge>
                                 </div>
                               </li>
                             );
                           })}
                         </ul>
-                      </div>
+                      </DrawerField>
                     )}
-                  </div>
+                  </DrawerSection>
                 </div>
               </details>
             );
