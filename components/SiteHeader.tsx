@@ -2,12 +2,10 @@ import Link from "next/link";
 import { release } from "@/data/critical-minerals/release";
 
 const navItems = [
+  { href: "/briefing", label: "Brief" },
+  { href: "/tracker", label: "Tracker" },
   { href: "/projects", label: "Projects" },
-  { href: "/timeline", label: "Timeline" },
   { href: "/applications", label: "Applications" },
-  { href: "/workforce", label: "Workforce" },
-  { href: "/briefing", label: "Briefing" },
-  { href: "/methodology", label: "Methodology" },
   { href: "/sources", label: "Sources" },
 ];
 

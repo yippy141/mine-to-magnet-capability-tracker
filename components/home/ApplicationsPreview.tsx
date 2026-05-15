@@ -32,7 +32,7 @@ export function ApplicationsPreview() {
           <SectionHeader
             eyebrow="Applications preview"
             title="AI hardware exposure is wider than chips."
-            lede="The applications module is an exposure screen for material families around photonics, motion, sensing, thermal systems, and specialized components. It is not a bill-of-materials audit."
+            lede="The applications module screens material families around photonics, motion, sensing, thermal systems, and specialized components for supply-concentration and qualification exposure."
           />
           <Link
             href="/applications"

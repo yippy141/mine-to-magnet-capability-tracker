@@ -1,7 +1,14 @@
+import Link from "next/link";
 import { Badge } from "@/components/Badge";
 import { confidenceTone, evidenceTone, humanize } from "@/components/tones";
 import { heroMetrics } from "@/data/critical-minerals/hero-metrics";
 import { claimById, sourceById } from "./helpers";
+
+const heroCtas = [
+  { href: "/briefing", label: "Executive brief" },
+  { href: "/tracker", label: "Explore tracker" },
+  { href: "/projects", label: "See projects" },
+];
 
 export function Hero() {
   return (
@@ -11,15 +18,28 @@ export function Hero() {
           Editorial intelligence &middot; Rare earths and NdFeB magnets
         </p>
         <h1 className="mt-6 max-w-4xl text-4xl font-medium leading-[1.05] tracking-tight text-zinc-900 sm:text-5xl lg:text-6xl">
-          Can U.S. and allied rare-earth initiatives become operating capacity?
+          Where rare-earth de-risking becomes real &mdash; and where it still breaks.
         </h1>
         <p className="mt-8 max-w-2xl text-lg leading-8 text-zinc-600 sm:text-xl">
-          This tracker assesses whether financing, diplomacy, stockpiles, price
-          floors, and demand guarantees are converting into operating
-          mine-to-magnet capacity &mdash; with a particular eye on skilled labor,
-          tacit process know-how, plant commissioning, and environmental and
-          permitting capacity.
+          A source-backed tracker of the policies, facilities, supply-chain
+          stages, and workforce constraints behind non-China rare-earth and
+          permanent-magnet capacity.
         </p>
+
+        <nav
+          aria-label="Primary entry points"
+          className="mt-10 flex flex-wrap gap-x-6 gap-y-3 font-mono text-[11px] uppercase tracking-[0.22em] text-zinc-500"
+        >
+          {heroCtas.map((cta) => (
+            <Link
+              key={cta.href}
+              href={cta.href}
+              className="underline decoration-zinc-300 underline-offset-4 hover:text-zinc-900 hover:decoration-zinc-700"
+            >
+              {cta.label} &rarr;
+            </Link>
+          ))}
+        </nav>
 
         <div className="mt-14 grid gap-px overflow-hidden rounded-sm border border-zinc-200 bg-zinc-200 sm:grid-cols-2 lg:grid-cols-4">
           {heroMetrics.map((m) => {

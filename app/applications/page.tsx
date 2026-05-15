@@ -159,13 +159,12 @@ export default function ApplicationsPage() {
           <p className="mt-8 max-w-2xl text-lg leading-8 text-zinc-600">
             This first module screens material families that can matter around
             optical links, sensing, motion control, thermal systems, RF
-            electronics, and specialized photonic devices. It is intentionally
-            not a device-level bill-of-materials audit.
+            electronics, and specialized photonic devices.
           </p>
           <div className="mt-10 flex flex-wrap gap-2 font-mono text-[11px] uppercase tracking-[0.22em] text-zinc-500">
             <span>{applications.length} input families</span>
             <span aria-hidden="true">&middot;</span>
-            <span>Exposure screen, not BOM audit</span>
+            <span>Exposure screen across input families</span>
           </div>
         </div>
       </section>
@@ -184,7 +183,7 @@ export default function ApplicationsPage() {
           <SectionHeader
             eyebrow="Initial module"
             title="Photonics and AI Hardware Exposure"
-            lede="Rows flag material families where supply concentration, export-control signaling, specialty processing, or qualification depth could matter. They do not assert universal use across all AI hardware."
+            lede="Rows flag material families where supply concentration, export-control signaling, specialty processing, or qualification depth could matter. Relevance varies by device class."
           />
 
           <DomainIntensityMatrix />
