@@ -26,8 +26,8 @@ export function StageHeatStrip() {
       <div className="mx-auto max-w-6xl px-6 py-16 lg:px-10 lg:py-24">
         <SectionHeader
           eyebrow="Stage heat strip"
-          title="Where conversion risk rises across the chain."
-          lede="This is a compact read of the mine-to-magnet chain. Risk is derived from the transferability of the capabilities tied to each stage, then expressed as watch questions."
+          title="Where the chain is under pressure."
+          lede="A compact read of the mine-to-magnet chain. Risk follows the transferability of each stage's capabilities, expressed as the question to watch."
         />
         <div className="mt-12 grid gap-px overflow-hidden rounded-sm border border-zinc-200 bg-zinc-200 lg:grid-cols-9">
           {stagesOrdered.map((stage) => {

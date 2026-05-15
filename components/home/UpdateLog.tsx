@@ -5,7 +5,7 @@ export function UpdateLog() {
   return (
     <section id="update-log" className="border-b border-zinc-200 bg-white">
       <div className="mx-auto max-w-6xl px-6 py-16 lg:px-10 lg:py-24">
-        <SectionHeader eyebrow="08 Update log" title="What changed and when." />
+        <SectionHeader eyebrow="Latest updates" title="What changed and when." />
         <div className="mt-10 space-y-8">
           {updateLog.map((entry) => (
             <article

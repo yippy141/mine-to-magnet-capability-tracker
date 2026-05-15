@@ -50,8 +50,8 @@ export function ProjectSnapshot() {
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <SectionHeader
             eyebrow="Project snapshot"
-            title="Facility status is uneven by design."
-            lede="The project tracker separates core entries from candidate watchlist records, then groups core facilities by operating evidence rather than headline count."
+            title="Where the announcements stand."
+            lede="Core facilities grouped by operating evidence, not by headline count."
           />
           <Link
             href="/projects"

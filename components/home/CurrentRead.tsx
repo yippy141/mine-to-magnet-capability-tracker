@@ -1,7 +1,7 @@
 const currentRead = [
-  "April 2025 is the live rare-earth licensing constraint; the broader October package is tracked as suspended.",
-  "The harder conversion problem sits downstream: separation, metal/alloy, powder, magnets, and qualification.",
-  "Allied financing and diplomacy are becoming more visible than the workforce and commissioning systems behind them.",
+  "April 2025 is the live rare-earth licensing constraint. The broader October package remains suspended, not erased.",
+  "The hard part of the chain sits downstream of ore: separation, metal and alloy, powder, sintered magnets, qualification.",
+  "Allied financing and diplomacy are now more visible than the workforce and commissioning systems behind them.",
   "The next useful evidence is operating proof: throughput, customer qualification, staffing, and license-processing visibility.",
 ];
 
@@ -15,7 +15,7 @@ export function CurrentRead() {
               Current read
             </div>
             <p className="mt-3 text-sm leading-6 text-zinc-600">
-              Snapshot questions for an executive reader.
+              What an executive reader should hold in mind in 30 seconds.
             </p>
           </div>
           <ul className="grid gap-px overflow-hidden rounded-sm border border-zinc-200 bg-zinc-200 md:grid-cols-2">
