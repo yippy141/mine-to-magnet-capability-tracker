@@ -7,6 +7,7 @@ import {
   applicationDomains,
   applicationExposureCaveat,
   applications,
+  type ApplicationExposure,
   type DomainRelevance,
 } from "@/data/critical-minerals/applications";
 import { claims } from "@/data/critical-minerals/claims";
@@ -21,6 +22,14 @@ export const metadata: Metadata = {
 const claimById = (id: string) => claims.find((claim) => claim.id === id);
 const sourceById = (id: string) =>
   sources.find((source) => source.id === id);
+
+const relevanceOrder: DomainRelevance[] = [
+  "core",
+  "significant",
+  "selective",
+  "indirect",
+  "minimal",
+];
 
 const relevanceLabels: Record<DomainRelevance, string> = {
   core: "Core",
@@ -60,6 +69,21 @@ function relevanceCellClasses(relevance: DomainRelevance) {
   }
 }
 
+function relevanceGroupClasses(relevance: DomainRelevance) {
+  switch (relevance) {
+    case "core":
+      return "border-red-200 bg-red-50/60";
+    case "significant":
+      return "border-orange-200 bg-orange-50/60";
+    case "selective":
+      return "border-amber-200 bg-amber-50/60";
+    case "indirect":
+      return "border-sky-200 bg-sky-50/60";
+    case "minimal":
+      return "border-zinc-200 bg-white";
+  }
+}
+
 function Caret() {
   return (
     <svg
@@ -75,9 +99,9 @@ function Caret() {
   );
 }
 
-function DomainIntensityMatrix() {
+function DomainIntensityTable() {
   return (
-    <div className="mt-12 overflow-x-auto border border-zinc-200">
+    <div className="hidden overflow-x-auto border border-zinc-200 min-[1100px]:block">
       <table className="min-w-[980px] w-full border-collapse bg-white text-left">
         <caption className="sr-only">
           Domain-intensity matrix for application exposure families
@@ -129,6 +153,71 @@ function DomainIntensityMatrix() {
           ))}
         </tbody>
       </table>
+    </div>
+  );
+}
+
+function DomainCardGroup({
+  application,
+}: {
+  application: ApplicationExposure;
+}) {
+  const byRelevance = relevanceOrder.map((level) => {
+    const domains = applicationDomains.filter(
+      (d) => application.domainRelevance[d.id] === level,
+    );
+    return { level, domains };
+  });
+
+  return (
+    <article className="border border-zinc-200 bg-white p-5">
+      <h3 className="text-base font-medium tracking-tight text-zinc-900">
+        {application.inputFamily}
+      </h3>
+      <p className="mt-2 text-sm leading-6 text-zinc-700">
+        {application.exposureMechanism}
+      </p>
+      <div className="mt-5 space-y-2.5">
+        {byRelevance.map(({ level, domains }) => {
+          if (domains.length === 0) return null;
+          return (
+            <div
+              key={level}
+              className={
+                "flex flex-col gap-2 border px-3 py-2.5 sm:flex-row sm:items-baseline sm:gap-3 " +
+                relevanceGroupClasses(level)
+              }
+            >
+              <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-600 sm:w-24 sm:flex-none">
+                {relevanceLabels[level]}
+              </div>
+              <div className="flex flex-wrap gap-x-3 gap-y-1 text-sm leading-6 text-zinc-800">
+                {domains.map((d, i) => (
+                  <span key={d.id}>
+                    {d.label}
+                    {i < domains.length - 1 && (
+                      <span aria-hidden="true" className="text-zinc-400">
+                        {" "}
+                        &middot;
+                      </span>
+                    )}
+                  </span>
+                ))}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </article>
+  );
+}
+
+function DomainIntensityCards() {
+  return (
+    <div className="grid gap-4 min-[1100px]:hidden">
+      {applications.map((application) => (
+        <DomainCardGroup key={application.id} application={application} />
+      ))}
     </div>
   );
 }
@@ -186,15 +275,16 @@ export default function ApplicationsPage() {
             lede="Rows flag material families where supply concentration, export-control signaling, specialty processing, or qualification depth could matter. Relevance varies by device class."
           />
 
-          <DomainIntensityMatrix />
-          <div className="mt-5 flex flex-wrap gap-1.5">
-            {(["core", "significant", "selective", "indirect", "minimal"] as const).map(
-              (level) => (
-                <Badge key={level} tone={relevanceTone(level)} size="xs">
-                  {relevanceLabels[level]}
-                </Badge>
-              ),
-            )}
+          <div className="mt-12">
+            <DomainIntensityTable />
+            <DomainIntensityCards />
+          </div>
+          <div className="mt-5 hidden flex-wrap gap-1.5 min-[1100px]:flex">
+            {relevanceOrder.map((level) => (
+              <Badge key={level} tone={relevanceTone(level)} size="xs">
+                {relevanceLabels[level]}
+              </Badge>
+            ))}
           </div>
 
           <div className="mt-12 border-t border-zinc-200">
@@ -312,7 +402,7 @@ export default function ApplicationsPage() {
                       </p>
                     </div>
                     <div>
-                      <FieldLabel>Caveat</FieldLabel>
+                      <FieldLabel>Row note</FieldLabel>
                       <p className="mt-2 text-sm leading-6 text-zinc-700">
                         {application.caveat}
                       </p>
@@ -394,6 +484,25 @@ export default function ApplicationsPage() {
                 </div>
               </details>
             ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="border-b border-zinc-200 bg-zinc-50">
+        <div className="mx-auto max-w-6xl px-6 py-10 lg:px-10">
+          <div className="grid gap-6 lg:grid-cols-[200px_1fr] lg:items-start">
+            <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-zinc-500">
+              Methodology note
+            </p>
+            <div className="max-w-3xl space-y-3 text-sm leading-6 text-zinc-700">
+              <p>
+                Relevance is read on a five-step scale &mdash; Core, Significant,
+                Selective, Indirect, Minimal &mdash; reflecting how often an
+                input family shows up in a domain&rsquo;s working systems, not
+                the share of any single device&rsquo;s bill of materials.
+              </p>
+              <p className="text-zinc-600">{applicationExposureCaveat}</p>
+            </div>
           </div>
         </div>
       </section>
