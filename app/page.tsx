@@ -1,5 +1,6 @@
 import { CurrentRead } from "@/components/home/CurrentRead";
 import { Hero } from "@/components/home/Hero";
+import { Insights } from "@/components/home/Insights";
 import { LensCards } from "@/components/home/LensCards";
 import { ProjectSnapshot } from "@/components/home/ProjectSnapshot";
 import { StageHeatStrip } from "@/components/home/StageHeatStrip";
@@ -11,6 +12,7 @@ export default function Home() {
     <main className="text-zinc-900">
       <Hero />
       <CurrentRead />
+      <Insights />
       <LensCards />
       <StageHeatStrip />
       <WatchPoints />

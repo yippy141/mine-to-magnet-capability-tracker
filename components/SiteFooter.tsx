@@ -5,6 +5,7 @@ import { initiatives } from "@/data/critical-minerals/initiatives";
 import { release } from "@/data/critical-minerals/release";
 
 const secondaryLinks = [
+  { href: "/insights", label: "Insights" },
   { href: "/chain", label: "Chain" },
   { href: "/workforce", label: "Workforce" },
   { href: "/timeline", label: "Timeline" },
