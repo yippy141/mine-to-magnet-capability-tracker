@@ -1,5 +1,10 @@
 import { Badge, type BadgeTone } from "@/components/Badge";
 import { FieldLabel } from "@/components/FieldLabel";
+import {
+  ProjectFilters,
+  type ProjectFilterEntry,
+  type ProjectGroupMeta,
+} from "@/components/projects/ProjectFilters";
 import { confidenceTone, evidenceTone, humanize } from "@/components/tones";
 import { claims } from "@/data/critical-minerals/claims";
 import type {
@@ -8,6 +13,22 @@ import type {
 } from "@/data/critical-minerals/projects";
 import { sources } from "@/data/critical-minerals/sources";
 import { supplyChainStages } from "@/data/critical-minerals/supply-chain-stages";
+
+const KNOWN_COUNTRY_TOKENS = [
+  "United States",
+  "United Kingdom",
+  "Australia",
+  "Brazil",
+  "France",
+  "Norway",
+  "Estonia",
+  "Angola",
+  "Malaysia",
+];
+
+function projectCountries(geo: string): string[] {
+  return KNOWN_COUNTRY_TOKENS.filter((token) => geo.includes(token));
+}
 
 const stageById = (id: string) => supplyChainStages.find((s) => s.id === id);
 const claimById = (id: string) => claims.find((c) => c.id === id);
@@ -23,7 +44,7 @@ const evidenceToneByStatus: Record<ProjectOperatingEvidence, BadgeTone> = {
 };
 
 const projectGroups: {
-  id: string;
+  id: "operating" | "commissioning" | "construction" | "announced";
   label: string;
   statuses: ProjectOperatingEvidence[];
   lede: string;
@@ -53,6 +74,24 @@ const projectGroups: {
     lede: "Projects with public scope or site evidence but no operating or construction proof yet.",
   },
 ];
+
+const evidenceOptions: { id: ProjectOperatingEvidence; label: string }[] = [
+  { id: "operating", label: "Operating" },
+  { id: "commercial-production", label: "Commercial production" },
+  { id: "mixed", label: "Mixed" },
+  { id: "commissioning", label: "Commissioning" },
+  { id: "construction", label: "Construction" },
+  { id: "announced", label: "Announced" },
+];
+
+function groupIdFor(
+  status: ProjectOperatingEvidence,
+): "operating" | "commissioning" | "construction" | "announced" {
+  for (const group of projectGroups) {
+    if (group.statuses.includes(status)) return group.id;
+  }
+  return "announced";
+}
 
 function TextList({ items }: { items: string[] }) {
   return (
@@ -342,91 +381,49 @@ function ProjectEntry({
 }
 
 export function ProjectTracker({ projects }: { projects: RareEarthProject[] }) {
-  const coreProjects = projects.filter((project) => !project.candidateOnly);
-  const candidateProjects = projects.filter((project) => project.candidateOnly);
+  const entries: ProjectFilterEntry[] = projects.map((project) => ({
+    id: project.id,
+    groupId: groupIdFor(project.operatingEvidence),
+    stageIds: project.stageIds,
+    countries: projectCountries(project.geography),
+    operatingEvidence: project.operatingEvidence,
+    candidate: Boolean(project.candidateOnly),
+    node: (
+      <ProjectEntry
+        project={project}
+        candidate={Boolean(project.candidateOnly)}
+      />
+    ),
+  }));
+
+  const groups: ProjectGroupMeta[] = projectGroups.map((g) => ({
+    id: g.id,
+    label: g.label,
+    lede: g.lede,
+  }));
+
+  const stageOptions = Array.from(
+    new Set(entries.flatMap((e) => e.stageIds)),
+  )
+    .map((sid) => stageById(sid))
+    .filter((s): s is NonNullable<ReturnType<typeof stageById>> => Boolean(s))
+    .sort(
+      (a, b) =>
+        (a?.order ?? 0) - (b?.order ?? 0) || a.name.localeCompare(b.name),
+    )
+    .map((s) => ({ id: s.id, name: s.name }));
+
+  const countryOptions = Array.from(
+    new Set(entries.flatMap((e) => e.countries)),
+  ).sort();
 
   return (
-    <div className="space-y-14">
-      <div className="flex flex-wrap gap-2">
-        {projectGroups.map((group) => {
-          const count = coreProjects.filter((project) =>
-            group.statuses.includes(project.operatingEvidence),
-          ).length;
-
-          return (
-            <a
-              key={group.id}
-              href={`#projects-${group.id}`}
-              className="inline-flex items-center gap-2 rounded-sm border border-zinc-200 bg-white px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-500 hover:border-zinc-400 hover:text-zinc-900"
-            >
-              <span>{group.label}</span>
-              <span>{count}</span>
-            </a>
-          );
-        })}
-        <a
-          href="#candidate-watchlist"
-          className="inline-flex items-center gap-2 rounded-sm border border-dashed border-zinc-300 bg-zinc-50 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-500 hover:border-zinc-500 hover:text-zinc-900"
-        >
-          <span>Candidate watchlist</span>
-          <span>{candidateProjects.length}</span>
-        </a>
-      </div>
-
-      {projectGroups.map((group) => {
-        const items = coreProjects.filter((project) =>
-          group.statuses.includes(project.operatingEvidence),
-        );
-        if (items.length === 0) return null;
-
-        return (
-          <section key={group.id} id={`projects-${group.id}`}>
-            <div className="mb-5 flex flex-col gap-2 border-b border-zinc-200 pb-4 sm:flex-row sm:items-end sm:justify-between">
-              <div>
-                <h3 className="text-lg font-medium tracking-tight text-zinc-900">
-                  {group.label}
-                </h3>
-                <p className="mt-1 max-w-3xl text-sm leading-6 text-zinc-600">
-                  {group.lede}
-                </p>
-              </div>
-              <Badge tone="subtle">{items.length} entries</Badge>
-            </div>
-            <div className="border-t border-zinc-200">
-              {items.map((project) => (
-                <ProjectEntry key={project.id} project={project} />
-              ))}
-            </div>
-          </section>
-        );
-      })}
-
-      {candidateProjects.length > 0 && (
-        <section id="candidate-watchlist">
-          <div className="mb-5 border-b border-zinc-200 pb-4">
-            <div className="flex flex-wrap items-center gap-2">
-              <h3 className="text-lg font-medium tracking-tight text-zinc-900">
-                Candidate watchlist
-              </h3>
-              <Badge tone="subtle">{candidateProjects.length} entries</Badge>
-            </div>
-            <p className="mt-2 max-w-3xl text-sm leading-6 text-zinc-600">
-              These entries have credible public source trails but remain
-              visually separate from the core tracker until the operating
-              evidence, source depth, or strategic fit is cleaner.
-            </p>
-          </div>
-          <div className="border-t border-dashed border-zinc-300">
-            {candidateProjects.map((project) => (
-              <ProjectEntry
-                key={project.id}
-                project={project}
-                candidate
-              />
-            ))}
-          </div>
-        </section>
-      )}
-    </div>
+    <ProjectFilters
+      entries={entries}
+      groups={groups}
+      stageOptions={stageOptions}
+      evidenceOptions={evidenceOptions}
+      countryOptions={countryOptions}
+    />
   );
 }
