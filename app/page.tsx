@@ -1,43 +1,94 @@
-import { Badge } from "@/components/Badge";
-import {
-  CapabilityGrid,
-  MineToMagnetChain,
-} from "@/components/chain/MineToMagnetChain";
-import { FieldLabel } from "@/components/FieldLabel";
+import Link from "next/link";
 import { SectionHeader } from "@/components/SectionHeader";
-import { PolicyCapabilityMatrix } from "@/components/tracker/PolicyCapabilityMatrix";
-import { confidenceTone, evidenceTone, humanize } from "@/components/tones";
-import {
-  RoleBottlenecksSection,
-  TalentKnowHowSection,
-} from "@/components/workforce/WorkforceSections";
 import { claims } from "@/data/critical-minerals/claims";
-import { heroMetrics } from "@/data/critical-minerals/hero-metrics";
+import { projects } from "@/data/critical-minerals/projects";
 import { sources } from "@/data/critical-minerals/sources";
-import { updateLog } from "@/data/critical-minerals/update-log";
 
-const sourceById = (id: string) => sources.find((s) => s.id === id);
-const claimById = (id: string) => claims.find((c) => c.id === id);
+const ieaSource = sources.find((s) => s.id === "src-iea-rare-earth-elements-2026");
 
-const keyFindings = [
+const concentration = [
   {
-    n: "01",
-    title: "The bottleneck is downstream.",
-    body: "Ore is not the binding constraint. Separations, metal and alloy conversion, powder, sintered magnets, and customer qualification are where non-Chinese capacity stalls.",
+    id: "mined",
+    label: "Mined magnet rare earths",
+    value: 60,
+    claimId: "claim-iea-2024-china-mined-magnet-ree-share",
   },
   {
-    n: "02",
-    title: "Talent is embedded in capability, not separate from it.",
-    body: "Solvent-extraction trains, sintering furnaces, and customer qualification cycles run on tacit judgment held by operators, supervisors, and process engineers, not on documents.",
+    id: "refined",
+    label: "Refined magnet rare earths",
+    value: 91,
+    claimId: "claim-iea-2024-china-refined-magnet-ree-share",
   },
   {
-    n: "03",
-    title: "Policy moves faster than workforce.",
-    body: "Loans, stockpiles, ministerials, and demand guarantees are accumulating. Programs that train and retain the operators and commissioning leads behind them are not keeping pace.",
+    id: "magnets",
+    label: "Sintered permanent magnets",
+    value: 94,
+    claimId: "claim-iea-2024-china-sintered-magnet-share",
   },
 ];
 
+const currentRead = [
+  "China's advantage rises downstream, from ore to refined oxides to magnets.",
+  "Non-China capacity is being built, but remains fragmented across projects and jurisdictions.",
+  "The hard gaps sit in separation, metals and alloys, magnets, qualification, and workforce.",
+  "Active export controls make licensing and qualification timing strategic.",
+];
+
+const stageBuckets = [
+  {
+    id: "operating",
+    title: "Operating or mixed evidence",
+    description: "At least one stage in routine production, often alongside development assets.",
+    matches: ["operating", "commercial-production", "mixed"] as const,
+  },
+  {
+    id: "commissioning",
+    title: "Commissioning",
+    description: "Start-up milestones reported; routine output and customer qualification not yet visible.",
+    matches: ["commissioning"] as const,
+  },
+  {
+    id: "construction",
+    title: "Construction",
+    description: "Financed and being built, with commissioning expected later.",
+    matches: ["construction"] as const,
+  },
+  {
+    id: "announced",
+    title: "Announced",
+    description: "Planned facility with public scope, but no commissioning evidence yet.",
+    matches: ["announced"] as const,
+  },
+];
+
+const watchPoints = [
+  "Iluka Eneabba refinery commissioning, currently expected in 2027.",
+  "Stillwater Phase 1a ramp from commissioning to customer deliveries.",
+  "Caremag Lacq start-up and first deliveries of recycled and refined oxides.",
+  "e-VAC Sumter scaling toward full sintered magnet capacity in early 2026.",
+  "Pattern of Chinese rare-earth export-control licensing through 2026.",
+];
+
+const evidenceRoom = [
+  { href: "/tracker", label: "Tracker", note: "Policy-to-capability matrix" },
+  { href: "/projects", label: "Projects", note: "Curated mine-to-magnet facilities" },
+  { href: "/applications", label: "Applications", note: "Demand-side dependencies" },
+  { href: "/workforce", label: "Workforce", note: "Roles, know-how, bottlenecks" },
+  { href: "/timeline", label: "Timeline", note: "Source-backed public events" },
+  { href: "/sources", label: "Sources", note: "Primary documents and claims" },
+];
+
 export default function Home() {
+  const stageCounts = stageBuckets.map((bucket) => ({
+    ...bucket,
+    count: projects.filter((project) =>
+      (bucket.matches as readonly string[]).includes(project.operatingEvidence),
+    ).length,
+  }));
+
+  const conversionCount = claims.length;
+  const sourceCount = sources.length;
+
   return (
     <main className="text-zinc-900">
       <section className="border-b border-zinc-200 bg-white">
@@ -46,185 +97,166 @@ export default function Home() {
             Editorial intelligence &middot; Rare earths and NdFeB magnets
           </p>
           <h1 className="mt-6 max-w-4xl text-4xl font-medium leading-[1.05] tracking-tight text-zinc-900 sm:text-5xl lg:text-6xl">
-            Can U.S. and allied rare-earth initiatives become operating capacity?
+            Rare earths are a processing problem before they are a mining problem.
           </h1>
           <p className="mt-8 max-w-2xl text-lg leading-8 text-zinc-600 sm:text-xl">
-            This tracker assesses whether financing, diplomacy, stockpiles,
-            price floors, and demand guarantees are converting into operating
-            mine-to-magnet capacity &mdash; with a particular eye on skilled
-            labor, tacit process know-how, plant commissioning, and
-            environmental and permitting capacity.
+            China&apos;s position strengthens as the chain moves from ore to
+            refined oxides to permanent magnets. This brief tracks where
+            non-China capacity is being built, where it remains thin, and why
+            process know-how and workforce matter.
           </p>
-
-          <div className="mt-14 grid gap-px overflow-hidden rounded-sm border border-zinc-200 bg-zinc-200 sm:grid-cols-2 lg:grid-cols-4">
-            {heroMetrics.map((m) => {
-              const c = m.claimIds[0] ? claimById(m.claimIds[0]) : undefined;
-              const src = m.sourceIds[0]
-                ? sourceById(m.sourceIds[0])
-                : undefined;
-              return (
-                <div key={m.id} className="bg-white p-6 sm:p-7">
-                  <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-500">
-                    {m.eyebrow}
-                  </div>
-                  <div className="mt-4 text-3xl font-medium tracking-tight text-zinc-900 sm:text-4xl">
-                    {m.value}
-                  </div>
-                  <div className="mt-3 text-sm leading-5 text-zinc-600">
-                    {m.label}
-                  </div>
-                  <div className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-zinc-500">
-                    {src && <span>{src.publisher}</span>}
-                    {c && (
-                      <>
-                        <span aria-hidden="true">&middot;</span>
-                        <Badge tone={confidenceTone(c.confidence)} size="xs">
-                          {c.confidence}
-                        </Badge>
-                        <Badge tone={evidenceTone(c.evidenceStatus)} size="xs">
-                          {humanize(c.evidenceStatus)}
-                        </Badge>
-                      </>
-                    )}
-                  </div>
-                </div>
-              );
-            })}
-          </div>
+          <p className="mt-8 font-mono text-[11px] uppercase tracking-[0.22em] text-zinc-500">
+            Public beta &middot; {sourceCount} sources &middot; {conversionCount} claims
+          </p>
         </div>
       </section>
 
-      <section id="key-findings" className="border-b border-zinc-200 bg-zinc-50">
+      <section className="border-b border-zinc-200 bg-zinc-50">
         <div className="mx-auto max-w-6xl px-6 py-16 lg:px-10 lg:py-24">
           <SectionHeader
-            eyebrow="01 Key findings"
-            title="Three things this tracker is built to test."
+            eyebrow="01 Concentration"
+            title="China's share of the magnet chain in 2024."
+            lede="The shares rise as the chain moves downstream. Mining is concentrated; refining is more concentrated; finished magnet production is more concentrated still."
           />
-          <div className="mt-12 grid gap-px overflow-hidden rounded-sm border border-zinc-200 bg-zinc-200 lg:grid-cols-3">
-            {keyFindings.map((k) => (
-              <article key={k.n} className="bg-white p-7 lg:p-8">
-                <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-zinc-500">
-                  {k.n}
+          <div className="mt-12 grid gap-6">
+            {concentration.map((row) => (
+              <div key={row.id} className="grid gap-3 sm:grid-cols-[280px_1fr_auto] sm:items-center sm:gap-6">
+                <div className="text-sm font-medium text-zinc-900">{row.label}</div>
+                <div className="h-3 w-full overflow-hidden rounded-sm bg-zinc-200" aria-hidden="true">
+                  <div
+                    className="h-full bg-zinc-900"
+                    style={{ width: `${row.value}%` }}
+                  />
                 </div>
-                <h3 className="mt-4 text-xl font-medium tracking-tight text-zinc-900">
-                  {k.title}
-                </h3>
-                <p className="mt-3 text-sm leading-6 text-zinc-600">{k.body}</p>
-              </article>
+                <div className="font-mono text-base tabular-nums text-zinc-900">
+                  {row.value}%
+                </div>
+              </div>
             ))}
           </div>
+          {ieaSource && (
+            <p className="mt-10 max-w-2xl font-mono text-[11px] uppercase tracking-[0.22em] text-zinc-500">
+              Source &middot; {ieaSource.publisher} &middot; Rare Earth Elements, 2026 reading of 2024 shares
+            </p>
+          )}
         </div>
       </section>
 
-      <PolicyCapabilityMatrix sectionNumber="02" />
-      <MineToMagnetChain sectionNumber="03" />
-      <CapabilityGrid sectionNumber="04" />
-      <TalentKnowHowSection sectionNumber="05" />
-      <RoleBottlenecksSection sectionNumber="06" />
+      <section className="border-b border-zinc-200 bg-white">
+        <div className="mx-auto max-w-6xl px-6 py-16 lg:px-10 lg:py-24">
+          <SectionHeader eyebrow="02 Current read" title="Four observations behind this brief." />
+          <ul className="mt-10 grid gap-px overflow-hidden rounded-sm border border-zinc-200 bg-zinc-200 sm:grid-cols-2">
+            {currentRead.map((item, i) => (
+              <li key={i} className="bg-white p-6 sm:p-7">
+                <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-zinc-500">
+                  {String(i + 1).padStart(2, "0")}
+                </div>
+                <p className="mt-4 text-sm leading-6 text-zinc-700">{item}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
 
-      <section id="methodology" className="border-b border-zinc-200 bg-zinc-50">
+      <section className="border-b border-zinc-200 bg-zinc-50">
         <div className="mx-auto max-w-6xl px-6 py-16 lg:px-10 lg:py-24">
           <SectionHeader
-            eyebrow="07 Methodology"
-            title="How to read this tracker."
+            eyebrow="03 Project-stage snapshot"
+            title="Where the curated facilities sit today."
+            lede={`A count of the ${projects.length} projects in the tracker, grouped by their public operating evidence.`}
           />
-          <div className="mt-12 grid gap-12 lg:grid-cols-[2fr_3fr]">
-            <div className="space-y-4 text-sm leading-7 text-zinc-700">
-              <p>
-                Sources and claims are kept separate. A source is a document,
-                filing, dataset, or signal. A claim is a specific fact,
-                estimate, interpretation, forecast, risk, or lead supported by
-                one or more sources.
-              </p>
-              <p>
-                Every public claim carries a confidence label and an evidence
-                status. OSINT, social, and analyst commentary are treated as
-                signal-only unless they can be verified against an official or
-                institutional source.
-              </p>
-              <p>
-                Confidential and private memos are not quoted and are not
-                committed to the repository. They can suggest leads to be
-                pursued, never quotations to be published.
-              </p>
-              <p>
-                Severity, transferability, and risk are deliberately qualitative.
-                Numerical scores would imply precision the underlying evidence
-                does not support.
-              </p>
-            </div>
-            <div className="grid gap-8 sm:grid-cols-2">
-              <div>
-                <FieldLabel>Confidence</FieldLabel>
-                <div className="mt-3 flex flex-wrap gap-2">
-                  <Badge tone="positive">high</Badge>
-                  <Badge tone="caution">medium</Badge>
-                  <Badge tone="neutral">low</Badge>
+          <div className="mt-12 grid gap-px overflow-hidden rounded-sm border border-zinc-200 bg-zinc-200 sm:grid-cols-2 lg:grid-cols-4">
+            {stageCounts.map((bucket) => (
+              <div key={bucket.id} className="bg-white p-6 sm:p-7">
+                <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-zinc-500">
+                  {bucket.title}
                 </div>
-              </div>
-              <div>
-                <FieldLabel>Risk</FieldLabel>
-                <div className="mt-3 flex flex-wrap gap-2">
-                  <Badge tone="positive">low</Badge>
-                  <Badge tone="caution">medium</Badge>
-                  <Badge tone="warning">high</Badge>
-                  <Badge tone="critical">very-high</Badge>
+                <div className="mt-4 text-4xl font-medium tabular-nums tracking-tight text-zinc-900">
+                  {bucket.count}
                 </div>
+                <p className="mt-3 text-sm leading-6 text-zinc-600">
+                  {bucket.description}
+                </p>
               </div>
-              <div>
-                <FieldLabel>Workforce mechanism</FieldLabel>
-                <div className="mt-3 flex flex-wrap gap-2">
-                  <Badge tone="critical">none-found</Badge>
-                  <Badge tone="caution">implicit</Badge>
-                  <Badge tone="info">explicit</Badge>
-                  <Badge tone="positive">funded</Badge>
-                  <Badge tone="positive">operational</Badge>
-                </div>
-              </div>
-              <div>
-                <FieldLabel>Evidence status</FieldLabel>
-                <div className="mt-3 flex flex-wrap gap-2">
-                  <Badge tone="positive">primary-confirmed</Badge>
-                  <Badge tone="info">secondary-supported</Badge>
-                  <Badge tone="caution">partially-supported</Badge>
-                  <Badge tone="neutral">unverified-lead</Badge>
-                  <Badge tone="critical">contested</Badge>
-                </div>
-              </div>
-            </div>
+            ))}
+          </div>
+          <div className="mt-10">
+            <Link
+              href="/projects"
+              className="font-mono text-[11px] uppercase tracking-[0.22em] text-zinc-900 underline-offset-4 hover:underline"
+            >
+              See the project tracker &rarr;
+            </Link>
           </div>
         </div>
       </section>
 
-      <section id="update-log" className="border-b border-zinc-200 bg-white">
+      <section className="border-b border-zinc-200 bg-white">
         <div className="mx-auto max-w-6xl px-6 py-16 lg:px-10 lg:py-24">
-          <SectionHeader eyebrow="08 Update log" title="What changed and when." />
-          <div className="mt-10 space-y-8">
-            {updateLog.map((entry) => (
-              <article
-                key={entry.date + entry.title}
-                className="grid gap-4 border-t border-zinc-200 pt-6 lg:grid-cols-[160px_1fr] lg:gap-10"
+          <SectionHeader
+            eyebrow="04 Workforce and process know-how"
+            title="Capacity is held by operators, not only by plants."
+            lede="Solvent-extraction trains, sintering furnaces, and customer qualification cycles run on tacit judgment held by operators, supervisors, and process engineers. The workforce view tracks the roles and capabilities behind each stage of the chain."
+          />
+          <div className="mt-10 flex flex-wrap gap-x-6 gap-y-3">
+            <Link
+              href="/workforce"
+              className="font-mono text-[11px] uppercase tracking-[0.22em] text-zinc-900 underline-offset-4 hover:underline"
+            >
+              Workforce view &rarr;
+            </Link>
+            <Link
+              href="/chain"
+              className="font-mono text-[11px] uppercase tracking-[0.22em] text-zinc-900 underline-offset-4 hover:underline"
+            >
+              Mine-to-magnet chain &rarr;
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="border-b border-zinc-200 bg-zinc-50">
+        <div className="mx-auto max-w-6xl px-6 py-16 lg:px-10 lg:py-24">
+          <SectionHeader
+            eyebrow="05 What to watch"
+            title="Five forward signals, not recommendations."
+          />
+          <ol className="mt-10 space-y-4">
+            {watchPoints.map((point, i) => (
+              <li
+                key={i}
+                className="grid gap-3 border-t border-zinc-200 pt-4 sm:grid-cols-[60px_1fr] sm:gap-6"
               >
-                <div className="font-mono text-xs uppercase tracking-[0.18em] text-zinc-500">
-                  {entry.date}
+                <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-zinc-500">
+                  {String(i + 1).padStart(2, "0")}
                 </div>
-                <div>
-                  <h3 className="text-base font-medium tracking-tight text-zinc-900">
-                    {entry.title}
-                  </h3>
-                  <ul className="mt-3 space-y-2 text-sm leading-6 text-zinc-700">
-                    {entry.notes.map((n, i) => (
-                      <li key={i} className="flex gap-3">
-                        <span
-                          className="mt-2 h-1 w-1 flex-none rounded-full bg-zinc-400"
-                          aria-hidden="true"
-                        />
-                        <span>{n}</span>
-                      </li>
-                    ))}
-                  </ul>
+                <p className="text-sm leading-6 text-zinc-700">{point}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="border-b border-zinc-200 bg-white">
+        <div className="mx-auto max-w-6xl px-6 py-16 lg:px-10 lg:py-24">
+          <SectionHeader
+            eyebrow="06 Evidence room"
+            title="Where the underlying tracker lives."
+          />
+          <div className="mt-12 grid gap-px overflow-hidden rounded-sm border border-zinc-200 bg-zinc-200 sm:grid-cols-2 lg:grid-cols-3">
+            {evidenceRoom.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className="group bg-white p-6 transition-colors hover:bg-zinc-50 sm:p-7"
+              >
+                <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-zinc-500">
+                  {link.label}
                 </div>
-              </article>
+                <p className="mt-3 text-sm leading-6 text-zinc-700 group-hover:text-zinc-900">
+                  {link.note}
+                </p>
+              </Link>
             ))}
           </div>
         </div>
