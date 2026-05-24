@@ -52,7 +52,7 @@ const sourceTypeBlurb: Record<SourceType, string> = {
   "professional-association":
     "Industry bodies. Useful for industry norms, qualification practices, and labor-market context.",
   signal:
-    "OSINT, social, conference chatter, and analyst commentary. Signal-only — never the sole basis for a public claim.",
+    "OSINT, social, conference chatter, and analyst commentary. Signal-only; never the sole basis for a public claim.",
 };
 
 const groupedSources = sourceTypeOrder
@@ -71,7 +71,7 @@ export default function SourcesPage() {
             Source register
           </p>
           <h1 className="mt-6 max-w-3xl text-4xl font-medium leading-[1.1] tracking-tight text-foreground sm:text-5xl">
-            What every claim in this tracker leans on.
+            The sources behind every public claim.
           </h1>
           <p className="mt-8 max-w-2xl text-lg leading-8 text-ink-soft">
             Sources are grouped by type and labeled with confidence. Official

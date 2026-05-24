@@ -30,7 +30,7 @@ const concentration = [
 
 const currentRead = [
   "China's advantage rises downstream, from ore to refined oxides to magnets.",
-  "Non-China capacity is being built, but remains fragmented across projects and jurisdictions.",
+  "Non-China capacity is being built, but it remains fragmented across projects and jurisdictions.",
   "The hard gaps sit in separation, metals and alloys, magnets, qualification, and workforce.",
   "Active export controls make licensing and qualification timing strategic.",
 ];
@@ -68,9 +68,9 @@ export default function Home() {
           </h1>
           <p className="mt-8 max-w-2xl text-lg leading-8 text-ink-soft sm:text-xl">
             China&apos;s position strengthens as the chain moves from ore to
-            refined oxides to permanent magnets. This brief tracks where
-            non-China capacity is being built, where it remains thin, and why
-            process know-how and workforce matter.
+            refined oxides to permanent magnets. This brief tracks the
+            facilities, policies, and workforce constraints behind non-China
+            mine-to-magnet capacity.
           </p>
           <p className="mt-8 font-mono text-[11px] uppercase tracking-[0.22em] text-muted-foreground">
             Public beta &middot; {sourceCount} sources &middot; {conversionCount} claims
@@ -111,7 +111,7 @@ export default function Home() {
 
       <section className="border-b border-hairline bg-surface">
         <div className="mx-auto max-w-6xl px-6 py-16 lg:px-10 lg:py-24">
-          <SectionHeader eyebrow="02 Current read" title="Four observations behind this brief." />
+          <SectionHeader eyebrow="02 Current read" title="Four observations." />
           <ul className="mt-10 grid gap-px overflow-hidden rounded-sm border border-hairline bg-hairline sm:grid-cols-2">
             {currentRead.map((item, i) => (
               <li key={i} className="bg-surface p-6 sm:p-7">
@@ -129,8 +129,8 @@ export default function Home() {
         <div className="mx-auto max-w-6xl px-6 py-16 lg:px-10 lg:py-24">
           <SectionHeader
             eyebrow="03 Project-stage snapshot"
-            title="Where the curated projects touch the chain."
-            lede={`Rows are the ${projects.length} curated projects; columns are six chain steps. Cell status is the project's overall operating evidence, which loses per-stage nuance for mixed projects — flagged in the legend.`}
+            title="Curated projects against six chain steps."
+            lede={`Rows are the ${projects.length} curated projects; columns are six chain steps. Cell status is the project's overall operating evidence, which loses per-stage nuance for mixed projects; the legend flags this.`}
           />
           <div className="mt-12">
             <ProjectStageGrid projects={projects} />
@@ -150,8 +150,8 @@ export default function Home() {
         <div className="mx-auto max-w-6xl px-6 py-16 lg:px-10 lg:py-24">
           <SectionHeader
             eyebrow="04 Workforce and process know-how"
-            title="Capacity is held by operators, not only by plants."
-            lede="Solvent-extraction trains, sintering furnaces, and customer qualification cycles run on tacit judgment held by operators, supervisors, and process engineers. The workforce view tracks the roles and capabilities behind each stage of the chain."
+            title="The workforce behind the chain."
+            lede="Solvent-extraction trains, sintering furnaces, and customer qualification cycles run on tacit judgment held by operators, supervisors, and process engineers. The workforce view tracks the roles and capabilities behind each stage."
           />
           <div className="mt-10 flex flex-wrap gap-x-6 gap-y-3">
             <Link
@@ -174,7 +174,7 @@ export default function Home() {
         <div className="mx-auto max-w-6xl px-6 py-16 lg:px-10 lg:py-24">
           <SectionHeader
             eyebrow="05 What to watch"
-            title="Five forward signals, not recommendations."
+            title="Five watch points."
           />
           <ol className="mt-10 space-y-4">
             {watchPoints.map((point, i) => (
@@ -196,7 +196,7 @@ export default function Home() {
         <div className="mx-auto max-w-6xl px-6 py-16 lg:px-10 lg:py-24">
           <SectionHeader
             eyebrow="06 Evidence room"
-            title="Where the underlying tracker lives."
+            title="The underlying tracker."
           />
           <div className="mt-12 grid gap-px overflow-hidden rounded-sm border border-hairline bg-hairline sm:grid-cols-2 lg:grid-cols-3">
             {evidenceRoom.map((link) => (

@@ -48,6 +48,10 @@ where X becomes real
 where it still breaks
 rhetorical
 apologetic caveats repeated more than once
+X matters
+underscores
+sharpens
+liberal use of emdashes
 ```
 
 ## Caveat style

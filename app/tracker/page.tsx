@@ -16,7 +16,7 @@ export default function TrackerPage() {
             Policy-to-capability tracker
           </p>
           <h1 className="mt-6 max-w-4xl text-4xl font-medium leading-[1.1] tracking-tight text-foreground sm:text-5xl">
-            Which initiatives are moving from announcement toward operating capacity.
+            Policy-to-capability tracker.
           </h1>
           <p className="mt-8 max-w-2xl text-lg leading-8 text-ink-soft">
             A matrix of major U.S. and allied initiatives, the stages they

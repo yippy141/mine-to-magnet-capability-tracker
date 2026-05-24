@@ -96,7 +96,7 @@ export function CapabilityGrid({
       <div className="mx-auto max-w-6xl px-6 py-16 lg:px-10 lg:py-24">
         <SectionHeader
           eyebrow={`${sectionNumber} Capabilities`}
-          title="What converts policy into product."
+          title="Critical capabilities in the mine-to-magnet chain."
           lede="Each capability has a transferability rating. Low transferability means the capability is concentrated in a small number of plants and people and is hard to reconstruct elsewhere on short timeframes."
         />
         <div className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-3">

@@ -102,7 +102,7 @@ export function PolicyCapabilityMatrix({
       <div className="mx-auto max-w-6xl px-6 py-16 lg:px-10 lg:py-24">
         <SectionHeader
           eyebrow={`${sectionNumber} Policy-to-capability matrix`}
-          title="What each initiative claims, and the capabilities it would need to deliver."
+          title="Each initiative against the capabilities it would need."
           lede="Each row pairs an announced instrument with the capability diagnosis, evidence to monitor, workforce mechanism, and public evidence now available. Tap a row to expand."
         />
         <div className="mt-12 border-t border-hairline">

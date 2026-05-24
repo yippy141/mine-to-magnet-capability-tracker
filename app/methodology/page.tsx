@@ -6,7 +6,7 @@ import { FieldLabel } from "@/components/FieldLabel";
 export const metadata: Metadata = {
   title: "Methodology · Mine-to-Magnet Capability Tracker",
   description:
-    "How the tracker separates sources from claims, what its confidence and evidence-status labels mean, and the limitations of V0.",
+    "How the tracker separates sources from claims, what its confidence and evidence-status labels mean, and the current public beta scope.",
 };
 
 const sourceHierarchy: {
@@ -142,13 +142,12 @@ const operatingEvidenceCategories: {
 ];
 
 const limitations = [
-  "V0 scope is deliberately narrow: rare earths and NdFeB permanent magnets. Other critical minerals are out of scope until the model proves itself in this column.",
+  "Current scope is deliberately narrow: rare earths and NdFeB permanent magnets. Other critical minerals are out of scope until this model proves useful in this column.",
   "The data is static and editorial. There is no scraping, no live pipeline, and no API. Each pass is a hand-curated snapshot.",
   "The seed source register is small. Several entries now have official public sources, but confidence labels still distinguish official existence from operating-capacity evidence.",
   "Pax Silica, Project Vault, FORGE, and the DOE Career Map now have official public-source anchors. Their capacity-conversion impact remains a separate assessment.",
   "Severity, transferability, risk, and operating evidence are qualitative judgments. Numerical scores would imply precision the underlying evidence does not support.",
   "The tracker covers institution-, role-, company-, and public-official level data only. No private individuals are tracked.",
-  "Confidential and private memos are treated as leads, not as quotable sources. Their content is not committed to this repository.",
 ];
 
 export default function MethodologyPage() {
@@ -160,13 +159,13 @@ export default function MethodologyPage() {
             Methodology
           </p>
           <h1 className="mt-6 max-w-3xl text-4xl font-medium leading-[1.1] tracking-tight text-foreground sm:text-5xl">
-            How this tracker decides what it knows.
+            How the tracker decides what it knows.
           </h1>
           <p className="mt-8 max-w-2xl text-lg leading-8 text-ink-soft">
             The product separates sources from claims, labels every public
             claim with confidence and evidence status, and treats workforce
             and operating evidence as first-class fields rather than
-            footnotes. This page explains those choices and their limits.
+            footnotes.
           </p>
         </div>
       </section>
@@ -175,8 +174,8 @@ export default function MethodologyPage() {
         <div className="mx-auto max-w-6xl px-6 py-16 lg:px-10 lg:py-24">
           <SectionHeader
             eyebrow="01 Thesis"
-            title="Capacity is the right question."
-            lede="Financing, diplomacy, stockpiles, price floors, and demand guarantees are necessary instruments. They are not the same thing as operating mines, separation trains, alloy lines, powder plants, and sintered-magnet furnaces. This tracker asks, for each instrument, whether the capabilities it would need to deliver are present and how the workforce behind those capabilities is being built."
+            title="The issue is downstream capacity."
+            lede="Financing, diplomacy, stockpiles, price floors, and demand guarantees are necessary instruments. They are not the same thing as operating mines, separation trains, alloy lines, powder plants, and sintered-magnet furnaces. For each instrument, the tracker asks whether the capabilities it would need are present, and how the workforce behind those capabilities is being built."
           />
           <div className="mt-10 grid gap-4 text-sm leading-7 text-ink-soft lg:grid-cols-3">
             <p>
@@ -327,7 +326,7 @@ export default function MethodologyPage() {
         <div className="mx-auto max-w-6xl px-6 py-16 lg:px-10 lg:py-24">
           <SectionHeader
             eyebrow="07 Limitations"
-            title="What this tracker is not."
+            title="What the tracker is not."
             lede="The tracker is deliberately narrow and deliberately editorial. Reading it well means reading these limits."
           />
           <ul className="mt-10 max-w-4xl space-y-4">

@@ -100,7 +100,7 @@ export const initiatives: Initiative[] = [
     startDate: "2025-04-04",
     geography: ["china", "global"],
     summary:
-      "Expanded Chinese export-licensing regime on several medium and heavy rare-earth elements announced in April 2025. Materially sharpens the strategic case for non-Chinese separations and magnet capacity and increases short-term supply uncertainty for allied buyers.",
+      "Expanded Chinese export-licensing regime on several medium and heavy rare-earth elements announced in April 2025. Strengthens the strategic case for non-Chinese separations and magnet capacity and increases short-term supply uncertainty for allied buyers.",
     sourceIds: ["src-mofcom-china-export-2025-04"],
     claimIds: [
       "claim-china-export-controls-2025-apr",

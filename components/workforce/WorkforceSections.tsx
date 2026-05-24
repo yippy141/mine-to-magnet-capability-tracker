@@ -92,8 +92,8 @@ export function TalentKnowHowSection({
       <div className="mx-auto max-w-6xl px-6 py-16 lg:px-10 lg:py-24">
         <SectionHeader
           eyebrow={`${sectionNumber} Talent and tacit know-how`}
-          title="Headcount is not the right unit."
-          lede="A working plant runs on layered capability: an education pipeline at the bottom, experienced operators and process engineers in the middle, and commissioning and qualification judgment at the top. Each layer fails differently."
+          title="Plants run on layered capability."
+          lede="A working plant relies on an education pipeline at the bottom, experienced operators and process engineers in the middle, and commissioning and qualification judgment at the top. Each layer fails differently."
         />
         <div className="mt-12 grid gap-px overflow-hidden rounded-sm border border-hairline bg-hairline sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {talentDimensions.map((t) => (
@@ -130,7 +130,7 @@ export function RoleBottlenecksSection({
       <div className="mx-auto max-w-6xl px-6 py-16 lg:px-10 lg:py-24">
         <SectionHeader
           eyebrow={`${sectionNumber} Role bottlenecks`}
-          title="Where the talent constraint actually binds."
+          title="Where the talent constraint binds."
           lede="Severity is a qualitative judgment, not a score. The evidence basis grid shows which kinds of evidence support each judgment: labor-market data, project case studies, expert consensus, and the concentration of capability inside China."
         />
         <div className="mt-12 space-y-12">

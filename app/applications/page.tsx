@@ -57,18 +57,18 @@ export default function ApplicationsPage() {
             Applications exposure screen
           </p>
           <h1 className="mt-6 max-w-4xl text-4xl font-medium leading-[1.1] tracking-tight text-foreground sm:text-5xl">
-            Photonics and AI hardware exposure is broader than chips.
+            Material exposure in photonics and AI hardware.
           </h1>
           <p className="mt-8 max-w-2xl text-lg leading-8 text-ink-soft">
-            This first module screens material families that can matter around
-            optical links, sensing, motion control, thermal systems, RF
-            electronics, and specialized photonic devices. It is intentionally
-            not a device-level bill-of-materials audit.
+            Rare earths and adjacent critical materials often sit as small,
+            performance-critical inputs in optics, lasers, semiconductor tools,
+            power systems, and defense electronics. This screen maps
+            public-source exposure by material family and domain.
           </p>
           <div className="mt-10 flex flex-wrap gap-2 font-mono text-[11px] uppercase tracking-[0.22em] text-muted-foreground">
             <span>{applications.length} input families</span>
             <span aria-hidden="true">&middot;</span>
-            <span>Exposure screen, not BOM audit</span>
+            <span>Public-source exposure screen</span>
           </div>
         </div>
       </section>
@@ -86,8 +86,8 @@ export default function ApplicationsPage() {
         <div className="mx-auto max-w-6xl px-6 py-16 lg:px-10 lg:py-24">
           <SectionHeader
             eyebrow="01 Exposure matrix"
-            title="Where each input family matters across photonics and AI hardware."
-            lede="Each cell is a qualitative judgment of how central the material family is to that domain, derived from the per-row exposure mechanism and end-use text. Empty dashes mean the cell has not been assessed in this first cut."
+            title="Exposure intensity by material family and domain."
+            lede="Each cell is a qualitative judgment of how central the material family is to that domain, derived from the per-row exposure mechanism and end-use text. Empty dashes mean the cell has not yet been assessed."
           />
           <div className="mt-12">
             <ExposureMatrix applications={applications} />
@@ -100,7 +100,7 @@ export default function ApplicationsPage() {
           <SectionHeader
             eyebrow="02 Input families"
             title="Expanded notes on each material family."
-            lede="Rows flag material families where supply concentration, export-control signaling, specialty processing, or qualification depth could matter. They do not assert universal use across all AI hardware."
+            lede="Rows flag material families where supply concentration, export-control signaling, specialty processing, or qualification depth could be load-bearing. They do not assert universal use across all AI hardware."
           />
 
           <div className="mt-12 border-t border-hairline">
