@@ -4,6 +4,7 @@ import {
   MineToMagnetChain,
 } from "@/components/chain/MineToMagnetChain";
 import { SectionHeader } from "@/components/SectionHeader";
+import { SupplyChainFlow } from "@/components/SupplyChainFlow";
 import { RoleBottlenecksSection } from "@/components/workforce/WorkforceSections";
 
 export const metadata: Metadata = {
@@ -31,14 +32,15 @@ export default function ChainPage() {
         </div>
       </section>
 
-      <MineToMagnetChain sectionNumber="01" />
-      <CapabilityGrid sectionNumber="02" />
-      <RoleBottlenecksSection sectionNumber="03" />
+      <SupplyChainFlow />
+      <MineToMagnetChain sectionNumber="02" />
+      <CapabilityGrid sectionNumber="03" />
+      <RoleBottlenecksSection sectionNumber="04" />
 
       <section className="border-b border-hairline bg-paper-deep">
         <div className="mx-auto max-w-6xl px-6 py-16 lg:px-10 lg:py-24">
           <SectionHeader
-            eyebrow="04 Methodology note"
+            eyebrow="05 Methodology note"
             title="How stage risk is derived."
             lede="Stage risk reflects the transferability of the capabilities each stage depends on, not output or revenue at risk. The intent is to flag where know-how is hard to reconstruct outside the plants and teams that already run it."
           />
