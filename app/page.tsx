@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ProjectStageGrid } from "@/components/projects/ProjectStageGrid";
 import { SectionHeader } from "@/components/SectionHeader";
 import { claims } from "@/data/critical-minerals/claims";
 import { projects } from "@/data/critical-minerals/projects";
@@ -34,33 +35,6 @@ const currentRead = [
   "Active export controls make licensing and qualification timing strategic.",
 ];
 
-const stageBuckets = [
-  {
-    id: "operating",
-    title: "Operating or mixed evidence",
-    description: "At least one stage in routine production, often alongside development assets.",
-    matches: ["operating", "commercial-production", "mixed"] as const,
-  },
-  {
-    id: "commissioning",
-    title: "Commissioning",
-    description: "Start-up milestones reported; routine output and customer qualification not yet visible.",
-    matches: ["commissioning"] as const,
-  },
-  {
-    id: "construction",
-    title: "Construction",
-    description: "Financed and being built, with commissioning expected later.",
-    matches: ["construction"] as const,
-  },
-  {
-    id: "announced",
-    title: "Announced",
-    description: "Planned facility with public scope, but no commissioning evidence yet.",
-    matches: ["announced"] as const,
-  },
-];
-
 const watchPoints = [
   "Iluka Eneabba refinery commissioning, currently expected in 2027.",
   "Stillwater Phase 1a ramp from commissioning to customer deliveries.",
@@ -79,13 +53,6 @@ const evidenceRoom = [
 ];
 
 export default function Home() {
-  const stageCounts = stageBuckets.map((bucket) => ({
-    ...bucket,
-    count: projects.filter((project) =>
-      (bucket.matches as readonly string[]).includes(project.operatingEvidence),
-    ).length,
-  }));
-
   const conversionCount = claims.length;
   const sourceCount = sources.length;
 
@@ -162,23 +129,11 @@ export default function Home() {
         <div className="mx-auto max-w-6xl px-6 py-16 lg:px-10 lg:py-24">
           <SectionHeader
             eyebrow="03 Project-stage snapshot"
-            title="Where the curated facilities sit today."
-            lede={`A count of the ${projects.length} projects in the tracker, grouped by their public operating evidence.`}
+            title="Where the curated projects touch the chain."
+            lede={`Rows are the ${projects.length} curated projects; columns are six chain steps. Cell status is the project's overall operating evidence, which loses per-stage nuance for mixed projects — flagged in the legend.`}
           />
-          <div className="mt-12 grid gap-px overflow-hidden rounded-sm border border-hairline bg-hairline sm:grid-cols-2 lg:grid-cols-4">
-            {stageCounts.map((bucket) => (
-              <div key={bucket.id} className="bg-surface p-6 sm:p-7">
-                <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted-foreground">
-                  {bucket.title}
-                </div>
-                <div className="mt-4 text-4xl font-medium tabular-nums tracking-tight text-foreground">
-                  {bucket.count}
-                </div>
-                <p className="mt-3 text-sm leading-6 text-ink-soft">
-                  {bucket.description}
-                </p>
-              </div>
-            ))}
+          <div className="mt-12">
+            <ProjectStageGrid projects={projects} />
           </div>
           <div className="mt-10">
             <Link

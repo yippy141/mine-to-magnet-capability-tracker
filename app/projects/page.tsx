@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { SectionHeader } from "@/components/SectionHeader";
+import { ProjectStageGrid } from "@/components/projects/ProjectStageGrid";
 import { ProjectTracker } from "@/components/projects/ProjectTracker";
 import { projects } from "@/data/critical-minerals/projects";
 
@@ -41,10 +42,23 @@ export default function ProjectsPage() {
         </div>
       </section>
 
+      <section className="border-b border-hairline bg-paper-deep">
+        <div className="mx-auto max-w-6xl px-6 py-16 lg:px-10 lg:py-24">
+          <SectionHeader
+            eyebrow="01 Project-stage grid"
+            title="Where the curated projects touch the chain."
+            lede="Rows are curated projects; columns are six chain steps. Cell status is the project's overall operating evidence — a project with mixed evidence is shown as Operating in every present cell, which loses per-stage nuance. Use the expanded tracker below for stage-by-stage context."
+          />
+          <div className="mt-12">
+            <ProjectStageGrid projects={projects} />
+          </div>
+        </div>
+      </section>
+
       <section className="border-b border-hairline bg-surface">
         <div className="mx-auto max-w-6xl px-6 py-16 lg:px-10 lg:py-24">
           <SectionHeader
-            eyebrow="Curated facilities"
+            eyebrow="02 Curated facilities"
             title="No more than ten entries, biased toward primary sources."
             lede="Company statements are useful for status and scope, but capacity claims stay cautious unless the selected public source directly backs the number. Market newsletters, local media, and investor commentary are not used as primary support in this first cut."
           />
