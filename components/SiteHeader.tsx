@@ -1,9 +1,10 @@
 import Link from "next/link";
 
 const navItems = [
+  { href: "/", label: "Brief" },
+  { href: "/tracker", label: "Tracker" },
   { href: "/projects", label: "Projects" },
   { href: "/applications", label: "Applications" },
-  { href: "/methodology", label: "Methodology" },
   { href: "/sources", label: "Sources" },
 ];
 
@@ -26,7 +27,7 @@ export function SiteHeader() {
             ))}
           </nav>
           <span className="hidden font-mono text-[11px] uppercase tracking-[0.22em] text-muted-foreground sm:inline">
-            V0 &middot; 2026-05-11
+            Public beta &middot; May 2026
           </span>
         </div>
       </div>
