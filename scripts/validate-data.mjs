@@ -11,6 +11,10 @@ const repoRoot = path.resolve(__dirname, "..");
 const dataDir = path.join(repoRoot, "data", "critical-minerals");
 const tempDir = await fs.mkdtemp(path.join(os.tmpdir(), "mine-to-magnet-data-"));
 
+const PUBLIC_TEXT_PATHS = ["app", "components", "data/critical-minerals"];
+const PUBLIC_DOC_PATHS = ["docs/DESIGN_TOKENS.md", "docs/METHODOLOGY.md"];
+const INTERNAL_DOCS_EXCLUDED = ["docs/v6", "docs/internal", "private"];
+
 const errors = [];
 
 async function loadDataModule(fileName) {
@@ -49,6 +53,13 @@ function addMissingRefErrors({ items, field, validIds, itemType, refType }) {
   }
 }
 
+function isExcludedInternalPath(filePath) {
+  const relative = relativePath(filePath);
+  return INTERNAL_DOCS_EXCLUDED.some(
+    (excluded) => relative === excluded || relative.startsWith(`${excluded}/`),
+  );
+}
+
 async function listTextFiles(rootDir) {
   const files = [];
   const textExtensions = new Set([
@@ -75,10 +86,11 @@ async function listTextFiles(rootDir) {
     for (const entry of entries) {
       const entryPath = path.join(currentDir, entry.name);
 
+      if (isExcludedInternalPath(entryPath)) {
+        continue;
+      }
+
       if (entry.isDirectory()) {
-        if (entryPath === path.join(repoRoot, "docs", "v2")) {
-          continue;
-        }
         await walk(entryPath);
         continue;
       }
@@ -98,17 +110,19 @@ function relativePath(filePath) {
 }
 
 async function validateForbiddenPublicText() {
-  const publicRoots = ["app", "data", "docs"].map((root) =>
-    path.join(repoRoot, root),
-  );
+  const scannedPaths = [];
+  const publicRoots = PUBLIC_TEXT_PATHS.map((root) => path.join(repoRoot, root));
+  const publicDocFiles = [];
   const forbiddenPatterns = [
     { label: "Primary page URL to be confirmed", pattern: /Primary page URL to be confirmed/ },
+    { label: "#pending-citation", pattern: /#pending-citation/ },
     { label: "private memo", pattern: /\bprivate memo\b/ },
     { label: "confidential", pattern: /confidential/ },
     { label: "Paul", pattern: /\bPaul\b/ },
   ];
 
   for (const root of publicRoots) {
+    scannedPaths.push(relativePath(root));
     for (const filePath of await listTextFiles(root)) {
       const text = await fs.readFile(filePath, "utf8");
 
@@ -121,6 +135,45 @@ async function validateForbiddenPublicText() {
       }
     }
   }
+
+  for (const docPath of PUBLIC_DOC_PATHS) {
+    const filePath = path.join(repoRoot, docPath);
+
+    try {
+      const stat = await fs.stat(filePath);
+      if (!stat.isFile() || isExcludedInternalPath(filePath)) {
+        continue;
+      }
+    } catch (error) {
+      if (error.code === "ENOENT") {
+        continue;
+      }
+      throw error;
+    }
+
+    publicDocFiles.push(filePath);
+    scannedPaths.push(relativePath(filePath));
+
+    const text = await fs.readFile(filePath, "utf8");
+    for (const { label, pattern } of forbiddenPatterns) {
+      if (pattern.test(text)) {
+        errors.push(
+          `${relativePath(filePath)} contains forbidden public text "${label}"`,
+        );
+      }
+    }
+  }
+
+  console.log(
+    `Public text scan paths: ${scannedPaths.join(", ")}${
+      publicDocFiles.length === 0 ? " (no public docs found)" : ""
+    }`,
+  );
+  console.log(
+    `Internal docs excluded from public text scan: ${INTERNAL_DOCS_EXCLUDED.join(
+      ", ",
+    )}`,
+  );
 }
 
 try {
