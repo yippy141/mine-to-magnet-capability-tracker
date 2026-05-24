@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ExposureMatrix } from "@/components/applications/ExposureMatrix";
 import { Badge } from "@/components/Badge";
 import { FieldLabel } from "@/components/FieldLabel";
 import { SectionHeader } from "@/components/SectionHeader";
@@ -81,11 +82,24 @@ export default function ApplicationsPage() {
         </div>
       </section>
 
+      <section className="border-b border-hairline bg-paper-deep">
+        <div className="mx-auto max-w-6xl px-6 py-16 lg:px-10 lg:py-24">
+          <SectionHeader
+            eyebrow="01 Exposure matrix"
+            title="Where each input family matters across photonics and AI hardware."
+            lede="Each cell is a qualitative judgment of how central the material family is to that domain, derived from the per-row exposure mechanism and end-use text. Empty dashes mean the cell has not been assessed in this first cut."
+          />
+          <div className="mt-12">
+            <ExposureMatrix applications={applications} />
+          </div>
+        </div>
+      </section>
+
       <section className="border-b border-hairline bg-surface">
         <div className="mx-auto max-w-6xl px-6 py-16 lg:px-10 lg:py-24">
           <SectionHeader
-            eyebrow="Initial module"
-            title="Photonics and AI Hardware Exposure"
+            eyebrow="02 Input families"
+            title="Expanded notes on each material family."
             lede="Rows flag material families where supply concentration, export-control signaling, specialty processing, or qualification depth could matter. They do not assert universal use across all AI hardware."
           />
 

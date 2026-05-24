@@ -11,6 +11,11 @@
   --color-hairline-strong: #cfc7b4;
   --color-accent: #a8412a;
   --color-accent-soft: #f1d8cf;
+  --color-intensity-core: #a8412a;
+  --color-intensity-major: #b08322;
+  --color-intensity-specific: #5d6c45;
+  --color-intensity-indirect: #8a8472;
+  --color-intensity-limited: #cfc7b4;
 
   --background: var(--color-paper);
   --foreground: var(--color-foreground);
@@ -28,6 +33,11 @@
   --color-hairline-strong: var(--color-hairline-strong);
   --color-accent: var(--color-accent);
   --color-accent-soft: var(--color-accent-soft);
+  --color-intensity-core: var(--color-intensity-core);
+  --color-intensity-major: var(--color-intensity-major);
+  --color-intensity-specific: var(--color-intensity-specific);
+  --color-intensity-indirect: var(--color-intensity-indirect);
+  --color-intensity-limited: var(--color-intensity-limited);
 
   --font-display: var(--font-source-serif), ui-serif, Georgia, serif;
   --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;

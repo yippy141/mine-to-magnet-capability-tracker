@@ -4,6 +4,108 @@ export type ApplicationEvidenceStatus =
   | "partially-supported"
   | "unverified-lead";
 
+export type ApplicationIntensity =
+  | "core"
+  | "major"
+  | "specific"
+  | "indirect"
+  | "limited";
+
+export type ApplicationDomainId =
+  | "compute"
+  | "optical-links"
+  | "sensing"
+  | "rf-power"
+  | "photonic-integration"
+  | "thermal-motion";
+
+export type ApplicationDomain = {
+  id: ApplicationDomainId;
+  label: string;
+  shortLabel: string;
+  description: string;
+};
+
+export const applicationDomains: ApplicationDomain[] = [
+  {
+    id: "compute",
+    label: "Compute and memory",
+    shortLabel: "Compute",
+    description:
+      "Semiconductor substrates, advanced compute packaging, and memory adjacency.",
+  },
+  {
+    id: "optical-links",
+    label: "Optical links",
+    shortLabel: "Optical links",
+    description:
+      "Fiber lasers, transceivers, and optical communications, including data-center interconnect.",
+  },
+  {
+    id: "sensing",
+    label: "Sensing and imaging",
+    shortLabel: "Sensing",
+    description:
+      "Lidar, infrared imaging, photodetectors, radiation detection, and machine perception.",
+  },
+  {
+    id: "rf-power",
+    label: "RF and power",
+    shortLabel: "RF and power",
+    description:
+      "RF amplifiers, high-frequency electronics, and power-conversion devices around compute.",
+  },
+  {
+    id: "photonic-integration",
+    label: "Photonic integration",
+    shortLabel: "PIC",
+    description:
+      "Photonic integrated circuits, modulators, switching, and frequency conversion.",
+  },
+  {
+    id: "thermal-motion",
+    label: "Thermal and motion",
+    shortLabel: "Thermal/motion",
+    description:
+      "Magnets, motors, fans, pumps, and motion-control hardware in data-center and robotics systems.",
+  },
+];
+
+export const applicationIntensityDefinitions: {
+  id: ApplicationIntensity;
+  label: string;
+  description: string;
+}[] = [
+  {
+    id: "core",
+    label: "Core",
+    description: "Primary performance-limiting input in this domain.",
+  },
+  {
+    id: "major",
+    label: "Major",
+    description:
+      "Common enabling input, though not universal across all systems.",
+  },
+  {
+    id: "specific",
+    label: "Specific",
+    description:
+      "Important in selected device classes, architectures, or components.",
+  },
+  {
+    id: "indirect",
+    label: "Indirect",
+    description:
+      "Mainly present through supporting subsystems, tools, or materials.",
+  },
+  {
+    id: "limited",
+    label: "Limited",
+    description: "Niche, episodic, or weakly evidenced relevance.",
+  },
+];
+
 export type ApplicationExposure = {
   id: string;
   inputFamily: string;
@@ -13,13 +115,14 @@ export type ApplicationExposure = {
   chinaExportControlRelevance: string;
   evidenceStatus: ApplicationEvidenceStatus;
   confidence: "high" | "medium" | "low";
+  intensities: Partial<Record<ApplicationDomainId, ApplicationIntensity>>;
   caveat: string;
   sourceIds: string[];
   claimIds: string[];
 };
 
 export const applicationExposureCaveat =
-  "This module is an exposure screen, not a complete bill-of-materials audit. It flags material families that can create strategic exposure in photonics and AI hardware systems; it does not assert that every device, vendor, or deployment contains each input.";
+  "Exposure screen. Presence and strategic relevance are public-source based; exact bill-of-material quantities are usually not disclosed.";
 
 export const applications: ApplicationExposure[] = [
   {
@@ -42,6 +145,14 @@ export const applications: ApplicationExposure[] = [
       "Rare-earth supply chains are exposed to Chinese mining, separation, and magnet-rare-earth concentration; export-control relevance is indirect unless a specific dopant, oxide, fiber, or technology transfer is controlled.",
     evidenceStatus: "secondary-supported",
     confidence: "medium",
+    intensities: {
+      "optical-links": "core",
+      sensing: "major",
+      "photonic-integration": "specific",
+      compute: "limited",
+      "rf-power": "limited",
+      "thermal-motion": "limited",
+    },
     caveat:
       "This flags active-media dependence only. It does not estimate dopant mass, fiber preform sourcing, or laser-module supplier shares.",
     sourceIds: [
@@ -71,6 +182,14 @@ export const applications: ApplicationExposure[] = [
       "China relevance is mainly upstream rare-earth oxide concentration and processing know-how; the export-control signal is weaker than for explicitly controlled gallium, germanium, indium, or tellurium items.",
     evidenceStatus: "secondary-supported",
     confidence: "medium",
+    intensities: {
+      "optical-links": "major",
+      compute: "specific",
+      sensing: "specific",
+      "photonic-integration": "specific",
+      "thermal-motion": "indirect",
+      "rf-power": "indirect",
+    },
     caveat:
       "This is a broad materials family. Product-level exposure depends on the exact oxide, coating stack, and qualified ceramic supplier.",
     sourceIds: [
@@ -98,6 +217,14 @@ export const applications: ApplicationExposure[] = [
       "High: China dominates refined magnet rare earths and sintered permanent magnet production, and rare-earth export controls can affect magnet-critical materials and downstream availability.",
     evidenceStatus: "partially-supported",
     confidence: "medium",
+    intensities: {
+      "thermal-motion": "core",
+      "rf-power": "major",
+      compute: "indirect",
+      sensing: "indirect",
+      "optical-links": "indirect",
+      "photonic-integration": "limited",
+    },
     caveat:
       "This is a systems exposure signal. It is not a claim that every AI server or photonics module contains rare-earth magnets.",
     sourceIds: [
@@ -122,6 +249,14 @@ export const applications: ApplicationExposure[] = [
       "High: China announced export controls on gallium-related items in 2023, and USGS identifies gallium use in GaAs, GaN, and GaP wafers for ICs and optoelectronics.",
     evidenceStatus: "primary-confirmed",
     confidence: "high",
+    intensities: {
+      "rf-power": "core",
+      "optical-links": "core",
+      sensing: "major",
+      "photonic-integration": "major",
+      compute: "specific",
+      "thermal-motion": "limited",
+    },
     caveat:
       "The screen identifies material-family exposure; it does not map the gallium content of any particular AI accelerator, transceiver, or RF module.",
     sourceIds: [
@@ -145,6 +280,14 @@ export const applications: ApplicationExposure[] = [
       "High for control signal: Chinese government sources reported export controls on indium-related items in 2025. Device-level exposure depends on whether the architecture uses ITO or indium compound semiconductors.",
     evidenceStatus: "primary-confirmed",
     confidence: "medium",
+    intensities: {
+      "optical-links": "major",
+      sensing: "major",
+      "photonic-integration": "major",
+      compute: "specific",
+      "rf-power": "specific",
+      "thermal-motion": "limited",
+    },
     caveat:
       "ITO is common in displays and transparent electrodes, but this does not mean all AI hardware has material exposure at strategic scale.",
     sourceIds: ["src-doe-ito-touchscreens", "src-scio-2025-w-te-bi-mo-in-export-controls"],
@@ -165,6 +308,14 @@ export const applications: ApplicationExposure[] = [
       "High: China announced export controls on germanium-related items in 2023, and USGS describes germanium uses in fiber optics, infrared devices, and semiconductor substrates.",
     evidenceStatus: "primary-confirmed",
     confidence: "high",
+    intensities: {
+      sensing: "core",
+      "optical-links": "major",
+      compute: "major",
+      "photonic-integration": "major",
+      "rf-power": "specific",
+      "thermal-motion": "limited",
+    },
     caveat:
       "The exposure depends on optical wavelength, substrate choice, and package design; silicon photonics does not automatically imply germanium material dependence at every node.",
     sourceIds: [
@@ -193,6 +344,14 @@ export const applications: ApplicationExposure[] = [
       "Currently indirect in this screen: niobium, tantalum, lithium, and oxide-wafer supply chains matter, but the selected source does not establish a China export-control event for this whole family.",
     evidenceStatus: "secondary-supported",
     confidence: "medium",
+    intensities: {
+      "photonic-integration": "core",
+      "optical-links": "core",
+      "rf-power": "major",
+      sensing: "specific",
+      compute: "limited",
+      "thermal-motion": "limited",
+    },
     caveat:
       "This family is included because of photonic function, not because a complete supply-chain control case has been established.",
     sourceIds: ["src-mdpi-lithium-niobate-electro-optic-devices"],
@@ -213,6 +372,14 @@ export const applications: ApplicationExposure[] = [
       "High for control signal: Chinese government sources reported export controls on tellurium-related items in 2025; USGS also treats tellurium as a byproduct commodity with concentrated supply context.",
     evidenceStatus: "primary-confirmed",
     confidence: "medium",
+    intensities: {
+      sensing: "major",
+      "photonic-integration": "specific",
+      "optical-links": "specific",
+      compute: "limited",
+      "rf-power": "limited",
+      "thermal-motion": "limited",
+    },
     caveat:
       "This is an architecture-dependent exposure family. Te-centered materials are important in specific photonic and detector systems, not universal AI hardware inputs.",
     sourceIds: [
