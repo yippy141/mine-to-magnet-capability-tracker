@@ -27,7 +27,7 @@ export function MineToMagnetChain({
   sectionNumber?: string;
 }) {
   return (
-    <section id="chain" className="border-b border-zinc-200 bg-zinc-50">
+    <section id="chain" className="border-b border-hairline bg-paper-deep">
       <div className="mx-auto max-w-6xl px-6 py-16 lg:px-10 lg:py-24">
         <SectionHeader
           eyebrow={`${sectionNumber} Mine-to-magnet chain`}
@@ -43,25 +43,25 @@ export function MineToMagnetChain({
             return (
               <li
                 key={stage.id}
-                className="flex flex-col gap-4 border border-zinc-200 bg-white p-6"
+                className="flex flex-col gap-4 border border-hairline bg-surface p-6"
               >
                 <div className="flex items-start justify-between gap-3">
-                  <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-zinc-500">
+                  <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted-foreground">
                     Stage {String(stage.order).padStart(2, "0")}
                   </div>
                   <Badge tone={riskTone(stageRisk as RiskLevel)} size="xs">
                     {stageRisk} risk
                   </Badge>
                 </div>
-                <h3 className="text-lg font-medium tracking-tight text-zinc-900">
+                <h3 className="text-lg font-medium tracking-tight text-foreground">
                   {stage.name}
                 </h3>
-                <p className="text-sm leading-6 text-zinc-600">
+                <p className="text-sm leading-6 text-ink-soft">
                   {stage.description}
                 </p>
-                <div className="border-t border-zinc-100 pt-4">
+                <div className="border-t border-hairline pt-4">
                   <FieldLabel>Key output</FieldLabel>
-                  <p className="mt-1.5 text-sm text-zinc-700">
+                  <p className="mt-1.5 text-sm text-ink-soft">
                     {stage.keyOutputs[0]}
                   </p>
                 </div>
@@ -92,7 +92,7 @@ export function CapabilityGrid({
   sectionNumber?: string;
 }) {
   return (
-    <section id="capabilities" className="border-b border-zinc-200 bg-white">
+    <section id="capabilities" className="border-b border-hairline bg-surface">
       <div className="mx-auto max-w-6xl px-6 py-16 lg:px-10 lg:py-24">
         <SectionHeader
           eyebrow={`${sectionNumber} Capabilities`}
@@ -103,10 +103,10 @@ export function CapabilityGrid({
           {capabilities.map((c) => (
             <article
               key={c.id}
-              className="flex flex-col gap-4 border border-zinc-200 bg-white p-6"
+              className="flex flex-col gap-4 border border-hairline bg-surface p-6"
             >
               <div className="flex items-start justify-between gap-3">
-                <h3 className="text-base font-medium tracking-tight text-zinc-900">
+                <h3 className="text-base font-medium tracking-tight text-foreground">
                   {c.name}
                 </h3>
                 <Badge tone={transferabilityTone(c.transferability)} size="xs">
@@ -115,17 +115,17 @@ export function CapabilityGrid({
               </div>
               <div>
                 <FieldLabel>Why it matters</FieldLabel>
-                <p className="mt-1.5 text-sm leading-6 text-zinc-700">
+                <p className="mt-1.5 text-sm leading-6 text-ink-soft">
                   {c.whyItMatters}
                 </p>
               </div>
               <div>
                 <FieldLabel>Failure mode</FieldLabel>
-                <p className="mt-1.5 text-sm leading-6 text-zinc-600">
+                <p className="mt-1.5 text-sm leading-6 text-ink-soft">
                   {c.failureMode}
                 </p>
               </div>
-              <div className="mt-auto border-t border-zinc-100 pt-4">
+              <div className="mt-auto border-t border-hairline pt-4">
                 <FieldLabel>Stages</FieldLabel>
                 <div className="mt-2 flex flex-wrap gap-1.5">
                   {c.stageIds.map((sid) => {
@@ -141,7 +141,7 @@ export function CapabilityGrid({
                   <Badge tone={confidenceTone(c.confidence)} size="xs">
                     {c.confidence} confidence
                   </Badge>
-                  <span className="text-[11px] text-zinc-500">
+                  <span className="text-[11px] text-muted-foreground">
                     {c.requiredRoleIds.length} role
                     {c.requiredRoleIds.length === 1 ? "" : "s"}
                   </span>

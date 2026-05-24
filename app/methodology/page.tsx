@@ -153,16 +153,16 @@ const limitations = [
 
 export default function MethodologyPage() {
   return (
-    <main className="text-zinc-900">
-      <section className="border-b border-zinc-200 bg-white">
+    <main className="text-foreground">
+      <section className="border-b border-hairline bg-surface">
         <div className="mx-auto max-w-6xl px-6 py-20 lg:px-10 lg:py-28">
-          <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-zinc-500">
+          <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted-foreground">
             Methodology
           </p>
-          <h1 className="mt-6 max-w-3xl text-4xl font-medium leading-[1.1] tracking-tight text-zinc-900 sm:text-5xl">
+          <h1 className="mt-6 max-w-3xl text-4xl font-medium leading-[1.1] tracking-tight text-foreground sm:text-5xl">
             How this tracker decides what it knows.
           </h1>
-          <p className="mt-8 max-w-2xl text-lg leading-8 text-zinc-600">
+          <p className="mt-8 max-w-2xl text-lg leading-8 text-ink-soft">
             The product separates sources from claims, labels every public
             claim with confidence and evidence status, and treats workforce
             and operating evidence as first-class fields rather than
@@ -171,14 +171,14 @@ export default function MethodologyPage() {
         </div>
       </section>
 
-      <section className="border-b border-zinc-200 bg-zinc-50">
+      <section className="border-b border-hairline bg-paper-deep">
         <div className="mx-auto max-w-6xl px-6 py-16 lg:px-10 lg:py-24">
           <SectionHeader
             eyebrow="01 Thesis"
             title="Capacity is the right question."
             lede="Financing, diplomacy, stockpiles, price floors, and demand guarantees are necessary instruments. They are not the same thing as operating mines, separation trains, alloy lines, powder plants, and sintered-magnet furnaces. This tracker asks, for each instrument, whether the capabilities it would need to deliver are present and how the workforce behind those capabilities is being built."
           />
-          <div className="mt-10 grid gap-4 text-sm leading-7 text-zinc-700 lg:grid-cols-3">
+          <div className="mt-10 grid gap-4 text-sm leading-7 text-ink-soft lg:grid-cols-3">
             <p>
               The product&rsquo;s analytical lens is capability conversion:
               the gap between announcing an instrument and producing the
@@ -198,27 +198,27 @@ export default function MethodologyPage() {
         </div>
       </section>
 
-      <section className="border-b border-zinc-200 bg-white">
+      <section className="border-b border-hairline bg-surface">
         <div className="mx-auto max-w-6xl px-6 py-16 lg:px-10 lg:py-24">
           <SectionHeader
             eyebrow="02 Source hierarchy"
             title="Where each kind of source sits."
             lede="Sources are classified by type and assigned a confidence label. The classification governs how a source can be used: signal sources, for example, can mark leads but cannot stand alone as the basis for a public claim."
           />
-          <div className="mt-12 grid gap-px overflow-hidden rounded-sm border border-zinc-200 bg-zinc-200 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-12 grid gap-px overflow-hidden rounded-sm border border-hairline bg-hairline sm:grid-cols-2 lg:grid-cols-3">
             {sourceHierarchy.map((s) => (
-              <div key={s.type} className="flex flex-col gap-2 bg-white p-6">
-                <h3 className="text-base font-medium tracking-tight text-zinc-900">
+              <div key={s.type} className="flex flex-col gap-2 bg-surface p-6">
+                <h3 className="text-base font-medium tracking-tight text-foreground">
                   {s.type}
                 </h3>
-                <p className="text-sm leading-6 text-zinc-600">{s.treatment}</p>
+                <p className="text-sm leading-6 text-ink-soft">{s.treatment}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="border-b border-zinc-200 bg-zinc-50">
+      <section className="border-b border-hairline bg-paper-deep">
         <div className="mx-auto max-w-6xl px-6 py-16 lg:px-10 lg:py-24">
           <SectionHeader
             eyebrow="03 Claim and evidence model"
@@ -226,7 +226,7 @@ export default function MethodologyPage() {
             lede="A source is a document, dataset, or signal. A claim is a specific fact, estimate, interpretation, forecast, risk, or lead supported by one or more sources. Every public claim carries a confidence label and an evidence status. The two are not the same: a claim can be high-confidence but only partially supported, and vice versa."
           />
           <div className="mt-12 grid gap-12 lg:grid-cols-[3fr_2fr]">
-            <div className="space-y-4 text-sm leading-7 text-zinc-700">
+            <div className="space-y-4 text-sm leading-7 text-ink-soft">
               <p>
                 Confidence answers: how much should a reader weight this
                 claim when forming a view? Evidence status answers: what
@@ -261,7 +261,7 @@ export default function MethodologyPage() {
         </div>
       </section>
 
-      <section className="border-b border-zinc-200 bg-white">
+      <section className="border-b border-hairline bg-surface">
         <div className="mx-auto max-w-6xl px-6 py-16 lg:px-10 lg:py-24">
           <SectionHeader
             eyebrow="04 Confidence labels"
@@ -271,17 +271,17 @@ export default function MethodologyPage() {
             {confidenceLevels.map((c) => (
               <div
                 key={c.label}
-                className="flex flex-col gap-3 border border-zinc-200 bg-white p-6"
+                className="flex flex-col gap-3 border border-hairline bg-surface p-6"
               >
                 <Badge tone={c.tone}>{c.label}</Badge>
-                <dd className="text-sm leading-6 text-zinc-700">{c.body}</dd>
+                <dd className="text-sm leading-6 text-ink-soft">{c.body}</dd>
               </div>
             ))}
           </dl>
         </div>
       </section>
 
-      <section className="border-b border-zinc-200 bg-zinc-50">
+      <section className="border-b border-hairline bg-paper-deep">
         <div className="mx-auto max-w-6xl px-6 py-16 lg:px-10 lg:py-24">
           <SectionHeader
             eyebrow="05 Workforce mechanism"
@@ -292,17 +292,17 @@ export default function MethodologyPage() {
             {workforceCategories.map((w) => (
               <div
                 key={w.label}
-                className="flex flex-col gap-3 border border-zinc-200 bg-white p-6"
+                className="flex flex-col gap-3 border border-hairline bg-surface p-6"
               >
                 <Badge tone={w.tone}>{w.label}</Badge>
-                <dd className="text-sm leading-6 text-zinc-700">{w.body}</dd>
+                <dd className="text-sm leading-6 text-ink-soft">{w.body}</dd>
               </div>
             ))}
           </dl>
         </div>
       </section>
 
-      <section className="border-b border-zinc-200 bg-white">
+      <section className="border-b border-hairline bg-surface">
         <div className="mx-auto max-w-6xl px-6 py-16 lg:px-10 lg:py-24">
           <SectionHeader
             eyebrow="06 Operating evidence"
@@ -313,17 +313,17 @@ export default function MethodologyPage() {
             {operatingEvidenceCategories.map((o) => (
               <div
                 key={o.label}
-                className="flex flex-col gap-3 border border-zinc-200 bg-white p-6"
+                className="flex flex-col gap-3 border border-hairline bg-surface p-6"
               >
                 <Badge tone={o.tone}>{o.label}</Badge>
-                <dd className="text-sm leading-6 text-zinc-700">{o.body}</dd>
+                <dd className="text-sm leading-6 text-ink-soft">{o.body}</dd>
               </div>
             ))}
           </dl>
         </div>
       </section>
 
-      <section className="border-b border-zinc-200 bg-zinc-50">
+      <section className="border-b border-hairline bg-paper-deep">
         <div className="mx-auto max-w-6xl px-6 py-16 lg:px-10 lg:py-24">
           <SectionHeader
             eyebrow="07 Limitations"
@@ -334,9 +334,9 @@ export default function MethodologyPage() {
             {limitations.map((l, i) => (
               <li
                 key={i}
-                className="flex gap-4 border-t border-zinc-200 pt-4 text-sm leading-6 text-zinc-700"
+                className="flex gap-4 border-t border-hairline pt-4 text-sm leading-6 text-ink-soft"
               >
-                <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-zinc-500">
+                <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted-foreground">
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <span>{l}</span>

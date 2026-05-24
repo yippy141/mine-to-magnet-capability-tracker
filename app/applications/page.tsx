@@ -23,7 +23,7 @@ const sourceById = (id: string) =>
 function Caret() {
   return (
     <svg
-      className="h-4 w-4 flex-none text-zinc-400 transition-transform group-open:rotate-90"
+      className="h-4 w-4 flex-none text-muted-foreground transition-transform group-open:rotate-90"
       viewBox="0 0 20 20"
       fill="none"
       stroke="currentColor"
@@ -37,9 +37,9 @@ function Caret() {
 
 function TextList({ items }: { items: string[] }) {
   return (
-    <ul className="mt-3 space-y-2 text-sm leading-6 text-zinc-700">
+    <ul className="mt-3 space-y-2 text-sm leading-6 text-ink-soft">
       {items.map((item) => (
-        <li key={item} className="border-l-2 border-zinc-200 pl-3">
+        <li key={item} className="border-l-2 border-hairline pl-3">
           {item}
         </li>
       ))}
@@ -49,22 +49,22 @@ function TextList({ items }: { items: string[] }) {
 
 export default function ApplicationsPage() {
   return (
-    <main className="text-zinc-900">
-      <section className="border-b border-zinc-200 bg-white">
+    <main className="text-foreground">
+      <section className="border-b border-hairline bg-surface">
         <div className="mx-auto max-w-6xl px-6 py-20 lg:px-10 lg:py-28">
-          <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-zinc-500">
+          <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted-foreground">
             Applications exposure screen
           </p>
-          <h1 className="mt-6 max-w-4xl text-4xl font-medium leading-[1.1] tracking-tight text-zinc-900 sm:text-5xl">
+          <h1 className="mt-6 max-w-4xl text-4xl font-medium leading-[1.1] tracking-tight text-foreground sm:text-5xl">
             Photonics and AI hardware exposure is broader than chips.
           </h1>
-          <p className="mt-8 max-w-2xl text-lg leading-8 text-zinc-600">
+          <p className="mt-8 max-w-2xl text-lg leading-8 text-ink-soft">
             This first module screens material families that can matter around
             optical links, sensing, motion control, thermal systems, RF
             electronics, and specialized photonic devices. It is intentionally
             not a device-level bill-of-materials audit.
           </p>
-          <div className="mt-10 flex flex-wrap gap-2 font-mono text-[11px] uppercase tracking-[0.22em] text-zinc-500">
+          <div className="mt-10 flex flex-wrap gap-2 font-mono text-[11px] uppercase tracking-[0.22em] text-muted-foreground">
             <span>{applications.length} input families</span>
             <span aria-hidden="true">&middot;</span>
             <span>Exposure screen, not BOM audit</span>
@@ -72,16 +72,16 @@ export default function ApplicationsPage() {
         </div>
       </section>
 
-      <section className="border-b border-zinc-200 bg-zinc-50">
+      <section className="border-b border-hairline bg-paper-deep">
         <div className="mx-auto max-w-6xl px-6 py-10 lg:px-10">
-          <p className="max-w-3xl text-sm leading-6 text-zinc-700">
-            <span className="font-medium text-zinc-900">Caveat:</span>{" "}
+          <p className="max-w-3xl text-sm leading-6 text-ink-soft">
+            <span className="font-medium text-foreground">Caveat:</span>{" "}
             {applicationExposureCaveat}
           </p>
         </div>
       </section>
 
-      <section className="border-b border-zinc-200 bg-white">
+      <section className="border-b border-hairline bg-surface">
         <div className="mx-auto max-w-6xl px-6 py-16 lg:px-10 lg:py-24">
           <SectionHeader
             eyebrow="Initial module"
@@ -89,23 +89,23 @@ export default function ApplicationsPage() {
             lede="Rows flag material families where supply concentration, export-control signaling, specialty processing, or qualification depth could matter. They do not assert universal use across all AI hardware."
           />
 
-          <div className="mt-12 border-t border-zinc-200">
+          <div className="mt-12 border-t border-hairline">
             {applications.map((application) => (
               <details
                 key={application.id}
-                className="group border-b border-zinc-200"
+                className="group border-b border-hairline"
               >
-                <summary className="cursor-pointer px-1 py-7 hover:bg-zinc-50/70">
+                <summary className="cursor-pointer px-1 py-7 hover:bg-paper-deep/70">
                   <div className="grid gap-5 lg:grid-cols-[minmax(0,1.25fr)_minmax(420px,1fr)] lg:items-start">
                     <div className="flex items-start justify-between gap-4">
                       <div className="min-w-0 max-w-2xl">
-                        <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-500">
+                        <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
                           Input family
                         </div>
-                        <h2 className="mt-1.5 text-lg font-medium tracking-tight text-zinc-900">
+                        <h2 className="mt-1.5 text-lg font-medium tracking-tight text-foreground">
                           {application.inputFamily}
                         </h2>
-                        <p className="mt-3 text-sm leading-6 text-zinc-700">
+                        <p className="mt-3 text-sm leading-6 text-ink-soft">
                           {application.exposureMechanism}
                         </p>
                       </div>
@@ -132,7 +132,7 @@ export default function ApplicationsPage() {
                       </div>
                       <div>
                         <FieldLabel>Sources</FieldLabel>
-                        <p className="mt-1.5 font-mono text-[11px] uppercase tracking-[0.18em] text-zinc-500">
+                        <p className="mt-1.5 font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
                           {application.sourceIds.length}
                         </p>
                       </div>
@@ -158,13 +158,13 @@ export default function ApplicationsPage() {
                     </div>
                     <div>
                       <FieldLabel>China / export-control relevance</FieldLabel>
-                      <p className="mt-2 text-sm leading-6 text-zinc-700">
+                      <p className="mt-2 text-sm leading-6 text-ink-soft">
                         {application.chinaExportControlRelevance}
                       </p>
                     </div>
                     <div>
                       <FieldLabel>Caveat</FieldLabel>
-                      <p className="mt-2 text-sm leading-6 text-zinc-700">
+                      <p className="mt-2 text-sm leading-6 text-ink-soft">
                         {application.caveat}
                       </p>
                     </div>
@@ -180,7 +180,7 @@ export default function ApplicationsPage() {
                           return (
                             <li
                               key={claimId}
-                              className="border-l-2 border-zinc-200 pl-3"
+                              className="border-l-2 border-hairline pl-3"
                             >
                               <div className="flex flex-wrap items-center gap-1.5">
                                 <Badge
@@ -199,7 +199,7 @@ export default function ApplicationsPage() {
                                   {claim.claimType}
                                 </Badge>
                               </div>
-                              <p className="mt-2 text-sm leading-6 text-zinc-700">
+                              <p className="mt-2 text-sm leading-6 text-ink-soft">
                                 {claim.text}
                               </p>
                             </li>
@@ -218,13 +218,13 @@ export default function ApplicationsPage() {
                             <li key={sourceId} className="text-sm leading-5">
                               <a
                                 href={source.url}
-                                className="text-zinc-800 underline decoration-zinc-300 underline-offset-2 hover:decoration-zinc-700"
+                                className="text-foreground underline decoration-hairline-strong underline-offset-2 hover:decoration-foreground"
                                 target="_blank"
                                 rel="noreferrer"
                               >
                                 {source.title}
                               </a>
-                              <div className="mt-1 flex flex-wrap items-center gap-1.5 text-[11px] text-zinc-500">
+                              <div className="mt-1 flex flex-wrap items-center gap-1.5 text-[11px] text-muted-foreground">
                                 <span>{source.publisher}</span>
                                 <Badge tone="subtle" size="xs">
                                   {humanize(source.sourceType)}

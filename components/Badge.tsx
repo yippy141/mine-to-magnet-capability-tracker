@@ -10,8 +10,8 @@ export type BadgeTone =
   | "critical";
 
 const toneClasses: Record<BadgeTone, string> = {
-  neutral: "bg-zinc-100 text-zinc-700 ring-zinc-200",
-  subtle: "bg-white text-zinc-600 ring-zinc-200",
+  neutral: "bg-paper-deep text-ink-soft ring-hairline",
+  subtle: "bg-surface text-muted-foreground ring-hairline",
   positive: "bg-emerald-50 text-emerald-800 ring-emerald-200",
   info: "bg-sky-50 text-sky-800 ring-sky-200",
   caution: "bg-amber-50 text-amber-900 ring-amber-200",

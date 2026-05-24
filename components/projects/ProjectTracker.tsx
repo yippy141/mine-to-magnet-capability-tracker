@@ -24,9 +24,9 @@ const evidenceToneByStatus: Record<ProjectOperatingEvidence, BadgeTone> = {
 
 function TextList({ items }: { items: string[] }) {
   return (
-    <ul className="mt-3 space-y-2 text-sm leading-6 text-zinc-700">
+    <ul className="mt-3 space-y-2 text-sm leading-6 text-ink-soft">
       {items.map((item) => (
-        <li key={item} className="border-l-2 border-zinc-200 pl-3">
+        <li key={item} className="border-l-2 border-hairline pl-3">
           {item}
         </li>
       ))}
@@ -37,7 +37,7 @@ function TextList({ items }: { items: string[] }) {
 function Caret() {
   return (
     <svg
-      className="h-4 w-4 flex-none text-zinc-400 transition-transform group-open:rotate-90"
+      className="h-4 w-4 flex-none text-muted-foreground transition-transform group-open:rotate-90"
       viewBox="0 0 20 20"
       fill="none"
       stroke="currentColor"
@@ -51,20 +51,20 @@ function Caret() {
 
 export function ProjectTracker({ projects }: { projects: RareEarthProject[] }) {
   return (
-    <div className="border-t border-zinc-200">
+    <div className="border-t border-hairline">
       {projects.map((project) => (
-        <details key={project.id} className="group border-b border-zinc-200">
-          <summary className="cursor-pointer px-1 py-7 hover:bg-zinc-50/70">
+        <details key={project.id} className="group border-b border-hairline">
+          <summary className="cursor-pointer px-1 py-7 hover:bg-paper-deep/70">
             <div className="grid gap-5 lg:grid-cols-[minmax(0,1.25fr)_minmax(420px,1fr)] lg:items-start">
               <div className="flex items-start justify-between gap-4">
                 <div className="min-w-0 max-w-2xl">
-                  <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-500">
+                  <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
                     {project.company}
                   </div>
-                  <h2 className="mt-1.5 text-lg font-medium tracking-tight text-zinc-900">
+                  <h2 className="mt-1.5 text-lg font-medium tracking-tight text-foreground">
                     {project.name}
                   </h2>
-                  <p className="mt-3 text-sm leading-6 text-zinc-700">
+                  <p className="mt-3 text-sm leading-6 text-ink-soft">
                     {project.currentStatus}
                   </p>
                   <div className="mt-4 flex flex-wrap gap-1.5">
@@ -83,7 +83,7 @@ export function ProjectTracker({ projects }: { projects: RareEarthProject[] }) {
               <div className="grid grid-cols-2 gap-x-5 gap-y-4 sm:grid-cols-3 lg:pr-8">
                 <div>
                   <FieldLabel>Geography</FieldLabel>
-                  <p className="mt-1.5 text-sm leading-5 text-zinc-700">
+                  <p className="mt-1.5 text-sm leading-5 text-ink-soft">
                     {project.geography}
                   </p>
                 </div>
@@ -107,13 +107,13 @@ export function ProjectTracker({ projects }: { projects: RareEarthProject[] }) {
                 </div>
                 <div>
                   <FieldLabel>Claims</FieldLabel>
-                  <p className="mt-1.5 font-mono text-[11px] uppercase tracking-[0.18em] text-zinc-500">
+                  <p className="mt-1.5 font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
                     {project.claimIds.length}
                   </p>
                 </div>
                 <div>
                   <FieldLabel>Sources</FieldLabel>
-                  <p className="mt-1.5 font-mono text-[11px] uppercase tracking-[0.18em] text-zinc-500">
+                  <p className="mt-1.5 font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
                     {project.sourceIds.length}
                   </p>
                 </div>
@@ -126,7 +126,7 @@ export function ProjectTracker({ projects }: { projects: RareEarthProject[] }) {
               {project.announcedCapacity && (
                 <div>
                   <FieldLabel>Announced capacity</FieldLabel>
-                  <p className="mt-2 text-sm leading-6 text-zinc-700">
+                  <p className="mt-2 text-sm leading-6 text-ink-soft">
                     {project.announcedCapacity}
                   </p>
                 </div>
@@ -156,7 +156,7 @@ export function ProjectTracker({ projects }: { projects: RareEarthProject[] }) {
               )}
               <div>
                 <FieldLabel>Caveat</FieldLabel>
-                <p className="mt-2 text-sm leading-6 text-zinc-700">
+                <p className="mt-2 text-sm leading-6 text-ink-soft">
                   {project.caveat}
                 </p>
               </div>
@@ -172,7 +172,7 @@ export function ProjectTracker({ projects }: { projects: RareEarthProject[] }) {
                     return (
                       <li
                         key={claimId}
-                        className="border-l-2 border-zinc-200 pl-3"
+                        className="border-l-2 border-hairline pl-3"
                       >
                         <div className="flex flex-wrap items-center gap-1.5">
                           <Badge
@@ -188,7 +188,7 @@ export function ProjectTracker({ projects }: { projects: RareEarthProject[] }) {
                             {claim.claimType}
                           </Badge>
                         </div>
-                        <p className="mt-2 text-sm leading-6 text-zinc-700">
+                        <p className="mt-2 text-sm leading-6 text-ink-soft">
                           {claim.text}
                         </p>
                       </li>
@@ -207,13 +207,13 @@ export function ProjectTracker({ projects }: { projects: RareEarthProject[] }) {
                       <li key={sourceId} className="text-sm leading-5">
                         <a
                           href={source.url}
-                          className="text-zinc-800 underline decoration-zinc-300 underline-offset-2 hover:decoration-zinc-700"
+                          className="text-foreground underline decoration-hairline-strong underline-offset-2 hover:decoration-foreground"
                           target="_blank"
                           rel="noreferrer"
                         >
                           {source.title}
                         </a>
-                        <div className="mt-1 flex flex-wrap items-center gap-1.5 text-[11px] text-zinc-500">
+                        <div className="mt-1 flex flex-wrap items-center gap-1.5 text-[11px] text-muted-foreground">
                           <span>{source.publisher}</span>
                           <Badge tone="subtle" size="xs">
                             {humanize(source.sourceType)}

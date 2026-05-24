@@ -1,21 +1,49 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #18181b;
+  --color-paper: #f8f5ee;
+  --color-paper-deep: #efeae0;
+  --color-surface: #fdfbf6;
+  --color-foreground: #1c1a16;
+  --color-ink-soft: #3a352d;
+  --color-muted-foreground: #6c6558;
+  --color-hairline: #e4ddcd;
+  --color-hairline-strong: #cfc7b4;
+  --color-accent: #a8412a;
+  --color-accent-soft: #f1d8cf;
+
+  --background: var(--color-paper);
+  --foreground: var(--color-foreground);
 }
 
 @theme inline {
   --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-foreground: var(--color-foreground);
+  --color-paper: var(--color-paper);
+  --color-paper-deep: var(--color-paper-deep);
+  --color-surface: var(--color-surface);
+  --color-ink-soft: var(--color-ink-soft);
+  --color-muted-foreground: var(--color-muted-foreground);
+  --color-hairline: var(--color-hairline);
+  --color-hairline-strong: var(--color-hairline-strong);
+  --color-accent: var(--color-accent);
+  --color-accent-soft: var(--color-accent-soft);
+
+  --font-display: var(--font-source-serif), ui-serif, Georgia, serif;
+  --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  font-family: var(--font-sans);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
 }
 
 details > summary {

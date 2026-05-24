@@ -12,9 +12,9 @@ const secondaryLinks = [
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-zinc-200 bg-zinc-100">
+    <footer className="border-t border-hairline bg-paper-deep">
       <div className="mx-auto max-w-6xl px-6 py-10 lg:px-10">
-        <div className="grid gap-6 text-xs leading-6 text-zinc-500 lg:grid-cols-[2fr_1fr] lg:gap-12">
+        <div className="grid gap-6 text-xs leading-6 text-muted-foreground lg:grid-cols-[2fr_1fr] lg:gap-12">
           <p>
             Mine-to-Magnet Capability Tracker is a public beta and static
             editorial snapshot focused on rare earths and NdFeB permanent
@@ -31,7 +31,7 @@ export function SiteFooter() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className="hover:text-zinc-900"
+                  className="hover:text-foreground"
                 >
                   {link.label}
                 </Link>

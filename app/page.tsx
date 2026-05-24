@@ -90,28 +90,28 @@ export default function Home() {
   const sourceCount = sources.length;
 
   return (
-    <main className="text-zinc-900">
-      <section className="border-b border-zinc-200 bg-white">
+    <main className="text-foreground">
+      <section className="border-b border-hairline bg-surface">
         <div className="mx-auto max-w-6xl px-6 py-20 lg:px-10 lg:py-28">
-          <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-zinc-500">
+          <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted-foreground">
             Editorial intelligence &middot; Rare earths and NdFeB magnets
           </p>
-          <h1 className="mt-6 max-w-4xl text-4xl font-medium leading-[1.05] tracking-tight text-zinc-900 sm:text-5xl lg:text-6xl">
+          <h1 className="mt-6 max-w-4xl text-4xl font-medium leading-[1.05] tracking-tight text-foreground sm:text-5xl lg:text-6xl">
             Rare earths are a processing problem before they are a mining problem.
           </h1>
-          <p className="mt-8 max-w-2xl text-lg leading-8 text-zinc-600 sm:text-xl">
+          <p className="mt-8 max-w-2xl text-lg leading-8 text-ink-soft sm:text-xl">
             China&apos;s position strengthens as the chain moves from ore to
             refined oxides to permanent magnets. This brief tracks where
             non-China capacity is being built, where it remains thin, and why
             process know-how and workforce matter.
           </p>
-          <p className="mt-8 font-mono text-[11px] uppercase tracking-[0.22em] text-zinc-500">
+          <p className="mt-8 font-mono text-[11px] uppercase tracking-[0.22em] text-muted-foreground">
             Public beta &middot; {sourceCount} sources &middot; {conversionCount} claims
           </p>
         </div>
       </section>
 
-      <section className="border-b border-zinc-200 bg-zinc-50">
+      <section className="border-b border-hairline bg-paper-deep">
         <div className="mx-auto max-w-6xl px-6 py-16 lg:px-10 lg:py-24">
           <SectionHeader
             eyebrow="01 Concentration"
@@ -121,60 +121,60 @@ export default function Home() {
           <div className="mt-12 grid gap-6">
             {concentration.map((row) => (
               <div key={row.id} className="grid gap-3 sm:grid-cols-[280px_1fr_auto] sm:items-center sm:gap-6">
-                <div className="text-sm font-medium text-zinc-900">{row.label}</div>
-                <div className="h-3 w-full overflow-hidden rounded-sm bg-zinc-200" aria-hidden="true">
+                <div className="text-sm font-medium text-foreground">{row.label}</div>
+                <div className="h-3 w-full overflow-hidden rounded-sm bg-hairline" aria-hidden="true">
                   <div
-                    className="h-full bg-zinc-900"
+                    className="h-full bg-accent"
                     style={{ width: `${row.value}%` }}
                   />
                 </div>
-                <div className="font-mono text-base tabular-nums text-zinc-900">
+                <div className="font-mono text-base tabular-nums text-foreground">
                   {row.value}%
                 </div>
               </div>
             ))}
           </div>
           {ieaSource && (
-            <p className="mt-10 max-w-2xl font-mono text-[11px] uppercase tracking-[0.22em] text-zinc-500">
+            <p className="mt-10 max-w-2xl font-mono text-[11px] uppercase tracking-[0.22em] text-muted-foreground">
               Source &middot; {ieaSource.publisher} &middot; Rare Earth Elements, 2026 reading of 2024 shares
             </p>
           )}
         </div>
       </section>
 
-      <section className="border-b border-zinc-200 bg-white">
+      <section className="border-b border-hairline bg-surface">
         <div className="mx-auto max-w-6xl px-6 py-16 lg:px-10 lg:py-24">
           <SectionHeader eyebrow="02 Current read" title="Four observations behind this brief." />
-          <ul className="mt-10 grid gap-px overflow-hidden rounded-sm border border-zinc-200 bg-zinc-200 sm:grid-cols-2">
+          <ul className="mt-10 grid gap-px overflow-hidden rounded-sm border border-hairline bg-hairline sm:grid-cols-2">
             {currentRead.map((item, i) => (
-              <li key={i} className="bg-white p-6 sm:p-7">
-                <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-zinc-500">
+              <li key={i} className="bg-surface p-6 sm:p-7">
+                <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted-foreground">
                   {String(i + 1).padStart(2, "0")}
                 </div>
-                <p className="mt-4 text-sm leading-6 text-zinc-700">{item}</p>
+                <p className="mt-4 text-sm leading-6 text-ink-soft">{item}</p>
               </li>
             ))}
           </ul>
         </div>
       </section>
 
-      <section className="border-b border-zinc-200 bg-zinc-50">
+      <section className="border-b border-hairline bg-paper-deep">
         <div className="mx-auto max-w-6xl px-6 py-16 lg:px-10 lg:py-24">
           <SectionHeader
             eyebrow="03 Project-stage snapshot"
             title="Where the curated facilities sit today."
             lede={`A count of the ${projects.length} projects in the tracker, grouped by their public operating evidence.`}
           />
-          <div className="mt-12 grid gap-px overflow-hidden rounded-sm border border-zinc-200 bg-zinc-200 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-12 grid gap-px overflow-hidden rounded-sm border border-hairline bg-hairline sm:grid-cols-2 lg:grid-cols-4">
             {stageCounts.map((bucket) => (
-              <div key={bucket.id} className="bg-white p-6 sm:p-7">
-                <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-zinc-500">
+              <div key={bucket.id} className="bg-surface p-6 sm:p-7">
+                <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted-foreground">
                   {bucket.title}
                 </div>
-                <div className="mt-4 text-4xl font-medium tabular-nums tracking-tight text-zinc-900">
+                <div className="mt-4 text-4xl font-medium tabular-nums tracking-tight text-foreground">
                   {bucket.count}
                 </div>
-                <p className="mt-3 text-sm leading-6 text-zinc-600">
+                <p className="mt-3 text-sm leading-6 text-ink-soft">
                   {bucket.description}
                 </p>
               </div>
@@ -183,7 +183,7 @@ export default function Home() {
           <div className="mt-10">
             <Link
               href="/projects"
-              className="font-mono text-[11px] uppercase tracking-[0.22em] text-zinc-900 underline-offset-4 hover:underline"
+              className="font-mono text-[11px] uppercase tracking-[0.22em] text-foreground underline-offset-4 hover:underline"
             >
               See the project tracker &rarr;
             </Link>
@@ -191,7 +191,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="border-b border-zinc-200 bg-white">
+      <section className="border-b border-hairline bg-surface">
         <div className="mx-auto max-w-6xl px-6 py-16 lg:px-10 lg:py-24">
           <SectionHeader
             eyebrow="04 Workforce and process know-how"
@@ -201,13 +201,13 @@ export default function Home() {
           <div className="mt-10 flex flex-wrap gap-x-6 gap-y-3">
             <Link
               href="/workforce"
-              className="font-mono text-[11px] uppercase tracking-[0.22em] text-zinc-900 underline-offset-4 hover:underline"
+              className="font-mono text-[11px] uppercase tracking-[0.22em] text-foreground underline-offset-4 hover:underline"
             >
               Workforce view &rarr;
             </Link>
             <Link
               href="/chain"
-              className="font-mono text-[11px] uppercase tracking-[0.22em] text-zinc-900 underline-offset-4 hover:underline"
+              className="font-mono text-[11px] uppercase tracking-[0.22em] text-foreground underline-offset-4 hover:underline"
             >
               Mine-to-magnet chain &rarr;
             </Link>
@@ -215,7 +215,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="border-b border-zinc-200 bg-zinc-50">
+      <section className="border-b border-hairline bg-paper-deep">
         <div className="mx-auto max-w-6xl px-6 py-16 lg:px-10 lg:py-24">
           <SectionHeader
             eyebrow="05 What to watch"
@@ -225,35 +225,35 @@ export default function Home() {
             {watchPoints.map((point, i) => (
               <li
                 key={i}
-                className="grid gap-3 border-t border-zinc-200 pt-4 sm:grid-cols-[60px_1fr] sm:gap-6"
+                className="grid gap-3 border-t border-hairline pt-4 sm:grid-cols-[60px_1fr] sm:gap-6"
               >
-                <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-zinc-500">
+                <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted-foreground">
                   {String(i + 1).padStart(2, "0")}
                 </div>
-                <p className="text-sm leading-6 text-zinc-700">{point}</p>
+                <p className="text-sm leading-6 text-ink-soft">{point}</p>
               </li>
             ))}
           </ol>
         </div>
       </section>
 
-      <section className="border-b border-zinc-200 bg-white">
+      <section className="border-b border-hairline bg-surface">
         <div className="mx-auto max-w-6xl px-6 py-16 lg:px-10 lg:py-24">
           <SectionHeader
             eyebrow="06 Evidence room"
             title="Where the underlying tracker lives."
           />
-          <div className="mt-12 grid gap-px overflow-hidden rounded-sm border border-zinc-200 bg-zinc-200 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-12 grid gap-px overflow-hidden rounded-sm border border-hairline bg-hairline sm:grid-cols-2 lg:grid-cols-3">
             {evidenceRoom.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
-                className="group bg-white p-6 transition-colors hover:bg-zinc-50 sm:p-7"
+                className="group bg-surface p-6 transition-colors hover:bg-paper-deep sm:p-7"
               >
-                <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-zinc-500">
+                <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted-foreground">
                   {link.label}
                 </div>
-                <p className="mt-3 text-sm leading-6 text-zinc-700 group-hover:text-zinc-900">
+                <p className="mt-3 text-sm leading-6 text-ink-soft group-hover:text-foreground">
                   {link.note}
                 </p>
               </Link>

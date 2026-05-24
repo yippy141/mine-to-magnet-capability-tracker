@@ -17,23 +17,23 @@ const operatingCount = projects.filter((project) =>
 
 export default function ProjectsPage() {
   return (
-    <main className="text-zinc-900">
-      <section className="border-b border-zinc-200 bg-white">
+    <main className="text-foreground">
+      <section className="border-b border-hairline bg-surface">
         <div className="mx-auto max-w-6xl px-6 py-20 lg:px-10 lg:py-28">
-          <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-zinc-500">
+          <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted-foreground">
             Project and facility tracker
           </p>
-          <h1 className="mt-6 max-w-4xl text-4xl font-medium leading-[1.1] tracking-tight text-zinc-900 sm:text-5xl">
+          <h1 className="mt-6 max-w-4xl text-4xl font-medium leading-[1.1] tracking-tight text-foreground sm:text-5xl">
             Where rare-earth capacity is supposed to become physical.
           </h1>
-          <p className="mt-8 max-w-2xl text-lg leading-8 text-zinc-600">
+          <p className="mt-8 max-w-2xl text-lg leading-8 text-ink-soft">
             This tracker follows a small set of mine, processing, separation,
             recycling, and magnet facilities with primary company or government
             sources. It separates operating evidence from announced capacity,
             because a project can be strategically important before it is
             producing at scale.
           </p>
-          <div className="mt-10 flex flex-wrap gap-2 font-mono text-[11px] uppercase tracking-[0.22em] text-zinc-500">
+          <div className="mt-10 flex flex-wrap gap-2 font-mono text-[11px] uppercase tracking-[0.22em] text-muted-foreground">
             <span>{projects.length} entries</span>
             <span aria-hidden="true">&middot;</span>
             <span>{operatingCount} with operating or mixed evidence</span>
@@ -41,7 +41,7 @@ export default function ProjectsPage() {
         </div>
       </section>
 
-      <section className="border-b border-zinc-200 bg-white">
+      <section className="border-b border-hairline bg-surface">
         <div className="mx-auto max-w-6xl px-6 py-16 lg:px-10 lg:py-24">
           <SectionHeader
             eyebrow="Curated facilities"

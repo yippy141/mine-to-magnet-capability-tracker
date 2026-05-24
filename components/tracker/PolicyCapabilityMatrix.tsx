@@ -41,7 +41,7 @@ function Caret({ className = "" }: { className?: string }) {
   return (
     <svg
       className={
-        "h-4 w-4 flex-none text-zinc-400 transition-transform group-open:rotate-90 " +
+        "h-4 w-4 flex-none text-muted-foreground transition-transform group-open:rotate-90 " +
         className
       }
       viewBox="0 0 20 20"
@@ -66,7 +66,7 @@ function LabeledBadge({
 }) {
   return (
     <div className="flex flex-col gap-1">
-      <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-400">
+      <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
         {label}
       </span>
       <Badge tone={tone}>{children}</Badge>
@@ -76,9 +76,9 @@ function LabeledBadge({
 
 function TextList({ items }: { items: string[] }) {
   return (
-    <ul className="mt-3 space-y-2 text-sm leading-6 text-zinc-700">
+    <ul className="mt-3 space-y-2 text-sm leading-6 text-ink-soft">
       {items.map((item) => (
-        <li key={item} className="border-l-2 border-zinc-200 pl-3">
+        <li key={item} className="border-l-2 border-hairline pl-3">
           {item}
         </li>
       ))}
@@ -98,31 +98,31 @@ export function PolicyCapabilityMatrix({
   sectionNumber?: string;
 }) {
   return (
-    <section id="matrix" className="border-b border-zinc-200 bg-white">
+    <section id="matrix" className="border-b border-hairline bg-surface">
       <div className="mx-auto max-w-6xl px-6 py-16 lg:px-10 lg:py-24">
         <SectionHeader
           eyebrow={`${sectionNumber} Policy-to-capability matrix`}
           title="What each initiative claims, and the capabilities it would need to deliver."
           lede="Each row pairs an announced instrument with the capability diagnosis, evidence to monitor, workforce mechanism, and public evidence now available. Tap a row to expand."
         />
-        <div className="mt-12 border-t border-zinc-200">
+        <div className="mt-12 border-t border-hairline">
           {orderedAssessments.map((a) => {
             const init = initiativeById(a.initiativeId);
             if (!init) return null;
             const displayedStages = a.stageIds.slice(0, 3);
             return (
-              <details key={a.id} className="group border-b border-zinc-200">
-                <summary className="relative cursor-pointer px-1 py-7 hover:bg-zinc-50/60">
+              <details key={a.id} className="group border-b border-hairline">
+                <summary className="relative cursor-pointer px-1 py-7 hover:bg-paper-deep/60">
                   <div className="grid gap-6 lg:grid-cols-[minmax(0,1.35fr)_minmax(420px,1fr)] lg:items-start">
                     <div className="flex items-start justify-between gap-4">
                       <div className="min-w-0 max-w-2xl">
-                        <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-500">
+                        <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
                           {humanize(init.category)}
                         </div>
-                        <div className="mt-1.5 text-lg font-medium tracking-tight text-zinc-900">
+                        <div className="mt-1.5 text-lg font-medium tracking-tight text-foreground">
                           {init.name}
                         </div>
-                        <p className="mt-3 text-sm leading-6 text-zinc-700">
+                        <p className="mt-3 text-sm leading-6 text-ink-soft">
                           {a.diagnosis}
                         </p>
                         <div className="mt-4 flex flex-wrap gap-1.5">
@@ -174,11 +174,11 @@ export function PolicyCapabilityMatrix({
                   <div className="space-y-6">
                     <div>
                       <FieldLabel>Summary</FieldLabel>
-                      <p className="mt-2 text-sm leading-6 text-zinc-700">
+                      <p className="mt-2 text-sm leading-6 text-ink-soft">
                         {init.summary}
                       </p>
-                      <p className="mt-3 text-sm leading-6 text-zinc-700">
-                        <span className="font-medium text-zinc-900">
+                      <p className="mt-3 text-sm leading-6 text-ink-soft">
+                        <span className="font-medium text-foreground">
                           Claimed outcome:
                         </span>{" "}
                         {a.claimedOutcome}
@@ -213,7 +213,7 @@ export function PolicyCapabilityMatrix({
                     </div>
                     <div>
                       <FieldLabel>Risk note</FieldLabel>
-                      <p className="mt-2 text-sm leading-6 text-zinc-700">
+                      <p className="mt-2 text-sm leading-6 text-ink-soft">
                         {a.riskNote}
                       </p>
                     </div>
@@ -230,7 +230,7 @@ export function PolicyCapabilityMatrix({
                     {a.counterargument && (
                       <div>
                         <FieldLabel>Counterargument</FieldLabel>
-                        <p className="mt-2 text-sm leading-6 text-zinc-700">
+                        <p className="mt-2 text-sm leading-6 text-ink-soft">
                           {a.counterargument}
                         </p>
                       </div>
@@ -251,7 +251,7 @@ export function PolicyCapabilityMatrix({
                             return (
                               <li
                                 key={cid}
-                                className="border-l-2 border-zinc-200 pl-3"
+                                className="border-l-2 border-hairline pl-3"
                               >
                                 <div className="flex flex-wrap items-center gap-1.5">
                                   <Badge
@@ -270,7 +270,7 @@ export function PolicyCapabilityMatrix({
                                     {c.confidence}
                                   </Badge>
                                 </div>
-                                <p className="mt-2 text-sm leading-6 text-zinc-700">
+                                <p className="mt-2 text-sm leading-6 text-ink-soft">
                                   {c.text}
                                 </p>
                               </li>
@@ -290,13 +290,13 @@ export function PolicyCapabilityMatrix({
                               <li key={sid} className="text-sm leading-5">
                                 <a
                                   href={s.url}
-                                  className="text-zinc-800 underline decoration-zinc-300 underline-offset-2 hover:decoration-zinc-700"
+                                  className="text-foreground underline decoration-hairline-strong underline-offset-2 hover:decoration-foreground"
                                   target="_blank"
                                   rel="noreferrer"
                                 >
                                   {s.title}
                                 </a>
-                                <div className="mt-1 flex flex-wrap items-center gap-1.5 text-[11px] text-zinc-500">
+                                <div className="mt-1 flex flex-wrap items-center gap-1.5 text-[11px] text-muted-foreground">
                                   <span>{s.publisher}</span>
                                   <Badge tone="subtle" size="xs">
                                     {humanize(s.sourceType)}

@@ -64,21 +64,21 @@ const groupedSources = sourceTypeOrder
 
 export default function SourcesPage() {
   return (
-    <main className="text-zinc-900">
-      <section className="border-b border-zinc-200 bg-white">
+    <main className="text-foreground">
+      <section className="border-b border-hairline bg-surface">
         <div className="mx-auto max-w-6xl px-6 py-20 lg:px-10 lg:py-28">
-          <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-zinc-500">
+          <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted-foreground">
             Source register
           </p>
-          <h1 className="mt-6 max-w-3xl text-4xl font-medium leading-[1.1] tracking-tight text-zinc-900 sm:text-5xl">
+          <h1 className="mt-6 max-w-3xl text-4xl font-medium leading-[1.1] tracking-tight text-foreground sm:text-5xl">
             What every claim in this tracker leans on.
           </h1>
-          <p className="mt-8 max-w-2xl text-lg leading-8 text-zinc-600">
+          <p className="mt-8 max-w-2xl text-lg leading-8 text-ink-soft">
             Sources are grouped by type and labeled with confidence. Official
             existence, announced funding, and operating capacity are treated as
             separate evidence states.
           </p>
-          <div className="mt-10 flex flex-wrap gap-2 font-mono text-[11px] uppercase tracking-[0.22em] text-zinc-500">
+          <div className="mt-10 flex flex-wrap gap-2 font-mono text-[11px] uppercase tracking-[0.22em] text-muted-foreground">
             <span>{sources.length} sources</span>
             <span aria-hidden="true">&middot;</span>
             <span>{groupedSources.length} types</span>
@@ -90,8 +90,8 @@ export default function SourcesPage() {
         <section
           key={group.type}
           className={
-            "border-b border-zinc-200 " +
-            (idx % 2 === 0 ? "bg-zinc-50" : "bg-white")
+            "border-b border-hairline " +
+            (idx % 2 === 0 ? "bg-paper-deep" : "bg-surface")
           }
         >
           <div className="mx-auto max-w-6xl px-6 py-16 lg:px-10 lg:py-20">
@@ -104,7 +104,7 @@ export default function SourcesPage() {
               title={sourceTypeLabel[group.type]}
               lede={sourceTypeBlurb[group.type]}
             />
-            <div className="mt-4 font-mono text-[11px] uppercase tracking-[0.22em] text-zinc-500">
+            <div className="mt-4 font-mono text-[11px] uppercase tracking-[0.22em] text-muted-foreground">
               {group.items.length} source
               {group.items.length === 1 ? "" : "s"}
             </div>
@@ -112,19 +112,19 @@ export default function SourcesPage() {
               {group.items.map((s) => (
                 <li
                   key={s.id}
-                  className="flex flex-col gap-4 border border-zinc-200 bg-white p-6"
+                  className="flex flex-col gap-4 border border-hairline bg-surface p-6"
                 >
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div className="min-w-0 flex-1">
                       <a
                         href={s.url}
-                        className="text-base font-medium tracking-tight text-zinc-900 underline decoration-zinc-300 underline-offset-2 hover:decoration-zinc-700"
+                        className="text-base font-medium tracking-tight text-foreground underline decoration-hairline-strong underline-offset-2 hover:decoration-foreground"
                         target="_blank"
                         rel="noreferrer"
                       >
                         {s.title}
                       </a>
-                      <div className="mt-1 text-sm text-zinc-600">
+                      <div className="mt-1 text-sm text-ink-soft">
                         {s.publisher}
                       </div>
                     </div>
@@ -138,7 +138,7 @@ export default function SourcesPage() {
                     </div>
                   </div>
 
-                  <div className="flex flex-wrap gap-x-6 gap-y-2 font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-500">
+                  <div className="flex flex-wrap gap-x-6 gap-y-2 font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
                     {s.datePublished && (
                       <span>Published {s.datePublished}</span>
                     )}
@@ -148,7 +148,7 @@ export default function SourcesPage() {
                   {(s.geography?.length ||
                     s.minerals?.length ||
                     s.stages?.length) && (
-                    <div className="space-y-3 border-t border-zinc-100 pt-4">
+                    <div className="space-y-3 border-t border-hairline pt-4">
                       {s.geography && s.geography.length > 0 && (
                         <div>
                           <FieldLabel>Geography</FieldLabel>
@@ -192,9 +192,9 @@ export default function SourcesPage() {
                   )}
 
                   {s.notes && (
-                    <div className="border-t border-zinc-100 pt-4">
+                    <div className="border-t border-hairline pt-4">
                       <FieldLabel>Notes</FieldLabel>
-                      <p className="mt-1.5 text-sm leading-6 text-zinc-600">
+                      <p className="mt-1.5 text-sm leading-6 text-ink-soft">
                         {s.notes}
                       </p>
                     </div>
