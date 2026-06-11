@@ -45,3 +45,10 @@ Do not expand to all critical minerals unless explicitly asked.
 3. How to test it
 4. Risks or TODOs
 5. Suggested commit message
+
+## Environment limits
+Your sandbox cannot fetch Google Fonts or other external assets at build
+time. This is a sandbox limitation, not a bug in this repo. Never remove,
+replace, or work around next/font or any font loading to make your local
+build pass. If the build fails only on font fetching, note it in your
+review notes and rely on the Vercel preview build as the real test.
