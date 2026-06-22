@@ -130,7 +130,7 @@ export default function Home() {
           <SectionHeader
             eyebrow="03 Project-stage snapshot"
             title="Curated projects against six chain steps."
-            lede={`Rows are the ${projects.length} curated projects; columns are six chain steps. Cell status is the project's overall operating evidence, which loses per-stage nuance for mixed projects; the legend flags this.`}
+            lede={`Rows are the ${projects.length} curated projects; columns are six chain steps. Cells show only stage coverage; project-wide operating evidence is labeled separately and is not inferred per stage.`}
           />
           <div className="mt-12">
             <ProjectStageGrid projects={projects} />

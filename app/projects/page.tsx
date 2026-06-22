@@ -45,7 +45,7 @@ export default function ProjectsPage() {
           <SectionHeader
             eyebrow="01 Project-stage grid"
             title="Curated projects against six chain steps."
-            lede="Rows are curated projects; columns are six chain steps. Cell status is the project's overall operating evidence; a project with mixed evidence reads as Operating in every present cell, which loses per-stage nuance. The expanded tracker below carries stage-by-stage context."
+            lede="Rows are curated projects; columns are six chain steps. Cells show only whether a project touches that step. Project-wide operating evidence is labeled separately in each row and is not inferred per stage."
           />
           <div className="mt-12">
             <ProjectStageGrid projects={projects} />
