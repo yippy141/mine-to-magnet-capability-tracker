@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-06-21T00:00:00Z",
+  "title": "Design System: Rare Earth Readiness",
+  "authorityOrder": "CONSTITUTION > PRODUCT.md > DESIGN.md > .impeccable/design.json",
+  "extensions": {
+    "colorMeta": {
+      "oxblood":           { "role": "primary",   "displayName": "Oxblood",           "canonical": "#7E2B22", "tonalRamp": ["#1f0b08", "#3d1610", "#5c2119", "#7E2B22", "#9f4a3a", "#b96d5e", "#d49585", "#ecc1b6"] },
+      "oxblood-soft":      { "role": "primary",   "displayName": "Oxblood Soft",      "canonical": "#A6463B", "tonalRamp": ["#2a120f", "#4d221c", "#72332b", "#A6463B", "#bd6a5e", "#d49185", "#e7b8af", "#f4ddd9"] },
+      "tide":              { "role": "secondary", "displayName": "Tide",              "canonical": "#356B66", "tonalRamp": ["#0e1c1b", "#1a3230", "#254845", "#356B66", "#4a8a85", "#6eaaa5", "#98c8c4", "#c4e4e2"] },
+      "sonar":             { "role": "secondary", "displayName": "Sonar",             "canonical": "#4FB3BF", "tonalRamp": ["#0f2a2e", "#1c4d54", "#2a717a", "#3895a0", "#4FB3BF", "#78c6cf", "#a2d8df", "#ceeaef"] },
+      "confidence-high":   { "role": "tertiary",  "displayName": "Confidence High",   "canonical": "#2F5D4A", "tonalRamp": ["#0c1812", "#172e24", "#214436", "#2F5D4A", "#3f7d65", "#5e9d82", "#88bda4", "#b8dccb"] },
+      "confidence-medium": { "role": "tertiary",  "displayName": "Confidence Medium", "canonical": "#9A6B27", "tonalRamp": ["#261a09", "#4c3413", "#724f1d", "#9A6B27", "#b38a42", "#cbaa6a", "#dfc998", "#f0e3c4"] },
+      "confidence-low":    { "role": "tertiary",  "displayName": "Confidence Low",    "canonical": "#6B6258", "tonalRamp": ["#1c1916", "#37332d", "#524c44", "#6B6258", "#857e73", "#a09a90", "#bcb8b0", "#d9d6d0"] },
+      "ink":               { "role": "neutral",   "displayName": "Ink",               "canonical": "#1E1A16", "tonalRamp": ["#1E1A16", "#342f2a", "#4b453e", "#625c54", "#7a746b", "#948e86", "#b0aaa3", "#cdc8c2"] },
+      "ink-2":             { "role": "neutral",   "displayName": "Ink 2",             "canonical": "#5A5249", "tonalRamp": ["#1E1A16", "#342f2a", "#4b453e", "#5A5249", "#7a746b", "#948e86", "#b0aaa3", "#cdc8c2"] },
+      "paper":             { "role": "neutral",   "displayName": "Paper",             "canonical": "#F4F0E6", "tonalRamp": ["#4a4538", "#6b6455", "#8c8472", "#ada48f", "#c8bfab", "#ddd6c5", "#ece6d6", "#F4F0E6"] },
+      "paper-2":           { "role": "neutral",   "displayName": "Paper 2",           "canonical": "#ECE7D9", "tonalRamp": ["#4a4538", "#6b6455", "#8c8472", "#ada48f", "#c8bfab", "#ddd6c5", "#ECE7D9", "#f5f1e8"] },
+      "rule":              { "role": "neutral",   "displayName": "Rule",              "canonical": "#D8D1BE", "tonalRamp": ["#4a4538", "#6b6455", "#8c8472", "#ada48f", "#c8bfab", "#D8D1BE", "#e8e2d2", "#f4f0e6"] },
+      "deep-water":        { "role": "neutral",   "displayName": "Abyss",             "canonical": "#07100F", "tonalRamp": ["#07100F", "#0C1A17", "#132824", "#1C3832", "#2a4e47", "#3e685f", "#5a8479", "#7ea098"] },
+      "deep-water-2":      { "role": "neutral",   "displayName": "Abyss Panel",       "canonical": "#0C1A17", "tonalRamp": ["#07100F", "#0C1A17", "#132824", "#1C3832", "#2a4e47", "#3e685f", "#5a8479", "#7ea098"] },
+      "deep-water-ink":    { "role": "neutral",   "displayName": "Deep Water Ink",    "canonical": "#EDEFEA", "tonalRamp": ["#5a6460", "#748078", "#8e9a92", "#a8b4ac", "#c2ccc6", "#d8e0dc", "#EDEFEA", "#f5f7f4"] },
+      "deep-water-muted":  { "role": "neutral",   "displayName": "Deep Water Muted",  "canonical": "#9DB0A8", "tonalRamp": ["#2a3834", "#3e524c", "#546c64", "#6c867e", "#859e96", "#9DB0A8", "#b8c8c2", "#d5e0dc"] },
+      "deep-water-rule":   { "role": "neutral",   "displayName": "Deep Water Rule",   "canonical": "#1C2B27", "tonalRamp": ["#07100F", "#0e1c18", "#152621", "#1C2B27", "#2a3e38", "#3e564e", "#5a7068", "#7a8e86"] }
+    },
+    "typographyMeta": {
+      "display":  { "displayName": "Display",  "purpose": "Page-level headlines only. Newsreader. One per page." },
+      "headline": { "displayName": "Headline", "purpose": "Section titles. Newsreader. Introduces a new analytical block." },
+      "title":    { "displayName": "Title",    "purpose": "Card headings, article titles, disclosure summaries. IBM Plex Sans." },
+      "body":     { "displayName": "Body",     "purpose": "Narrative text, claim descriptions, analytical prose. Newsreader. 18px, line-height 1.65. Cap at 65-75ch." },
+      "label":    { "displayName": "Label",    "purpose": "Eyebrow labels, badge text, dates, counts, filter chips. IBM Plex Mono. The evidence voice." }
+    },
+    "shadows": [],
+    "motion": [
+      { "name": "ease-tidal",    "value": "cubic-bezier(0.22, 1, 0.36, 1)", "purpose": "Homepage ambient motion. Slow, tidal, intentional. 400-900ms." },
+      { "name": "ease-feedback", "value": "cubic-bezier(0.4, 0, 0.2, 1)",   "purpose": "UI feedback transitions. 150-250ms." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Confidence Badge (High)",
+      "kind": "chip",
+      "refersTo": "badge-confidence-high",
+      "description": "Read-only evidence indicator for high-confidence claims.",
+      "html": "<span class=\"ds-badge ds-badge-high\">HIGH</span>",
+      "css": ".ds-badge { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 14px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.04em; padding: 2px 8px; border-radius: 2px; white-space: nowrap; box-shadow: inset 0 0 0 1px currentColor; } .ds-badge-high { background: #ecfdf5; color: #2F5D4A; box-shadow: inset 0 0 0 1px #a7d8c0; }"
+    },
+    {
+      "name": "Confidence Badge (Medium)",
+      "kind": "chip",
+      "refersTo": "badge-confidence-medium",
+      "description": "Read-only evidence indicator for medium-confidence claims.",
+      "html": "<span class=\"ds-badge ds-badge-medium\">MEDIUM</span>",
+      "css": ".ds-badge { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 14px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.04em; padding: 2px 8px; border-radius: 2px; white-space: nowrap; } .ds-badge-medium { background: #fffbeb; color: #9A6B27; box-shadow: inset 0 0 0 1px #e0c78a; }"
+    },
+    {
+      "name": "Confidence Badge (Low)",
+      "kind": "chip",
+      "refersTo": "badge-confidence-low",
+      "description": "Read-only evidence indicator for low-confidence claims.",
+      "html": "<span class=\"ds-badge ds-badge-low\">LOW</span>",
+      "css": ".ds-badge { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 14px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.04em; padding: 2px 8px; border-radius: 2px; white-space: nowrap; } .ds-badge-low { background: #f5f5f0; color: #6B6258; box-shadow: inset 0 0 0 1px #bcb8b0; }"
+    },
+    {
+      "name": "Risk Badge",
+      "kind": "chip",
+      "refersTo": "badge-risk",
+      "description": "Read-only indicator for critical-risk states.",
+      "html": "<span class=\"ds-badge ds-badge-risk\">HIGH RISK</span>",
+      "css": ".ds-badge { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 14px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.04em; padding: 2px 8px; border-radius: 2px; white-space: nowrap; } .ds-badge-risk { background: #fef2f2; color: #7E2B22; box-shadow: inset 0 0 0 1px #d49585; }"
+    },
+    {
+      "name": "Filter Chip",
+      "kind": "chip",
+      "refersTo": "filter-chip",
+      "description": "Toggle control for filtering projects, sources, and data views.",
+      "html": "<button class=\"ds-filter\">Mining</button><button class=\"ds-filter ds-filter-active\">Separation</button>",
+      "css": ".ds-filter { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 14px; font-weight: 500; padding: 4px 12px; border-radius: 2px; border: 1px solid #D8D1BE; background: #F4F0E6; color: #5A5249; cursor: pointer; transition: border-color 0.15s, color 0.15s, background 0.15s; margin-right: 6px; } .ds-filter:hover { border-color: #5A5249; color: #1E1A16; } .ds-filter-active { background: #1E1A16; color: #F4F0E6; border-color: #1E1A16; } .ds-filter:focus-visible { outline: 2px solid #7E2B22; outline-offset: 2px; }"
+    },
+    {
+      "name": "Navigation Link",
+      "kind": "nav",
+      "refersTo": null,
+      "description": "Header navigation item. IBM Plex Sans, medium weight, muted default.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\" class=\"ds-nav-link\">Brief</a><a href=\"#\" class=\"ds-nav-link\">Tracker</a><a href=\"#\" class=\"ds-nav-link ds-nav-active\">Projects</a></nav>",
+      "css": ".ds-nav { display: flex; gap: 24px; } .ds-nav-link { font-family: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif; font-size: 14px; font-weight: 500; color: #5A5249; text-decoration: none; transition: color 0.15s; } .ds-nav-link:hover { color: #1E1A16; } .ds-nav-active { color: #1E1A16; } .ds-nav-link:focus-visible { outline: 2px solid #7E2B22; outline-offset: 2px; }"
+    },
+    {
+      "name": "In-page CTA",
+      "kind": "button",
+      "refersTo": null,
+      "description": "Underline-styled link with rule-colored decoration, hover shifts to oxblood.",
+      "html": "<a href=\"#\" class=\"ds-cta\">View the readiness tracker <span class=\"ds-cta-arrow\">&rarr;</span></a>",
+      "css": ".ds-cta { font-family: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif; font-size: 16px; font-weight: 500; color: #1E1A16; text-decoration: underline; text-decoration-color: #D8D1BE; text-underline-offset: 6px; text-decoration-thickness: 2px; transition: text-decoration-color 0.15s; } .ds-cta:hover { text-decoration-color: #7E2B22; } .ds-cta-arrow { margin-left: 4px; } .ds-cta:focus-visible { outline: 2px solid #7E2B22; outline-offset: 4px; }"
+    },
+    {
+      "name": "Search Input",
+      "kind": "input",
+      "refersTo": null,
+      "description": "Search field. Barely rounded, hairline border, focus darkens border.",
+      "html": "<input type=\"search\" class=\"ds-search\" placeholder=\"Search sources...\" />",
+      "css": ".ds-search { font-family: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif; font-size: 15px; padding: 8px 12px; border: 1px solid #D8D1BE; border-radius: 4px; background: #F4F0E6; color: #1E1A16; width: 100%; transition: border-color 0.15s; } .ds-search::placeholder { color: #5A5249; } .ds-search:focus { border-color: #1E1A16; outline: none; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Analyst's Dossier",
+    "overview": "Two registers sit on top of each other and never blur.\n\nThe reading room is where analysis lives: warm archival paper, an editorial serif carrying the argument, mono type marking the evidence, hairline rules for structure. This register governs the tracker, projects, applications, workforce, and sources pages. Every element earns its place through evidence, not decoration. The interface is calm when scanning and dense when drilling. It rewards the reader who stays, without punishing the one who skims.\n\nThe deep water is where atmosphere and personality live: an oceanic near-black surface, the homepage front door, the single place where motion and presence are permitted. The homepage carries the product thesis, the signature stage-heat-strip exhibit, and a current-read briefing. It is brand-forward and portfolio-grade. It is also the only surface where ambient motion (slow, tidal, 400-900ms) is allowed.",
+    "keyCharacteristics": [
+      "Two explicit registers (reading room, deep water) with no blending",
+      "Serif-driven editorial hierarchy: Newsreader carries analysis, IBM Plex Mono carries provenance",
+      "Evidence is native: source attribution, confidence badges, and dated claims are first-class UI elements",
+      "Flat by default: depth from tonal layering and hairline rules, never shadows",
+      "Supply-chain color is functional, never decorative: every accent maps to a data concept",
+      "Printable: the briefing page renders cleanly on letter-size paper"
+    ],
+    "rules": [
+      { "name": "The Functional Color Rule", "body": "Every accent color maps to a data concept (confidence level, risk rating, evidence status, supply-chain stage). Never use oxblood, tide, confidence-high, confidence-medium, or confidence-low for decoration. If a color appears without a data reason, remove it.", "section": "colors" },
+      { "name": "The Register Boundary Rule", "body": "Sonar (#4FB3BF) is deep-water only. Paper/ink tokens do not appear on deep-water surfaces. Deep-water tokens do not appear in reading-room pages. The homepage is the boundary; it lives in deep water.", "section": "colors" },
+      { "name": "The One Accent Rule", "body": "Oxblood is the only sharp accent. It never competes with a second saturated color on the same surface. If two saturated colors appear simultaneously (other than in a badge or data visualization), one is wrong.", "section": "colors" },
+      { "name": "The Separate Dimensions Rule", "body": "Four semantic dimensions stay distinct and are never collapsed into one signal: confidence, evidence or claim status, operating status, and risk. A single color token does not simultaneously assert high confidence, operational status, and low risk. Each dimension carries an explicit text label and is never communicated by color alone.", "section": "colors" },
+      { "name": "The Three Voices Rule", "body": "Newsreader is for reading (analysis, headlines, body copy). IBM Plex Sans is for chrome (buttons, navigation, card titles, metadata labels). IBM Plex Mono is for evidence (source IDs, confidence, dates, status tags, badge text). Never use mono for body copy. Never use serif for buttons or navigation. Never use sans for evidence apparatus. Newsreader is the default analytical voice, but dense tables, compact product descriptions, controls, and other interfaces where serif body text reduces scanability may use IBM Plex Sans.", "section": "typography" },
+      { "name": "The Single-Eyebrow Rule", "body": "Each section gets at most one eyebrow label (mono, with an oxblood accent line when appropriate). Sections without a natural label get none. Eyebrows are not mandatory scaffolding.", "section": "typography" },
+      { "name": "The No-Shadow Rule", "body": "Shadows are prohibited on cards, sections, and containers in both registers. If an element needs to stand out, use a border, a background shift, or typographic weight. The one exception: print styles may add a faint shadow for separation where tonal alternation is lost on paper.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do use Newsreader as the default voice for analytical text: headlines, body copy, claim descriptions. IBM Plex Sans may carry dense tables, compact product descriptions, controls, and other interfaces where serif text reduces scanability.",
+      "Do use IBM Plex Mono exclusively for evidence apparatus: source IDs, confidence labels, dates, badge text, status tags. When a reader sees mono, they know they are looking at the machinery.",
+      "Do use oxblood (#7E2B22) only as a visual anchor: the eyebrow accent line, link hover underlines, primary action buttons. Its rarity is what makes it register.",
+      "Do alternate section backgrounds between paper (#F4F0E6) and paper-2 (#ECE7D9) for rhythm.",
+      "Do use the gap-px grid pattern for structured data (stage strip, current read, project grids). It creates order without decoration.",
+      "Do make every substantive analytical claim traceable to a source. Keep provenance accessible at the point of use, but do not visibly repeat source, date, and confidence beside every sentence.",
+      "Do use <details> for progressive disclosure. Modals are a last resort.",
+      "Do keep body text at 65-75ch max width for readability.",
+      "Do test every page in print view. The briefing page must render cleanly on letter paper.",
+      "Do enforce the evidence contract: every public claim traces to a source record, every confidence label uses the three-level scale (high, medium, low), mock data is visibly labeled and never mistaken for real."
+    ],
+    "donts": [
+      "Don't use Geist, Inter, Roboto, Space Grotesk, Poppins, Montserrat, or system-ui as a deliberate brand choice. These are banned.",
+      "Don't add drop shadows to cards, containers, or sections. Depth is tonal, not elevated.",
+      "Don't use accent colors for decoration. Every accent use must map to a data concept.",
+      "Don't apply border-radius greater than 4px to any element except full-pill tags. This is an editorial system, not a bubbly one.",
+      "Don't use purple, indigo, or violet gradients. No neon. No glassmorphism. No gradient text.",
+      "Don't use pure black (#000000) or pure white (#FFFFFF). Use ink (#1E1A16) and paper (#F4F0E6).",
+      "Don't use traffic-light red/yellow/green for confidence. Use the evidence-contract colors (green-slate, ochre, warm gray).",
+      "Don't build a centered hero with a gradient-filled headline, oversized pill buttons, or a three-up row of big rounded feature cards with icons on top.",
+      "Don't let deep-water tokens (sonar, abyss surfaces) leak into reading-room pages, or reading-room tokens (paper, warm ink) into the homepage.",
+      "Don't make it look like a crypto dashboard, a SaaS dashboard, a Bloomberg Terminal, or Notion.",
+      "State material uncertainty whenever it affects interpretation. Avoid repetitive defensive caveats and self-negating phrases.",
+      "Don't add border-left stripes as accent decoration on cards or callouts.",
+      "Don't use uppercase tracked eyebrows on every section. One per section maximum, and only when the label carries real information.",
+      "Don't present mock or placeholder data as real. Mock is always visibly labeled and styled differently (dashed border, muted fill)."
+    ]
+  }
+}
